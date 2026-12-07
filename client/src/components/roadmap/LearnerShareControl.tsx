@@ -4,9 +4,10 @@ import {
   joinSharedRoadmap,
   removeRoadmapMember,
   type Membership,
+  type TutorNote,
 } from '../../services/roadmapReportService';
 import type { CustomRoadmapConfig } from '../../services/stageRoadmapService';
-import { Badge, Button, Modal, useToast } from '../ui';
+import { Badge, Button, Modal, Notice, useToast } from '../ui';
 
 interface LearnerShareControlProps {
   /** An imported roadmap with a short code. Give the component key={plan.id}. */
@@ -20,13 +21,16 @@ export function LearnerShareControl({ plan, userId }: LearnerShareControlProps) 
   const [status, setStatus] = useState<Membership['status'] | 'loading'>('loading');
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<TutorNote | null>(null);
   const code = plan.sharedCode;
 
   useEffect(() => {
     if (!code) return;
     let cancelled = false;
     void getMyMembership(code, userId).then((membership) => {
-      if (!cancelled) setStatus(membership.status);
+      if (cancelled) return;
+      setStatus(membership.status);
+      setNote(membership.status === 'member' && membership.note.text ? membership.note : null);
     });
     return () => {
       cancelled = true;
@@ -59,18 +63,32 @@ export function LearnerShareControl({ plan, userId }: LearnerShareControlProps) 
     setBusy(true);
     const left = await removeRoadmapMember(code, userId);
     setBusy(false);
-    if (left) setStatus('none');
+    if (left) {
+      setStatus('none');
+      setNote(null);
+    }
     else toast({ title: 'Chưa ngừng được, thử lại sau', tone: 'warning' });
   };
 
   if (status === 'member') {
     return (
-      <div className="flex flex-wrap items-center gap-2">
-        <Badge tone="success">Đang gửi tiến độ</Badge>
-        <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => void leave()}>
-          Ngừng gửi
-        </Button>
-      </div>
+      <>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge tone="success">Đang gửi tiến độ</Badge>
+          <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => void leave()}>
+            Ngừng gửi
+          </Button>
+        </div>
+        {note && (
+          <Notice tone="info" className="basis-full">
+            <p className="text-xs font-bold text-fg">
+              Nhận xét của gia sư
+              {note.at ? <span className="font-normal text-muted"> · {new Date(note.at).toLocaleDateString('vi-VN')}</span> : null}
+            </p>
+            <p className="mt-0.5 whitespace-pre-line break-words text-sm text-fg">{note.text}</p>
+          </Notice>
+        )}
+      </>
     );
   }
 
@@ -99,7 +117,7 @@ export function LearnerShareControl({ plan, userId }: LearnerShareControlProps) 
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
           <li>Tên hiển thị của bạn</li>
           <li>Màn đã học, số sao, số phút, ngày hoàn thành, điểm kiểm tra màn</li>
-          <li>Điểm và câu sai của bài tự soạn trong lộ trình này</li>
+          <li>Điểm quiz, điểm Mini-game và câu sai của bài tự soạn trong lộ trình này</li>
         </ul>
       </Modal>
     </>

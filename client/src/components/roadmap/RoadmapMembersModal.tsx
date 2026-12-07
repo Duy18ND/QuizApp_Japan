@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react';
+import { Download } from 'lucide-react';
 import {
   listRoadmapMembers,
+  memberSheetRows,
+  NOTE_MAX_LENGTH,
   removeRoadmapMember,
+  saveTutorNote,
   type RoadmapMember,
 } from '../../services/roadmapReportService';
 import { findOwnShareCode, formatShortShareCode } from '../../services/sharedRoadmapService';
-import { Badge, Button, Modal, Notice, useToast } from '../ui';
+import { buildXlsx, downloadBlob } from '../../utils/xlsxWriter';
+import { Badge, Button, Modal, Notice, Textarea, useToast } from '../ui';
 
 interface RoadmapMembersModalProps {
   planId: string;
@@ -16,7 +21,7 @@ interface RoadmapMembersModalProps {
 
 type View =
   | { status: 'loading' | 'unshared' | 'error' }
-  | { status: 'ready'; code: string; members: RoadmapMember[] };
+  | { status: 'ready'; code: string; members: RoadmapMember[]; notes: boolean };
 
 const stageLabel = (key: string): string =>
   key.startsWith('kana-') ? `Kana ${key.slice(6)}` : `Màn ${key.slice(1)}`;
@@ -43,8 +48,70 @@ async function loadMembers(planId: string, userId: string): Promise<View> {
   const own = await findOwnShareCode(planId, userId);
   if (own.status === 'error') return { status: 'error' };
   if (!own.code) return { status: 'unshared' };
-  const members = await listRoadmapMembers(own.code);
-  return members ? { status: 'ready', code: own.code, members } : { status: 'error' };
+  const list = await listRoadmapMembers(own.code);
+  return list ? { status: 'ready', code: own.code, ...list } : { status: 'error' };
+}
+
+const SHEET_WIDTHS = [22, 10, 30, 7, 7, 9, 8, 6, 7, 12, 40, 40];
+
+function fileSlug(name: string): string {
+  return (
+    name
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/gi, 'd')
+      .replace(/[^A-Za-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .toLowerCase()
+      .slice(0, 40) || 'lo-trinh'
+  );
+}
+
+function NoteEditor({ code, member }: { code: string; member: RoadmapMember }) {
+  const { toast } = useToast();
+  const [text, setText] = useState(member.note.text);
+  const [saved, setSaved] = useState(member.note.text);
+  const [busy, setBusy] = useState(false);
+  const id = `tutor-note-${member.userId}`;
+
+  const save = async () => {
+    setBusy(true);
+    const ok = await saveTutorNote(code, member.userId, text);
+    setBusy(false);
+    if (ok) {
+      setSaved(text.trim());
+      setText(text.trim());
+      toast({ title: 'Đã lưu nhận xét', tone: 'success' });
+    } else {
+      toast({ title: 'Chưa lưu được, thử lại sau', tone: 'warning' });
+    }
+  };
+
+  return (
+    <div className="space-y-1.5 border-t border-line pt-2">
+      <label htmlFor={id} className="text-xs font-semibold text-fg">
+        Nhận xét cho học viên
+      </label>
+      <Textarea
+        id={id}
+        rows={2}
+        maxLength={NOTE_MAX_LENGTH}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <div className="flex justify-end">
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          disabled={busy || text.trim() === saved}
+          onClick={() => void save()}
+        >
+          Lưu nhận xét
+        </Button>
+      </div>
+    </div>
+  );
 }
 
 /** What the learners of one shared roadmap chose to send. Mount it only while open. */
@@ -76,6 +143,15 @@ export function RoadmapMembersModal({ planId, planName, userId, onClose }: Roadm
 
   const missed = view.status === 'ready' ? mostMissed(view.members) : [];
 
+  const exportSheet = () => {
+    if (view.status !== 'ready') return;
+    const day = new Date().toISOString().slice(0, 10);
+    downloadBlob(
+      `hoc-vien-${fileSlug(planName)}-${day}.xlsx`,
+      buildXlsx('Học viên', memberSheetRows(view.members), SHEET_WIDTHS),
+    );
+  };
+
   return (
     <Modal
       open
@@ -84,6 +160,16 @@ export function RoadmapMembersModal({ planId, planName, userId, onClose }: Roadm
       title={`Học viên: ${planName}`}
       footer={
         <>
+          {view.status === 'ready' && view.members.length > 0 && (
+            <Button
+              type="button"
+              variant="secondary"
+              leftIcon={<Download className="size-4" aria-hidden />}
+              onClick={exportSheet}
+            >
+              Tải Excel
+            </Button>
+          )}
           <Button type="button" variant="secondary" onClick={() => setReload((n) => n + 1)}>
             Tải lại
           </Button>
@@ -175,6 +261,7 @@ export function RoadmapMembersModal({ planId, planName, userId, onClose }: Roadm
                       )}
                     </div>
                   ))}
+                  {view.notes && <NoteEditor code={view.code} member={member} />}
                   <div className="flex justify-end">
                     <Button type="button" variant="ghost" size="sm" onClick={() => void remove(view.code, member)}>
                       {confirmRemove === member.userId ? 'Xác nhận xóa' : 'Xóa học viên'}

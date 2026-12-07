@@ -72,6 +72,7 @@ import {
   HIGH_SCORE_SYNC_EVENT,
   notifyDeviceDataChanged,
 } from '../services/deviceSyncEvents';
+import { gameResultId, recordLessonResult } from '../services/lessonResultService';
 import { recordQuizAttempt } from '../services/quizHistoryService';
 import {
   recordDailyStageSkillActivity,
@@ -615,6 +616,22 @@ export const MiniGamesPage: React.FC = () => {
     missedIds?: number[];
   }) => {
     updateHighScore(options.gameId, options.score);
+    // a round on a Studio lesson counts for that lesson (kept apart from its quiz score);
+    // kanji and grammar rounds draw from the level, not from the lesson
+    if (user && activeCustomLesson && !practiceSet && options.skill !== 'kanji' && options.skill !== 'grammar') {
+      const byId = new Map(gameWords.map((w) => [w.id, w]));
+      const missed = (options.missedIds ?? [])
+        .map((id) => byId.get(id))
+        .filter((w): w is VocabularyItem => w !== undefined)
+        .map((w) => `${w.kanji} · ${w.meaning}`);
+      recordLessonResult(
+        user.id,
+        { id: gameResultId(activeCustomLesson.id), title: `${activeCustomLesson.title} · Mini-game` },
+        Math.max(0, options.correctAnswers),
+        Math.max(1, options.totalQuestions),
+        missed,
+      );
+    }
     if (options.missedIds) {
       setLastMissedIds(options.missedIds);
       if (practiceSet?.kind === 'review' && options.missedIds.length === 0) {
