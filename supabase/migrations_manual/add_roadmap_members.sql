@@ -111,3 +111,37 @@ $$;
 
 revoke all on function public.save_roadmap_report(text, jsonb, boolean) from public, anon;
 grant execute on function public.save_roadmap_report(text, jsonb, boolean) to authenticated;
+
+-- Nhận xét của gia sư cho từng học viên. Học viên đọc được dòng của mình; chỉ chủ mã ghi được.
+alter table public.shared_roadmap_members add column if not exists tutor_note text not null default '';
+alter table public.shared_roadmap_members add column if not exists tutor_note_at timestamptz;
+
+create or replace function public.set_roadmap_member_note(p_code text, p_user_id uuid, p_note text)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'not authenticated' using errcode = '28000';
+  end if;
+  if char_length(coalesce(p_note, '')) > 500 then
+    raise exception 'note too long' using errcode = '22001';
+  end if;
+
+  update public.shared_roadmap_members m
+     set tutor_note = btrim(coalesce(p_note, '')),
+         tutor_note_at = now()
+   where m.code = p_code
+     and m.user_id = p_user_id
+     and exists (
+       select 1 from public.shared_roadmaps r
+       where r.code = p_code and r.owner_id = auth.uid()
+     );
+  return found;
+end;
+$$;
+
+revoke all on function public.set_roadmap_member_note(text, uuid, text) from public, anon;
+grant execute on function public.set_roadmap_member_note(text, uuid, text) to authenticated;
