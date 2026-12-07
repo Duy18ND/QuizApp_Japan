@@ -1,4 +1,4 @@
-# Báo cáo test: tính năng gia sư (đợt 1–3)
+# Báo cáo test: tính năng gia sư (đợt 1–4)
 
 Ngày test: 07/12/2026. Người test: Claude, chạy tự động thay cho Gemini.
 
@@ -15,9 +15,9 @@ Chưa test trên Supabase thật, vì cần chạy 2 file SQL trước (xem READ
 
 | | Số ca |
 |---|---|
-| Giao diện (theo kịch bản) | 24 PASS / 0 FAIL |
-| Database và quyền | 48 PASS / 0 FAIL |
-| Logic | 52 PASS / 0 FAIL |
+| Giao diện (theo kịch bản) | 28 PASS / 0 FAIL |
+| Database và quyền | 57 PASS / 0 FAIL |
+| Logic | 63 PASS / 0 FAIL |
 | Lỗi tìm thấy và đã sửa | 2 |
 
 ## Kết quả theo ca
@@ -45,6 +45,10 @@ Chưa test trên Supabase thật, vì cần chạy 2 file SQL trước (xem READ
 | 3.9 | PASS | Người lạ C tham gia được nhưng không thấy dữ liệu của B. Test trên Postgres: C chỉ đọc được dòng của mình, admin không đọc được tiến độ |
 | 3.10 | PASS | Hộp xóa có câu "Mã chia sẻ của lộ trình sẽ ngừng hoạt động."; xóa xong mã và báo cáo đều mất |
 | 3.11 | PASS | Trang Quyền riêng tư có mục gửi tiến độ cho gia sư |
+| 4.1 | PASS | Chơi Mini-game Đúng/Sai trên bài từ vựng của gia sư: gia sư thấy "Tu vung lop · Mini-game" 2/4, điểm quiz giữ riêng |
+| 4.2 | PASS | Tải Excel: file `hoc-vien-<tên lộ trình>-<ngày>.xlsx` có điểm quiz, Mini-game, câu sai. Mở bằng Excel thật trên máy: đúng tiếng Việt, tiếng Nhật; chữ dạng `=...` không chạy thành công thức |
+| 4.3 | PASS | Gia sư lưu nhận xét; học viên mở trang Lộ trình thấy "Nhận xét của gia sư" |
+| 4.4 | PASS | Database chưa có cột nhận xét: gia sư vẫn xem được học viên (ẩn ô nhận xét), học viên vẫn gửi tiến độ |
 | Console | PASS | Không có lỗi JavaScript |
 
 ## Lỗi tìm thấy (đã sửa)
@@ -61,6 +65,8 @@ Chưa test trên Supabase thật, vì cần chạy 2 file SQL trước (xem READ
 - **Khi nào xảy ra:** mất mạng, hoặc web vừa deploy bản mới trong lúc người dùng đang mở tab cũ.
 - **Thực tế:** báo "Failed to fetch dynamically imported module" trong Console. Trang vẫn chạy.
 - **Đã sửa:** `AppLayout.tsx` bỏ qua lỗi này; lần mở app sau sẽ gửi tiến độ lại.
+
+Ghi chú: ca 3.9 (tài khoản C mở link) có 2 lần quá giờ chờ khi máy chạy nhiều test cùng lúc. Chạy lại 3 lần liên tiếp đều đạt; script đã ghi log để bắt lại nếu còn xảy ra.
 
 ## Góp ý giao diện (chưa sửa)
 
