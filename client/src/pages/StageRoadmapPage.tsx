@@ -229,6 +229,16 @@ export const StageRoadmapPage: React.FC = () => {
   const [importCodeInput, setImportCodeInput] = useState(
     () => searchParams.get('code') ?? searchParams.get('import') ?? '',
   );
+  // A share link pasted while this page is already open only changes the hash: open it here too
+  const linkCode = searchParams.get('code') ?? searchParams.get('import') ?? '';
+  const [seenLinkCode, setSeenLinkCode] = useState(linkCode);
+  if (linkCode !== seenLinkCode) {
+    setSeenLinkCode(linkCode);
+    if (linkCode) {
+      setImportCodeInput(linkCode);
+      setImportModalOpen(true);
+    }
+  }
   const [remoteImport, setRemoteImport] = useState<{ key: string; result: FetchResult } | null>(null);
   const [remoteImportRetry, setRemoteImportRetry] = useState(0);
   const [updatingShared, setUpdatingShared] = useState(false);

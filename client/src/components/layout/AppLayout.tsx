@@ -118,7 +118,9 @@ export const AppLayout: React.FC = () => {
           lastCompletedDate: enforcement.isCompletedToday ? todayKey : null,
         });
       },
-    );
+    ).catch(() => {
+      // Chunk failed to load (offline, or a new deploy removed it): try again next session
+    });
     return () => {
       cancelled = true;
     };
@@ -132,6 +134,8 @@ export const AppLayout: React.FC = () => {
     let stop: (() => void) | undefined;
     void import('../../services/roadmapReportService').then(({ startRoadmapReportSync }) => {
       if (!cancelled) stop = startRoadmapReportSync(userId);
+    }).catch(() => {
+      // Chunk failed to load: reports are sent next time the app opens
     });
     return () => {
       cancelled = true;
