@@ -18,10 +18,11 @@ Chỉ dữ liệu của đúng lộ trình đó:
 | Màn đã học: ngày, số sao, số phút | `completedStages` có id thuộc lộ trình |
 | Điểm kiểm tra màn | Bản ghi màn đã qua |
 | Bài tự soạn: điểm lần cuối, điểm cao nhất, số lượt, câu sai lần cuối | `lessonResultService`, lọc theo bài gắn trong lộ trình |
+| Mini-game trên bài từ vựng tự soạn: điểm, số lượt, từ sai | Như trên, lưu riêng với id `<bài>--game` |
 
 Không gửi: email, lịch sử quiz, tiến độ giáo trình chuẩn, lộ trình khác, bài tự soạn khác.
 
-Điểm bài tự soạn được ghi khi làm xong quiz trong trình học bài (`CustomLessonPlayerModal`). Chơi bài đó ở Mini-game thì không ghi.
+Điểm quiz được ghi khi làm xong quiz trong trình học bài (`CustomLessonPlayerModal`). Điểm Mini-game được ghi khi chơi xong một ván trên bài từ vựng tự soạn (`MiniGamesPage`), trừ ván Kanji hoặc Ngữ pháp vì nội dung lấy từ cả cấp độ chứ không từ bài. Hai loại điểm lưu riêng để không lẫn với nhau.
 
 ## 3. Database
 
@@ -44,6 +45,8 @@ RPC `save_roadmap_report(p_code, p_report, p_join)`:
 
 Mã bị xóa hoặc tài khoản bị xóa thì dòng báo cáo bị xóa theo.
 
+Nhận xét của gia sư: cột `tutor_note` (tối đa 500 ký tự) và `tutor_note_at`. Chỉ ghi qua RPC `set_roadmap_member_note(p_code, p_user_id, p_note)`, hàm này chỉ cho chủ mã ghi. Học viên đọc được nhận xét trên dòng của mình. Học viên gửi lại tiến độ thì nhận xét vẫn giữ.
+
 ## 4. App
 
 Học viên (trang `/roadmap`, lộ trình nhập bằng mã ngắn):
@@ -53,7 +56,12 @@ Học viên (trang `/roadmap`, lộ trình nhập bằng mã ngắn):
 - `startRoadmapReportSync` gửi lại khi có thay đổi (gộp 4 giây). Báo cáo trên server được gộp với báo cáo trên máy, lần làm mới hơn thắng.
 - Báo cáo quá lớn thì bớt câu sai trước, sau đó bỏ bài cũ nhất.
 
-Gia sư: menu lộ trình, mục **Học viên**: mã, số học viên, 5 câu sai nhiều nhất, chi tiết từng người, nút **Xóa học viên** (bấm hai lần).
+Gia sư: menu lộ trình, mục **Học viên**: mã, số học viên, 5 câu sai nhiều nhất, chi tiết từng người, ô **Nhận xét cho học viên**, nút **Xóa học viên** (bấm hai lần), nút **Tải Excel**.
+
+- File `.xlsx` tự tạo trong trình duyệt (`utils/xlsxWriter.ts`), không cần thư viện. Không dùng CSV vì Excel trên máy Việt tách cột bằng dấu `;`.
+- Mỗi dòng là một mục: tổng quan, một màn hoặc một bài. Ô nào cũng là chữ hoặc số, không phải công thức, nên tên học viên dạng `=...` không chạy được.
+- Học viên thấy nhận xét dưới nút **Ngừng gửi** khi mở trang Lộ trình.
+- Server chưa có cột nhận xét thì ẩn ô nhận xét, phần còn lại vẫn chạy.
 
 Dữ liệu bị rút khi:
 
@@ -74,6 +82,7 @@ Chưa chạy SQL: học viên không thấy nút gửi, gia sư thấy `Không t
 | Báo cáo chứa dữ liệu độc hại | `sanitizeReport` dựng lại từng trường khi đọc; React tự escape chữ |
 | Làm đầy dung lượng | Giới hạn kích thước, số học viên và số lộ trình |
 | Gửi khi chưa đồng ý | Chỉ nút đồng ý gọi `p_join = true` |
+| Học viên sửa nhận xét của gia sư | Không có policy update; RPC kiểm tra người gọi là chủ mã |
 | Người lạ phát hành mã cùng `source_id` | Nhập mã đó không tự gửi gì: phải đồng ý lại theo mã mới |
 
 Giới hạn cần biết:

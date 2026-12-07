@@ -63,7 +63,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ doc }) => {
               <li>Tiến độ học tập: từ vựng đánh dấu sao, câu làm sai, tiến độ Kanji/Ngữ pháp, lịch sử làm bài Quiz/JLPT, chuỗi ngày học và thời gian học hằng ngày.</li>
               <li>Tùy chọn cá nhân: trình độ JLPT mục tiêu, giáo trình đang học, giao diện Sáng/Tối và lịch nhắc học.</li>
               <li>Lộ trình bạn chia sẻ bằng mã ngắn (kèm bài tự soạn và tên hiển thị): lưu trên máy chủ để người có mã tải về, và bị xóa khi bạn ngừng chia sẻ.</li>
-              <li>Nếu bạn bấm đồng ý gửi tiến độ cho gia sư: người chia sẻ lộ trình đó xem được tên hiển thị, màn đã học (sao, số phút, ngày, điểm kiểm tra), điểm và câu sai của bài tự soạn trong lộ trình. Dữ liệu này bị xóa khi bạn ngừng gửi, đặt lại tiến độ, hoặc gia sư ngừng chia sẻ.</li>
+              <li>Nếu bạn bấm đồng ý gửi tiến độ cho gia sư: người chia sẻ lộ trình đó xem được tên hiển thị, màn đã học (sao, số phút, ngày, điểm kiểm tra), điểm quiz, điểm Mini-game và câu sai của bài tự soạn trong lộ trình. Gia sư có thể viết nhận xét, chỉ bạn và gia sư thấy. Dữ liệu này bị xóa khi bạn ngừng gửi, đặt lại tiến độ, hoặc gia sư ngừng chia sẻ.</li>
             </ul>
           </section>
 

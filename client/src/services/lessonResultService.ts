@@ -2,6 +2,13 @@
 export const LESSON_RESULT_EVENT = 'nihonmaster:lesson-result';
 const KEY_PREFIX = 'nihonmaster_lesson_results_v1:';
 const MAX_WRONG = 20;
+const GAME_SUFFIX = '--game';
+
+/** Mini-game rounds on a lesson are stored under their own id, apart from its quiz. */
+export const gameResultId = (lessonId: string): string => `${lessonId}${GAME_SUFFIX}`;
+
+export const lessonIdOfResult = (resultId: string): string =>
+  resultId.endsWith(GAME_SUFFIX) ? resultId.slice(0, -GAME_SUFFIX.length) : resultId;
 
 export interface LessonResult {
   title: string;
@@ -24,7 +31,7 @@ export function sanitizeLessonResults(raw: unknown): Record<string, LessonResult
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
   const entries: Array<[string, LessonResult]> = [];
   for (const [id, value] of Object.entries(raw).slice(0, 200)) {
-    if (!/^[A-Za-z0-9_-]{1,100}$/.test(id) || id === '__proto__') continue;
+    if (!/^[A-Za-z0-9_-]{1,110}$/.test(id) || id === '__proto__') continue;
     if (!value || typeof value !== 'object') continue;
     const r = value as Record<string, unknown>;
     const total = count(r.total, 1000);

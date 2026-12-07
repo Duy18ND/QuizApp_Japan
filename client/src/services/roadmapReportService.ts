@@ -8,6 +8,7 @@ import { stableJson } from './deviceSyncMerge';
 import {
   clearLessonResults,
   LESSON_RESULT_EVENT,
+  lessonIdOfResult,
   loadLessonResults,
   sanitizeLessonResults,
   type LessonResult,
@@ -20,8 +21,10 @@ import {
   type UserStageRoadmapState,
 } from './stageRoadmapService';
 import { supabase } from './supabaseClient';
+import type { XlsxCell } from '../utils/xlsxWriter';
 
 const SYNC_DELAY_MS = 4000;
+export const NOTE_MAX_LENGTH = 500;
 /** The server refuses reports over 64 KB, counted with its own slightly longer JSON text. */
 const MAX_REPORT_BYTES = 56_000;
 const STAGE_KEY_RE = /^(kana-)?s\d{1,3}$/;
@@ -78,7 +81,7 @@ export function buildLearnerReport(
     v: 1,
     total: plan.totalStages,
     stages,
-    lessons: Object.fromEntries(Object.entries(results).filter(([id]) => ids.has(id))),
+    lessons: Object.fromEntries(Object.entries(results).filter(([id]) => ids.has(lessonIdOfResult(id)))),
   };
 }
 
@@ -151,8 +154,23 @@ function localReport(userId: string, plan: CustomRoadmapConfig, state: UserStage
   return fitReport(sanitizeReport(report));
 }
 
+/** Written by the author for one learner; empty when there is none. */
+export interface TutorNote {
+  text: string;
+  at: string;
+}
+
+const readNote = (row: Record<string, unknown>): TutorNote => ({
+  text: typeof row.tutor_note === 'string' ? row.tutor_note.slice(0, NOTE_MAX_LENGTH) : '',
+  at: typeof row.tutor_note_at === 'string' ? row.tutor_note_at : '',
+});
+
+/** The server ran the member SQL before notes were added to it. */
+const isMissingNoteColumn = (error: { code?: string; message?: string }): boolean =>
+  error.code === '42703' || /tutor_note/.test(error.message ?? '');
+
 export type Membership =
-  | { status: 'member'; report: LearnerReport }
+  | { status: 'member'; report: LearnerReport; note: TutorNote }
   | { status: 'none' }
   /** Offline, or the server has no member table yet. */
   | { status: 'unavailable' };
@@ -160,14 +178,19 @@ export type Membership =
 export async function getMyMembership(code: string, userId: string): Promise<Membership> {
   if (!supabase) return { status: 'unavailable' };
   try {
-    const { data, error } = await supabase
-      .from('shared_roadmap_members')
-      .select('report')
-      .eq('code', code)
-      .eq('user_id', userId)
-      .maybeSingle();
+    const query = (columns: string) =>
+      supabase!
+        .from('shared_roadmap_members')
+        .select(columns)
+        .eq('code', code)
+        .eq('user_id', userId)
+        .maybeSingle<Record<string, unknown>>();
+    let { data, error } = await query('report, tutor_note, tutor_note_at');
+    if (error && isMissingNoteColumn(error)) ({ data, error } = await query('report'));
     if (error) return { status: 'unavailable' };
-    return data ? { status: 'member', report: sanitizeReport(data.report) } : { status: 'none' };
+    return data
+      ? { status: 'member', report: sanitizeReport(data.report), note: readNote(data) }
+      : { status: 'none' };
   } catch {
     return { status: 'unavailable' };
   }
@@ -230,26 +253,97 @@ export interface RoadmapMember {
   name: string;
   updatedAt: string;
   report: LearnerReport;
+  note: TutorNote;
 }
 
-export async function listRoadmapMembers(code: string): Promise<RoadmapMember[] | null> {
+export interface MemberList {
+  members: RoadmapMember[];
+  /** False until the server has the note columns. */
+  notes: boolean;
+}
+
+export async function listRoadmapMembers(code: string): Promise<MemberList | null> {
   if (!supabase) return null;
   try {
-    const { data, error } = await supabase
-      .from('shared_roadmap_members')
-      .select('user_id, display_name, report, updated_at')
-      .eq('code', code)
-      .order('updated_at', { ascending: false });
+    const query = (columns: string) =>
+      supabase!
+        .from('shared_roadmap_members')
+        .select(columns)
+        .eq('code', code)
+        .order('updated_at', { ascending: false })
+        .returns<Record<string, unknown>[]>();
+    let notes = true;
+    let { data, error } = await query('user_id, display_name, report, updated_at, tutor_note, tutor_note_at');
+    if (error && isMissingNoteColumn(error)) {
+      notes = false;
+      ({ data, error } = await query('user_id, display_name, report, updated_at'));
+    }
     if (error || !data) return null;
-    return data.map((row) => ({
+    const members = data.map((row) => ({
       userId: String(row.user_id),
-      name: String(row.display_name ?? 'Học viên'),
+      name: String(row.display_name ?? 'Học viên').slice(0, 80),
       updatedAt: String(row.updated_at ?? ''),
       report: sanitizeReport(row.report),
+      note: readNote(row),
     }));
+    return { members, notes };
   } catch {
     return null;
   }
+}
+
+/** Only the author of the code can write it; the learner reads it on their roadmap page. */
+export async function saveTutorNote(code: string, userId: string, text: string): Promise<boolean> {
+  if (!supabase) return false;
+  try {
+    const { data, error } = await supabase.rpc('set_roadmap_member_note', {
+      p_code: code,
+      p_user_id: userId,
+      p_note: text.trim().slice(0, NOTE_MAX_LENGTH),
+    });
+    return !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
+const dayOf = (value: string | number): string => {
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const [y, m, d] = value.split('-');
+    return `${d}/${m}/${y}`;
+  }
+  const date = new Date(value);
+  if (value === '' || Number.isNaN(date.getTime())) return '';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
+};
+
+export const MEMBER_SHEET_HEADER = [
+  'Học viên', 'Loại', 'Nội dung', 'Đúng', 'Tổng', 'Cao nhất', 'Số lượt', 'Sao', 'Phút', 'Ngày', 'Câu sai', 'Nhận xét',
+];
+
+/** One row per learner summary, finished stage and lesson, ready for a spreadsheet. */
+export function memberSheetRows(members: RoadmapMember[]): XlsxCell[][] {
+  const rows: XlsxCell[][] = [MEMBER_SHEET_HEADER];
+  for (const member of members) {
+    const stages = Object.entries(member.report.stages);
+    const done = stages.filter(([key]) => !key.startsWith('kana-')).length;
+    rows.push([member.name, 'Tổng quan', 'Màn đã xong', done, member.report.total, null, null, null,
+      stages.reduce((sum, [, stage]) => sum + stage.minutes, 0), dayOf(member.updatedAt), null, member.note.text]);
+    const ordered = stages.sort((a, b) => {
+      const n = (key: string) => (key.startsWith('kana-') ? 0 : 1000) + Number(key.replace(/\D/g, ''));
+      return n(a[0]) - n(b[0]);
+    });
+    for (const [key, stage] of ordered) {
+      rows.push([member.name, 'Màn', key.startsWith('kana-') ? `Kana ${key.slice(6)}` : `Màn ${key.slice(1)}`,
+        stage.test?.[0] ?? null, stage.test?.[1] ?? null, null, null, stage.stars, stage.minutes, dayOf(stage.date), null, null]);
+    }
+    for (const lesson of Object.values(member.report.lessons).sort((a, b) => b.at - a.at)) {
+      rows.push([member.name, 'Bài', lesson.title, lesson.correct, lesson.total, lesson.best, lesson.tries,
+        null, null, dayOf(lesson.at), lesson.wrong.join('; '), null]);
+    }
+  }
+  return rows;
 }
 
 const lastSent = new Map<string, string>();

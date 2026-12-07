@@ -11,7 +11,7 @@ Nihongo is a personal full-stack web and PWA application built for Vietnamese le
 - **Lộ trình học theo nhịp ngày (`/roadmap`):** Chia giai đoạn học (Briefing, Lật thẻ, Nghe/Đọc, Chốt Màn 100%), tự co giãn số lượng từ, Kanji, ngữ pháp và số câu quiz theo mục tiêu 10–30 phút/ngày.
 - **Luyện tập 5 kỹ năng & Mini-games:** Từ vựng (4 bộ giáo trình, Quiz, Flashcard), Ngữ pháp (động cơ sinh bài tập tự động & ôn câu sai), Kanji (`hanzi-writer` 3 chế độ viết nét), 6 Mini-games tính XP và Custom Studio.
 - **Luyện đề JLPT (`/jlpt/:moduleId`):** 9 phân hệ gồm Chữ Hán, Từ vựng, Ngữ pháp, Hái sao, Đọc hiểu 3 độ dài (bật/tắt Furigana), Nghe hiểu đa giọng và Thi thử bấm giờ.
-- **Dành cho gia sư (miễn phí):** Chia sẻ lộ trình kèm bài tự soạn bằng mã ngắn hoặc link; học viên bấm cập nhật để nhận bản mới mà vẫn giữ tiến độ; học viên đồng ý gửi thì gia sư xem được màn đã học, điểm quiz và câu sai.
+- **Dành cho gia sư (miễn phí):** Chia sẻ lộ trình kèm bài tự soạn bằng mã ngắn hoặc link; học viên bấm cập nhật để nhận bản mới mà vẫn giữ tiến độ; học viên đồng ý gửi thì gia sư xem được màn đã học, điểm quiz, điểm Mini-game và câu sai, tải bảng điểm Excel và viết nhận xét cho từng học viên.
 - **Công cụ học tập:** Tra từ Nhật–Việt trực tiếp khi bôi đen/chạm văn bản (`Intl.Segmenter`) và xuất tài liệu in PDF A4 cho Từ vựng, Ngữ pháp, Kanji.
 - **Xác thực & Đồng bộ đa thiết bị:** Bắt buộc đăng nhập (Email băm PBKDF2-SHA256 hoặc Google OAuth) để học và làm bài; tự gộp tiến độ giữa các thiết bị, nhắc học qua Web Push (VAPID) và lịch `.ics`.
 - **Admin CMS & Đánh giá cộng đồng (`/admin`):** Phân quyền 3 cấp (`USER`, `ADMIN`, `SUPER_ADMIN`) trên PostgreSQL RLS, quản trị 5 bảng học liệu, `audit_logs`, thống kê số người đăng nhập và lượt vào web.
