@@ -5,10 +5,12 @@ import type { CustomLesson, CustomStudioState } from '../../src/services/customS
 import {
   applySharedRoadmapImport,
   buildRoadmapSharePayload,
-  createDefaultCustomConfig,
-  createDefaultStageRoadmapState,
   decodeRoadmapShareCode,
   encodeRoadmapShareCode,
+} from '../../src/services/roadmapShareCodec';
+import {
+  createDefaultCustomConfig,
+  createDefaultStageRoadmapState,
   mergeStageRoadmapStates,
   sanitizeStageRoadmapState,
   type CustomRoadmapConfig,

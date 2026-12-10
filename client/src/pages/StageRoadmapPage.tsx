@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
@@ -103,13 +103,16 @@ import {
   type StudyScheduleConfig,
 } from '../services/notificationService';
 import {
+  applySharedRoadmapImport,
+  decodeRoadmapSharePayload,
+  type DecodedRoadmapShare,
+} from '../services/roadmapShareCodec';
+import {
   getBrowserNotificationPermission,
   type BrowserNotificationState,
 } from '../services/pwaReminderService';
 import {
-  applySharedRoadmapImport,
   buildCurriculumTaskCatalog,
-  buildRoadmapSharePayload,
   calculateRoadmapForecast,
   cloneFixedRoadmapToCustom,
   completeStageAndUnlockNext,
@@ -117,10 +120,7 @@ import {
   createDefaultCustomConfig,
   DAILY_PACE_PRESETS,
   DAILY_STAGE_ACTIVITY_SYNC_EVENT,
-  decodeRoadmapShareCode,
-  decodeRoadmapSharePayload,
   deriveAutoCompletedSkillsToday,
-  encodeRoadmapShareCode,
   formatMmSs,
   formatShortDayMonth,
   generateStageMap,
@@ -133,12 +133,10 @@ import {
   isStageUnlocked,
   loadDailyStageMetrics,
   loadStageRoadmapState,
-  previewSharedRoadmapImport,
   saveStageRoadmapState,
   STAGE_ROADMAP_SYNC_EVENT,
   STAGE_SKILL_META,
   type CustomRoadmapConfig,
-  type DecodedRoadmapShare,
   type RepeatMinutesOption,
   type RoadmapMode,
   type RoadmapStage,
@@ -149,15 +147,14 @@ import {
 } from '../services/stageRoadmapService';
 import {
   fetchSharedRoadmap,
-  formatShortShareCode,
-  parseShortShareCode,
-  publishSharedRoadmap,
   stopSharingDeletedRoadmap,
-  stopSharingRoadmap,
-  type FetchResult,
 } from '../services/sharedRoadmapService';
+import { useRoadmapImport } from '../hooks/useRoadmapImport';
+import { useRoadmapShare } from '../hooks/useRoadmapShare';
 import { useSharedRoadmapLatestAt } from '../hooks/useSharedRoadmapLatestAt';
+import { ImportRoadmapModal } from '../components/roadmap/ImportRoadmapModal';
 import { LearnerShareControl } from '../components/roadmap/LearnerShareControl';
+import { ShareRoadmapModal } from '../components/roadmap/ShareRoadmapModal';
 import { RoadmapMembersModal } from '../components/roadmap/RoadmapMembersModal';
 import { isDemoUserId } from '../services/sessionScope';
 import { removeRoadmapMember } from '../services/roadmapReportService';
@@ -225,33 +222,7 @@ export const StageRoadmapPage: React.FC = () => {
   const [builderIsNew] = useState(() => searchParams.get('create') === '1');
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
-  const [importModalOpen, setImportModalOpen] = useState(() =>
-    Boolean(searchParams.get('code') || searchParams.get('import')),
-  );
-  const [importCodeInput, setImportCodeInput] = useState(
-    () => searchParams.get('code') ?? searchParams.get('import') ?? '',
-  );
-  // A share link pasted while this page is already open only changes the hash: open it here too
-  const linkCode = searchParams.get('code') ?? searchParams.get('import') ?? '';
-  const [seenLinkCode, setSeenLinkCode] = useState(linkCode);
-  if (linkCode !== seenLinkCode) {
-    setSeenLinkCode(linkCode);
-    if (linkCode) {
-      setImportCodeInput(linkCode);
-      setImportModalOpen(true);
-    }
-  }
-  const [remoteImport, setRemoteImport] = useState<{ key: string; result: FetchResult } | null>(null);
-  const [remoteImportRetry, setRemoteImportRetry] = useState(0);
   const [updatingShared, setUpdatingShared] = useState(false);
-  const [shareModalOpen, setShareModalOpen] = useState(false);
-  /** Snapshot of what the open share dialog published. */
-  const [sharePayload, setSharePayload] = useState<Record<string, unknown> | null>(null);
-  const [shareState, setShareState] = useState<
-    { status: 'loading' | 'stopped' } | { status: 'short'; code: string } | { status: 'long'; reason: string }
-  >({ status: 'loading' });
-  const [confirmStopShare, setConfirmStopShare] = useState(false);
-  const shareRequestRef = useRef(0);
   const [membersPlan, setMembersPlan] = useState<CustomRoadmapConfig | null>(null);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [galleryLevelFilter, setGalleryLevelFilter] = useState<'ALL' | 'N5' | 'N4' | 'N3'>('ALL');
@@ -778,98 +749,17 @@ export const StageRoadmapPage: React.FC = () => {
     [activeBook.id, activeLevel, cmsSnapshot, user?.id],
   );
 
-  const longShareCode = useMemo(
-    () => (shareState.status === 'long' && sharePayload ? encodeRoadmapShareCode(sharePayload) : ''),
-    [sharePayload, shareState.status],
-  );
-  const shareCodeText =
-    shareState.status === 'short' ? formatShortShareCode(shareState.code) : longShareCode;
-  const shareQuery =
-    shareState.status === 'short'
-      ? `code=${shareState.code}`
-      : longShareCode
-        ? `import=${encodeURIComponent(longShareCode)}`
-        : '';
-  const shareUrl =
-    shareQuery && typeof window !== 'undefined'
-      ? `${window.location.origin}${window.location.pathname}#/roadmap?${shareQuery}`
-      : '';
-
-  const importShortCode = parseShortShareCode(importCodeInput);
-  const remoteImportKey = importShortCode ? `${importShortCode}:${remoteImportRetry}` : '';
-  const remoteImportResult = remoteImport?.key === remoteImportKey ? remoteImport.result : null;
-
-  useEffect(() => {
-    if (!importModalOpen || !importShortCode || isDemo) return;
-    let cancelled = false;
-    void fetchSharedRoadmap(importShortCode).then((result) => {
-      if (!cancelled) setRemoteImport({ key: remoteImportKey, result });
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [importModalOpen, importShortCode, remoteImportKey, isDemo]);
-
-  const decodedImportPreview = useMemo(() => {
-    if (!importShortCode) return decodeRoadmapShareCode(importCodeInput);
-    return remoteImportResult?.status === 'found'
-      ? decodeRoadmapSharePayload(remoteImportResult.payload, todayKey, importShortCode)
-      : null;
-  }, [importCodeInput, importShortCode, remoteImportResult, todayKey]);
-
-  const importOutcome = decodedImportPreview
-    ? previewSharedRoadmapImport(roadmapState, decodedImportPreview)
-    : null;
-
-  const importProblem = !importCodeInput.trim() || decodedImportPreview
-    ? null
-    : isDemo && importShortCode
-      ? 'Bản dùng thử chỉ nhập được mã dài'
-      : !importShortCode || remoteImportResult?.status === 'found'
-      ? 'Mã chưa đúng định dạng'
-      : remoteImportResult?.status === 'missing'
-        ? 'Không tìm thấy mã'
-        : remoteImportResult?.status === 'error'
-          ? 'Không tải được mã, thử lại sau'
-          : null;
+  const share = useRoadmapShare(isDemo);
+  const importer = useRoadmapImport({
+    linkCode: searchParams.get('code') ?? searchParams.get('import') ?? '',
+    roadmapState,
+    todayKey,
+    isDemo,
+  });
 
   const handleClickShareRoadmap = () => {
     if (!roadmapState.customConfig) return;
-    const payload = buildRoadmapSharePayload(
-      roadmapState.customConfig,
-      Date.now(),
-      user?.displayName,
-      studioState.lessons,
-    );
-    const request = ++shareRequestRef.current;
-    setSharePayload(payload);
-    setShareState({ status: 'loading' });
-    setConfirmStopShare(false);
-    setShareModalOpen(true);
-    if (isDemo) {
-      setShareState({ status: 'long', reason: 'Bản dùng thử không tạo mã ngắn' });
-      return;
-    }
-    void publishSharedRoadmap(payload).then((result) => {
-      if (shareRequestRef.current !== request) return;
-      setShareState(
-        result.ok ? { status: 'short', code: result.code } : { status: 'long', reason: result.reason },
-      );
-    });
-  };
-
-  const handleStopSharing = async () => {
-    if (shareState.status !== 'short') return;
-    if (!confirmStopShare) {
-      setConfirmStopShare(true);
-      return;
-    }
-    const request = shareRequestRef.current;
-    const stopped = await stopSharingRoadmap(shareState.code);
-    if (shareRequestRef.current !== request) return;
-    setConfirmStopShare(false);
-    if (stopped) setShareState({ status: 'stopped' });
-    else toast({ title: 'Chưa ngừng chia sẻ được, thử lại sau', tone: 'warning' });
+    share.start(roadmapState.customConfig, user?.displayName, studioState.lessons);
   };
 
   const importSharedRoadmap = (decoded: DecodedRoadmapShare) => {
@@ -910,14 +800,6 @@ export const StageRoadmapPage: React.FC = () => {
       title: `${verb} lộ trình "${result.plan.name}"${lessonChanges ? ` (${lessonChanges})` : ''}`,
       tone: 'success',
     });
-  };
-
-  const handleImportSharedRoadmap = () => {
-    if (!decodedImportPreview) return;
-    setImportModalOpen(false);
-    setImportCodeInput('');
-    setRemoteImportRetry((n) => n + 1);
-    importSharedRoadmap(decodedImportPreview);
   };
 
   const activeSharedPlan = viewTab === 'custom' ? roadmapState.customConfig : null;
@@ -1353,7 +1235,7 @@ export const StageRoadmapPage: React.FC = () => {
                   id: 'import',
                   label: 'Nhập mã lộ trình',
                   icon: <Download className="size-4" aria-hidden />,
-                  onSelect: () => setImportModalOpen(true),
+                  onSelect: () => importer.setOpen(true),
                 },
                 ...(viewTab === 'fixed'
                   ? [
@@ -2858,7 +2740,7 @@ export const StageRoadmapPage: React.FC = () => {
               leftIcon={<Download className="size-4" aria-hidden />}
               onClick={() => {
                 setGalleryOpen(false);
-                setImportModalOpen(true);
+                importer.setOpen(true);
               }}
             >
               Nhập mã chia sẻ
@@ -2927,79 +2809,7 @@ export const StageRoadmapPage: React.FC = () => {
         </div>
       </Modal>
 
-      {/* Import Shared Roadmap Modal (FREE for all users) */}
-      <Modal
-        open={importModalOpen}
-        onClose={() => setImportModalOpen(false)}
-        size="md"
-        title="Nhập mã lộ trình"
-        footer={
-          <>
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => setImportModalOpen(false)}
-            >
-              Hủy
-            </Button>
-            <Button
-              type="button"
-              variant="primary"
-              disabled={!decodedImportPreview}
-              leftIcon={<Download className="size-4" aria-hidden />}
-              onClick={handleImportSharedRoadmap}
-            >
-              {importOutcome === 'updated' ? 'Cập nhật' : 'Nhập'}
-            </Button>
-          </>
-        }
-      >
-        <div className="space-y-3">
-          <Field label="Mã hoặc link chia sẻ" htmlFor="import-roadmap-code">
-            <Input
-              id="import-roadmap-code"
-              value={importCodeInput}
-              onChange={(e) => setImportCodeInput(e.target.value)}
-              placeholder="VD: K7QM-3XPA hoặc NIHON-..."
-            />
-          </Field>
-          {decodedImportPreview ? (
-            <Notice tone="success">
-              <div className="space-y-1 text-xs">
-                <p className="font-bold text-fg">
-                  ✓ Tìm thấy lộ trình: {decodedImportPreview.config.name}
-                </p>
-                <p className="text-muted">
-                  Trình độ: <strong className="text-fg">JLPT {decodedImportPreview.config.level}</strong> ·{' '}
-                  Số màn: <strong className="text-fg">{decodedImportPreview.config.totalStages} màn</strong> ·{' '}
-                  Mục tiêu: <strong className="text-fg">{decodedImportPreview.config.dailyMinutesTarget} phút/ngày</strong>
-                  {decodedImportPreview.config.authorName
-                    ? ` · Tác giả: ${decodedImportPreview.config.authorName}`
-                    : ''}
-                </p>
-                {decodedImportPreview.skipped > 0 && (
-                  <p className="font-bold text-fg">
-                    Bỏ qua {decodedImportPreview.skipped} mục không hợp lệ
-                  </p>
-                )}
-              </div>
-            </Notice>
-          ) : importProblem ? (
-            <Notice tone="warning">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs">{importProblem}</span>
-                {remoteImportResult?.status === 'error' && (
-                  <Button type="button" variant="secondary" size="sm" onClick={() => setRemoteImportRetry((n) => n + 1)}>
-                    Thử lại
-                  </Button>
-                )}
-              </div>
-            </Notice>
-          ) : importShortCode ? (
-            <p className="text-xs text-muted">Đang tải...</p>
-          ) : null}
-        </div>
-      </Modal>
+      <ImportRoadmapModal importer={importer} onImport={importSharedRoadmap} />
 
       {membersPlan && user && (
         <RoadmapMembersModal
@@ -3010,92 +2820,7 @@ export const StageRoadmapPage: React.FC = () => {
         />
       )}
 
-      {/* Share Custom Roadmap Modal */}
-      <Modal
-        open={shareModalOpen}
-        onClose={() => setShareModalOpen(false)}
-        size="md"
-        title={`Chia sẻ lộ trình: ${roadmapState.customConfig?.name ?? ''}`}
-        footer={
-          <>
-            {shareState.status === 'short' && (
-              <Button type="button" variant="ghost" size="sm" onClick={() => void handleStopSharing()}>
-                {confirmStopShare ? 'Xác nhận ngừng' : 'Ngừng chia sẻ'}
-              </Button>
-            )}
-            <Button type="button" variant="primary" onClick={() => setShareModalOpen(false)}>
-              Xong
-            </Button>
-          </>
-        }
-      >
-        <div className="space-y-3.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="primary">
-              JLPT {roadmapState.customConfig?.level} · {roadmapState.customConfig?.totalStages} màn
-            </Badge>
-          </div>
-
-          {shareState.status === 'loading' ? (
-            <p className="text-xs text-muted">Đang tạo mã...</p>
-          ) : shareState.status === 'stopped' ? (
-            <Notice tone="info">
-              <span className="text-xs">Đã ngừng chia sẻ</span>
-            </Notice>
-          ) : (
-            <>
-              {shareState.status === 'long' && (
-                <Notice tone="warning">
-                  <span className="text-xs">{shareState.reason}, đang dùng mã dài</span>
-                </Notice>
-              )}
-            <Field label="Mã chia sẻ" htmlFor="share-code-box">
-              <div className="flex gap-2">
-                <Input
-                  id="share-code-box"
-                  readOnly
-                  value={shareCodeText}
-                  className={cn('flex-1 font-mono', shareState.status === 'short' ? 'text-base tracking-widest' : 'text-xs')}
-                />
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="sm"
-                  onClick={() => {
-                    void navigator.clipboard?.writeText(shareCodeText);
-                    toast({ title: 'Đã sao chép Mã lộ trình!', tone: 'success' });
-                  }}
-                >
-                  Sao chép mã
-                </Button>
-              </div>
-            </Field>
-
-            <Field label="Link chia sẻ" htmlFor="share-url-box">
-              <div className="flex gap-2">
-                <Input
-                  id="share-url-box"
-                  readOnly
-                  value={shareUrl}
-                  className="flex-1 font-mono text-xs"
-                />
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => {
-                    void navigator.clipboard?.writeText(shareUrl);
-                    toast({ title: 'Đã sao chép Link chia sẻ!', tone: 'success' });
-                  }}
-                >
-                  Sao chép Link
-                </Button>
-              </div>
-            </Field>
-            </>
-          )}
-        </div>
-      </Modal>
+      <ShareRoadmapModal share={share} plan={roadmapState.customConfig} />
 
       {/* Modal 1: Standalone Create Quiz with Skill Role (Từ vựng, Chữ Hán, Ngữ pháp...) */}
       <CreateQuizModal
