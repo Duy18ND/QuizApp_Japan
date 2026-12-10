@@ -23,21 +23,21 @@ import {
   EXAM_FORMAT_COUNTS,
   EXAM_FORMAT_META,
   EXAM_FORMAT_MINUTES,
-  REAL_JLPT_EXAM_PRESETS,
+  JLPT_MOCK_EXAM_PRESETS,
   type ExamCounts,
   type ExamFormat,
-  type RealJlptExamPreset,
-} from './realJlptExamsPack';
+  type JlptMockExamPreset,
+} from './jlptMockExamsPack';
 
 export {
   DEFAULT_EXAM_COUNTS,
   EXAM_FORMAT_COUNTS,
   EXAM_FORMAT_META,
   EXAM_FORMAT_MINUTES,
-  REAL_JLPT_EXAM_PRESETS,
+  JLPT_MOCK_EXAM_PRESETS,
   type ExamCounts,
   type ExamFormat,
-  type RealJlptExamPreset,
+  type JlptMockExamPreset,
 };
 import kanjiDataRaw from '../kanji/kanjiDataset.json';
 import { unit1Data } from '../n3/unit1';

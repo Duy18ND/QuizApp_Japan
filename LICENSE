@@ -1,0 +1,19 @@
+Copyright (c) 2026 Duy18ND. All rights reserved.
+
+This repository is published as a portfolio. You may read the source code and
+run it on your own machine to evaluate it.
+
+Without written permission from the author you may not copy, modify, publish,
+distribute, sublicense or sell this code or its learning content, in whole or
+in part, or use them in another product or service.
+
+The learning content (vocabulary lists, example sentences, explanations and
+questions) was written for this project. Textbook titles are used only to name
+the table of contents a lesson follows; they belong to their publishers.
+Third-party libraries keep their own licenses (see client/package.json).
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

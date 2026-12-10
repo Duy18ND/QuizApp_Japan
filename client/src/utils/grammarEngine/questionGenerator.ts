@@ -125,7 +125,7 @@ export const generateSmartQuestionSet = (options: SmartGeneratorOptions): Questi
       id: `${sentenceRecord.id}-${seed}`,
       grammarId: grammarRule.id,
       hint: grammarRule.meaning,
-      explanation: `Câu gốc: ${sentenceRecord.japanese}\nDịch: ${sentenceRecord.vietnamese}\nNgữ pháp: ${grammarRule.name} - ${grammarRule.meaning}\nGiải thích: ${grammarRule.explanation}`,
+      explanation: `Câu đầy đủ: ${sentenceRecord.japanese}\nDịch: ${sentenceRecord.vietnamese}\nNgữ pháp: ${grammarRule.name} - ${grammarRule.meaning}\nGiải thích: ${grammarRule.explanation}`,
       metadata: {
         japanese: sentenceRecord.japanese,
         vietnamese: sentenceRecord.vietnamese,

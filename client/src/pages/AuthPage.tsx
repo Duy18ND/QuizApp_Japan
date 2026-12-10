@@ -1,4 +1,4 @@
-import { LogIn, UserPlus } from 'lucide-react';
+import { LogIn, PlayCircle, UserPlus } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { GoogleSignInButton } from '../components/auth/LoginRequiredState';
@@ -46,6 +46,7 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
     isSupabaseConfigured,
     signInWithEmail,
     signUpWithEmail,
+    startDemo,
   } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -277,6 +278,16 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
               label="Tiếp tục với Google"
               onErrorMessage={(msg) => setFormError(msg)}
             />
+
+            <Button
+              type="button"
+              variant="ghost"
+              fullWidth
+              leftIcon={<PlayCircle className="size-4" aria-hidden />}
+              onClick={startDemo}
+            >
+              Dùng thử, không cần tài khoản
+            </Button>
 
             <p className="pt-1 text-center text-[11px] leading-relaxed text-muted">
               Bằng việc đăng nhập hoặc đăng ký, bạn đồng ý với{' '}

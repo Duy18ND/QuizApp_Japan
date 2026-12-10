@@ -67,7 +67,7 @@ Dựa trên kiểm tra trực tiếp mã nguồn `client/src` và gói dữ li�
 | :--- | ---: | :--- |
 | **Tổng số tệp mã nguồn (`client/src`)** | **257 tệp** | ~124.021 dòng code & dữ liệu (`73` components, `35` pages, `25` services, `75` data files, `19` utils, `8` Redux store files) |
 | **Tổng số học phần (`units`)** | **97 học phần** | N5: 43 · N4: 28 · N3: 24 · N2: 1 · N1: 1 |
-| **Tổng số từ vựng (`vocabularies`)** | **2.034 từ** | N5: 884 · N4: 560 · N3: 590 (phủ 4 bộ giáo trình: Minna no Nihongo, Shin Kanzen Master, Mimi kara Oboeru, Sou Matome) |
+| **Tổng số từ vựng (`vocabularies`)** | **2.034 từ** | N5: 884 · N4: 560 · N3: 590 (xếp bài theo mục lục 4 bộ giáo trình: Minna no Nihongo, Shin Kanzen Master, Mimi kara Oboeru, Sou Matome; câu ví dụ, giải thích và câu hỏi do dự án tự biên soạn, không chép nội dung sách) |
 | **Tổng số chữ Hán (`kanjis`)** | **513 chữ** | N5: 112 · N4: 177 · N3: 177 · N2: 23 · N1: 24 |
 | **Tổng số mẫu ngữ pháp (`grammar_rules`)** | **185 mẫu** | N5: 90 · N4: 48 · N3: 47 |
 | **Tổng số câu hỏi JLPT (`jlpt_questions`)** | **470 câu** | N5: 161 · N4: 141 · N3: 168 (phủ 8 dạng bài + ghép thành Full Test) |
