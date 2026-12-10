@@ -29,6 +29,7 @@ import {
   markLevelModalDismissed,
   OPEN_LEVEL_MODAL_EVENT,
 } from '../../services/userLevelService';
+import { DemoBanner } from '../auth/DemoBanner';
 import { JapaneseLookupProvider } from '../common/JapaneseLookupPopover';
 import { Badge, LoadingState } from '../ui';
 import { buttonStyles } from '../ui/styles';
@@ -57,7 +58,7 @@ export const AppLayout: React.FC = () => {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
   const mainRef = useRef<HTMLElement>(null);
-  const { user, status, studyLevel, signOut } = useAuth();
+  const { user, status, studyLevel, signOut, isDemo } = useAuth();
   const userIdRef = useRef<string | undefined>(user?.id);
   const [manualLevelModalOpen, setManualLevelModalOpen] = useState(false);
   const [dismissedScope, setDismissedScope] = useState<string | null>(null);
@@ -334,6 +335,7 @@ export const AppLayout: React.FC = () => {
         className="relative z-10 flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto focus:outline-none"
       >
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-3 py-3 pb-6 sm:px-5 sm:py-5 md:pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:px-8 lg:py-6">
+          {isDemo && !isAuthOrAdminRoute && <DemoBanner />}
           <JapaneseLookupProvider containerRef={mainRef}>
             <Suspense
               fallback={

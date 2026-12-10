@@ -32,6 +32,13 @@ const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 let inMemoryActiveUserId: string | null = null;
 const sessionChangeListeners = new Set<(userId: string | null) => void>();
 
+/** Try-out account: no server account, its data stays in this browser. */
+export const DEMO_USER_ID = 'demo-trial';
+
+export function isDemoUserId(raw: unknown): boolean {
+  return raw === DEMO_USER_ID;
+}
+
 export function isValidSessionUserId(raw: unknown): raw is string {
   return typeof raw === 'string' && VALID_UID_REGEX.test(raw.trim());
 }

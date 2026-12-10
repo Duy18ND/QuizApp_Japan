@@ -159,6 +159,7 @@ import {
 import { useSharedRoadmapLatestAt } from '../hooks/useSharedRoadmapLatestAt';
 import { LearnerShareControl } from '../components/roadmap/LearnerShareControl';
 import { RoadmapMembersModal } from '../components/roadmap/RoadmapMembersModal';
+import { isDemoUserId } from '../services/sessionScope';
 import { removeRoadmapMember } from '../services/roadmapReportService';
 import {
   CUSTOM_STUDIO_SYNC_EVENT,
@@ -198,6 +199,7 @@ function chunkStages(stages: RoadmapStage[], chunkSize = 10): RoadmapStage[][] {
 
 export const StageRoadmapPage: React.FC = () => {
   const { user, studyLevel, studyTextbookId } = useAuth();
+  const isDemo = isDemoUserId(user?.id);
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -798,7 +800,7 @@ export const StageRoadmapPage: React.FC = () => {
   const remoteImportResult = remoteImport?.key === remoteImportKey ? remoteImport.result : null;
 
   useEffect(() => {
-    if (!importModalOpen || !importShortCode) return;
+    if (!importModalOpen || !importShortCode || isDemo) return;
     let cancelled = false;
     void fetchSharedRoadmap(importShortCode).then((result) => {
       if (!cancelled) setRemoteImport({ key: remoteImportKey, result });
@@ -806,7 +808,7 @@ export const StageRoadmapPage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [importModalOpen, importShortCode, remoteImportKey]);
+  }, [importModalOpen, importShortCode, remoteImportKey, isDemo]);
 
   const decodedImportPreview = useMemo(() => {
     if (!importShortCode) return decodeRoadmapShareCode(importCodeInput);
@@ -821,7 +823,9 @@ export const StageRoadmapPage: React.FC = () => {
 
   const importProblem = !importCodeInput.trim() || decodedImportPreview
     ? null
-    : !importShortCode || remoteImportResult?.status === 'found'
+    : isDemo && importShortCode
+      ? 'Bản dùng thử chỉ nhập được mã dài'
+      : !importShortCode || remoteImportResult?.status === 'found'
       ? 'Mã chưa đúng định dạng'
       : remoteImportResult?.status === 'missing'
         ? 'Không tìm thấy mã'
@@ -842,6 +846,10 @@ export const StageRoadmapPage: React.FC = () => {
     setShareState({ status: 'loading' });
     setConfirmStopShare(false);
     setShareModalOpen(true);
+    if (isDemo) {
+      setShareState({ status: 'long', reason: 'Bản dùng thử không tạo mã ngắn' });
+      return;
+    }
     void publishSharedRoadmap(payload).then((result) => {
       if (shareRequestRef.current !== request) return;
       setShareState(
@@ -913,7 +921,7 @@ export const StageRoadmapPage: React.FC = () => {
   };
 
   const activeSharedPlan = viewTab === 'custom' ? roadmapState.customConfig : null;
-  const sharedLatestAt = useSharedRoadmapLatestAt(activeSharedPlan?.sharedCode);
+  const sharedLatestAt = useSharedRoadmapLatestAt(isDemo ? undefined : activeSharedPlan?.sharedCode);
   const sharedUpdateAvailable = sharedLatestAt > (activeSharedPlan?.sharedAt ?? 0);
 
   const handleUpdateSharedRoadmap = async () => {
@@ -1307,12 +1315,16 @@ export const StageRoadmapPage: React.FC = () => {
                         icon: <Share className="size-4" aria-hidden />,
                         onSelect: handleClickShareRoadmap,
                       },
-                      {
-                        id: 'members',
-                        label: 'Học viên',
-                        icon: <Users className="size-4" aria-hidden />,
-                        onSelect: () => setMembersPlan(roadmapState.customConfig),
-                      },
+                      ...(isDemo
+                        ? []
+                        : [
+                            {
+                              id: 'members',
+                              label: 'Học viên',
+                              icon: <Users className="size-4" aria-hidden />,
+                              onSelect: () => setMembersPlan(roadmapState.customConfig),
+                            },
+                          ]),
                       {
                         id: 'export-json',
                         label: 'Xuất file JSON',
@@ -1386,7 +1398,7 @@ export const StageRoadmapPage: React.FC = () => {
                   Cập nhật lộ trình
                 </Button>
               )}
-              {user && activeSharedPlan?.sharedCode && (
+              {user && !isDemo && activeSharedPlan?.sharedCode && (
                 <LearnerShareControl key={activeSharedPlan.id} plan={activeSharedPlan} userId={user.id} />
               )}
             </div>

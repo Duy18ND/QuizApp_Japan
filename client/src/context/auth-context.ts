@@ -23,6 +23,9 @@ export interface AuthContextValue extends AuthState {
   signInWithGoogle: () => Promise<AuthActionResult>;
   signOut: () => Promise<void>;
   syncNow: () => Promise<void>;
+  /** True while browsing with the try-out account. */
+  isDemo: boolean;
+  startDemo: () => void;
 }
 
 export function translateSupabaseAuthError(message: string): string {

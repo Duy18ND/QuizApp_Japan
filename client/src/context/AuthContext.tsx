@@ -12,6 +12,8 @@ import { syncLocalProgressWithCloud } from '../services/progressSyncService';
 import { DEVICE_DATA_CHANGED_EVENT } from '../services/deviceSyncEvents';
 import { syncDeviceData } from '../services/deviceSyncService';
 import {
+  DEMO_USER_ID,
+  isDemoUserId,
   isSupabaseAccountUuid,
   purgeAllLocalLearningData,
   setActiveAuthenticatedUserId,
@@ -64,6 +66,8 @@ import {
 } from './auth-context';
 
 const LEGACY_QUICK_TEST_STORAGE_KEY = 'nihongo_quick_test_user_v1';
+/** Per tab: a reload keeps the try-out session, closing the tab ends it. */
+const DEMO_SESSION_KEY = 'nihonmaster_demo_v1';
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCKOUT_DURATION_MS = 30_000;
 
@@ -84,6 +88,51 @@ function purgeLegacyQuickTestStorage(): void {
   } catch {
     // Ignore
   }
+}
+
+function isDemoSessionActive(): boolean {
+  try {
+    return window.sessionStorage?.getItem(DEMO_SESSION_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function setDemoSessionActive(active: boolean): void {
+  try {
+    if (active) window.sessionStorage?.setItem(DEMO_SESSION_KEY, '1');
+    else window.sessionStorage?.removeItem(DEMO_SESSION_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
+/** Drops what an earlier try-out left in this browser, so each one starts fresh. */
+function purgeDemoStorage(): void {
+  try {
+    const storage = window.localStorage;
+    if (!storage) return;
+    const keys: string[] = [];
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i);
+      if (key?.includes(DEMO_USER_ID)) keys.push(key);
+    }
+    for (const key of keys) storage.removeItem(key);
+  } catch {
+    // Ignore
+  }
+}
+
+function buildDemoUser(): AuthUser {
+  const studyLevel = loadCachedStudyLevel(DEMO_USER_ID);
+  return {
+    id: DEMO_USER_ID,
+    email: '',
+    displayName: 'Khách dùng thử',
+    role: 'USER',
+    studyLevel,
+    studyTextbookId: null,
+  };
 }
 
 function extractMetadataDisplayName(meta?: Record<string, unknown> | null): string {
@@ -231,6 +280,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const applyAuthenticatedSession = useCallback(
     (user: AuthUser, mode: 'supabase' | 'guest') => {
+      if (!isDemoUserId(user.id)) setDemoSessionActive(false);
       purgeAllLocalLearningData();
       setActiveAuthenticatedUserId(user.id);
       rehydrateScopedStores();
@@ -250,6 +300,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       dispatch(setGuestSession({ mode }));
     },
     [dispatch, rehydrateScopedStores],
+  );
+
+  /** No server session: resume the try-out if this tab started one, else browse as a guest. */
+  const applySignedOutSession = useCallback(
+    (mode: 'supabase' | 'guest') => {
+      if (isDemoSessionActive()) applyAuthenticatedSession(buildDemoUser(), 'guest');
+      else applyGuestSession(mode);
+    },
+    [applyAuthenticatedSession, applyGuestSession],
   );
 
   const runCloudSync = useCallback(
@@ -291,7 +350,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const implicitTokens = consumePendingImplicitOAuthTokens();
 
     if (!supabase) {
-      applyGuestSession('guest');
+      applySignedOutSession('guest');
       if (oauthCallbackError) {
         dispatch(setAuthError(translateSupabaseAuthError(oauthCallbackError)));
       }
@@ -331,7 +390,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         const sessionUser = data.session?.user;
         if (!sessionUser) {
-          applyGuestSession('supabase');
+          applySignedOutSession('supabase');
           restorePendingOAuthError();
           return;
         }
@@ -362,7 +421,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       })
       .catch(() => {
         if (!cancelled) {
-          applyGuestSession('supabase');
+          applySignedOutSession('supabase');
           restorePendingOAuthError();
         }
       });
@@ -370,7 +429,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const { data: sub } = sbClient.auth.onAuthStateChange(async (event, session) => {
       if (cancelled) return;
       if (!session?.user) {
-        applyGuestSession('supabase');
+        applySignedOutSession('supabase');
         if (event === 'INITIAL_SESSION') {
           restorePendingOAuthError();
         } else {
@@ -399,7 +458,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       cancelled = true;
       sub.subscription.unsubscribe();
     };
-  }, [applyAuthenticatedSession, applyGuestSession, dispatch, runCloudSync]);
+  }, [applyAuthenticatedSession, applySignedOutSession, dispatch, runCloudSync]);
 
   // An installed app stays in memory for days: reload the account's data when the user
   // comes back to it, and upload device-cached data shortly after it changes.
@@ -629,7 +688,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { ok: true };
   }, [dispatch]);
 
+  const startDemo = useCallback(() => {
+    purgeDemoStorage();
+    setDemoSessionActive(true);
+    applyAuthenticatedSession(buildDemoUser(), 'guest');
+  }, [applyAuthenticatedSession]);
+
   const signOut = useCallback(async () => {
+    if (isDemoSessionActive()) {
+      setDemoSessionActive(false);
+      purgeDemoStorage();
+    }
     purgeLegacyQuickTestStorage();
     purgeGuestStudyLevelStorage();
     clearInMemoryAccountData();
@@ -679,6 +748,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     signInWithGoogle,
     signOut,
     syncNow,
+    isDemo: isDemoUserId(auth.user?.id),
+    startDemo,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -9,6 +9,7 @@ import {
   Layers,
   ListChecks,
   LogIn,
+  PlayCircle,
   MessagesSquare,
   Trophy,
   Users,
@@ -129,7 +130,7 @@ function SkillTile({ to, glyph, title, meta, progress }: SkillTileProps) {
 }
 
 export const HomePage: React.FC = () => {
-  const { user, studyLevel, studyTextbookId, updateStudyLevel } = useAuth();
+  const { user, studyLevel, studyTextbookId, updateStudyLevel, startDemo } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const cmsSnapshot = useCurriculumSnapshot();
@@ -633,10 +634,16 @@ export const HomePage: React.FC = () => {
             <span className="tabular-nums">Chuỗi {streakStats.currentStreak} ngày</span>
           </Badge>
         ) : (
-          <Link to="/login" className={buttonStyles({ variant: 'primary', size: 'sm', className: 'md:hidden' })}>
-            <LogIn className="size-4 shrink-0" aria-hidden />
-            Đăng nhập
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={startDemo} className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
+              <PlayCircle className="size-4 shrink-0" aria-hidden />
+              Dùng thử
+            </button>
+            <Link to="/login" className={buttonStyles({ variant: 'primary', size: 'sm', className: 'md:hidden' })}>
+              <LogIn className="size-4 shrink-0" aria-hidden />
+              Đăng nhập
+            </Link>
+          </div>
         )}
       </section>
       <GrammarQuizPickerModal
