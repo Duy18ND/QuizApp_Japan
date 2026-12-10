@@ -189,7 +189,7 @@ export const AppLayout: React.FC = () => {
           aria-hidden
           className="seigaiha-mask pointer-events-none absolute inset-0 overflow-hidden bg-wave opacity-[0.035]"
         />
-        <div className="relative mx-auto flex min-h-13 max-w-6xl flex-nowrap items-center justify-between gap-2 px-3 py-1.5 sm:min-h-15 sm:gap-3 sm:px-5 sm:py-2 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+        <div className="relative mx-auto flex min-h-13 max-w-6xl flex-nowrap items-center justify-between gap-2 px-3 py-1.5 sm:min-h-15 sm:gap-3 sm:px-5 sm:py-2 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-8">
           <Link
             to="/"
             className="group flex w-fit shrink-0 items-center gap-1.5 justify-self-start rounded-lg sm:gap-2.5"
@@ -234,7 +234,7 @@ export const AppLayout: React.FC = () => {
             })}
           </nav>
 
-          <div className="ml-auto flex min-w-0 flex-nowrap items-center justify-end gap-1.5 justify-self-end sm:gap-2 md:ml-0">
+          <div className="ml-auto flex min-w-0 flex-nowrap items-center justify-end gap-1.5 justify-self-end sm:gap-2 md:ml-0 lg:justify-self-stretch">
             {isAuthOrAdminRoute && (
               <Link
                 to="/"
@@ -264,7 +264,7 @@ export const AppLayout: React.FC = () => {
                   to="/profile"
                   aria-label={`Hồ sơ ${user.displayName || user.email}`}
                   title={user.displayName || user.email}
-                  className={buttonStyles({ variant: 'secondary', size: 'sm', className: 'h-8 gap-1 px-1.5 sm:gap-1.5 sm:px-2.5' })}
+                  className={buttonStyles({ variant: 'secondary', size: 'sm', className: 'h-8 min-w-0 gap-1 px-1.5 sm:gap-1.5 sm:px-2.5' })}
                 >
                   <UserRound className="size-3.5 shrink-0" aria-hidden />
                   <span className="hidden max-w-28 truncate md:inline">
@@ -294,7 +294,7 @@ export const AppLayout: React.FC = () => {
                   className={buttonStyles({ variant: 'secondary', size: 'sm', className: 'hidden h-8 gap-1.5 px-2 sm:px-2.5 md:inline-flex' })}
                 >
                   <LogOut className="size-3.5 shrink-0" aria-hidden />
-                  <span className="hidden text-xs lg:inline">Đăng xuất</span>
+                  <span className="hidden text-xs xl:inline">Đăng xuất</span>
                 </button>
               </>
             ) : (

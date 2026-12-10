@@ -29,7 +29,7 @@ test('a visitor is sent to the login page for study pages', async ({ page }) => 
 test('the try-out opens every section without an account', async ({ page }) => {
   const errors = watchErrors(page);
   await startDemo(page);
-  await expect(page.getByRole('heading', { name: 'Chào Khách dùng thử!' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Chào Khách!' })).toBeVisible();
 
   for (const path of ['#/vocabulary', '#/kanji', '#/grammar', '#/games', '#/roadmap']) {
     await page.goto(path);

@@ -128,7 +128,7 @@ function buildDemoUser(): AuthUser {
   return {
     id: DEMO_USER_ID,
     email: '',
-    displayName: 'Khách dùng thử',
+    displayName: 'Khách',
     role: 'USER',
     studyLevel,
     studyTextbookId: null,
