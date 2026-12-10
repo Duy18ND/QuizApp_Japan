@@ -38,3 +38,6 @@ client/.env.*
 
 # Supabase CLI local temp files
 supabase/.temp/
+
+# Local report screenshots (kept on this machine only)
+docs/reports/img/
