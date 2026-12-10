@@ -9,7 +9,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S012-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 独身のうちに、自分の好きなことを楽しみたいです。\nDịch: Tôi muốn tận hưởng những điều mình thích trong lúc còn độc thân.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 独身のうちに、自分の好きなことを楽しみたいです。\nDịch: Tôi muốn tận hưởng những điều mình thích trong lúc còn độc thân.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "originalSentence": "独身のうちに、自分の好きなことを楽しみたいです。"
       },
@@ -71,7 +71,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S010-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: コーヒーが冷めないうちに、飲んでください。\nDịch: Hãy uống trong lúc cà phê chưa nguội.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: コーヒーが冷めないうちに、飲んでください。\nDịch: Hãy uống trong lúc cà phê chưa nguội.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "originalSentence": "コーヒーが冷めないうちに、飲んでください。"
       },
@@ -92,7 +92,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S008-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 学生のうちに、たくさん勉強しておいてください。\nDịch: Hãy học thật nhiều trong lúc còn là học sinh.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 学生のうちに、たくさん勉強しておいてください。\nDịch: Hãy học thật nhiều trong lúc còn là học sinh.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "学生のうちに、たくさん勉強しておいてください。",
         "vietnamese": "Hãy học thật nhiều trong lúc còn là học sinh.",
@@ -115,7 +115,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S006-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 雨が降らないうちに、散歩に行きませんか。\nDịch: Có muốn đi dạo trong lúc trời chưa mưa không?\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 雨が降らないうちに、散歩に行きませんか。\nDịch: Có muốn đi dạo trong lúc trời chưa mưa không?\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "雨が降らないうちに、散歩に行きませんか。",
         "vietnamese": "Có muốn đi dạo trong lúc trời chưa mưa không?",
@@ -138,7 +138,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S020-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 店が空いているうちに、買い物に行きましょう。\nDịch: Hãy đi mua sắm trong lúc cửa hàng còn vắng.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 店が空いているうちに、買い物に行きましょう。\nDịch: Hãy đi mua sắm trong lúc cửa hàng còn vắng.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "店が空いているうちに、買い物に行きましょう。",
         "vietnamese": "Hãy đi mua sắm trong lúc cửa hàng còn vắng.",
@@ -161,7 +161,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S002-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 料理が熱いうちに、早く食べてください。\nDịch: Hãy ăn nhanh trong lúc thức ăn còn nóng.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 料理が熱いうちに、早く食べてください。\nDịch: Hãy ăn nhanh trong lúc thức ăn còn nóng.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "料理が熱いうちに、早く食べてください。",
         "vietnamese": "Hãy ăn nhanh trong lúc thức ăn còn nóng.",
@@ -184,7 +184,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S016-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 暇なうちに、来週の準備をしておきます。\nDịch: Tôi sẽ chuẩn bị cho tuần sau trong lúc rảnh rỗi.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 暇なうちに、来週の準備をしておきます。\nDịch: Tôi sẽ chuẩn bị cho tuần sau trong lúc rảnh rỗi.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "暇なうちに、来週の準備をしておきます。",
         "vietnamese": "Tôi sẽ chuẩn bị cho tuần sau trong lúc rảnh rỗi.",
@@ -207,7 +207,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S014-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 暗くならないうちに、仕事をやめましょう。\nDịch: Hãy nghỉ làm trong lúc trời chưa tối.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 暗くならないうちに、仕事をやめましょう。\nDịch: Hãy nghỉ làm trong lúc trời chưa tối.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "originalSentence": "暗くならないうちに、仕事をやめましょう。"
       },
@@ -228,7 +228,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S003-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 明るいうちに、家に帰りましょう。\nDịch: Hãy về nhà trong lúc trời còn sáng.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 明るいうちに、家に帰りましょう。\nDịch: Hãy về nhà trong lúc trời còn sáng.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "明るいうちに、家に帰りましょう。",
         "vietnamese": "Hãy về nhà trong lúc trời còn sáng.",
@@ -245,7 +245,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S018-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: みんなが集まっているうちに、写真を撮りましょう。\nDịch: Hãy chụp ảnh trong lúc mọi người đang tập trung lại.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: みんなが集まっているうちに、写真を撮りましょう。\nDịch: Hãy chụp ảnh trong lúc mọi người đang tập trung lại.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "originalSentence": "みんなが集まっているうちに、写真を撮りましょう。"
       },
@@ -266,7 +266,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S015-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 家族がいないうちに、こっそりケーキを食べました。\nDịch: Tôi đã lén ăn bánh trong lúc gia đình không có nhà.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 家族がいないうちに、こっそりケーキを食べました。\nDịch: Tôi đã lén ăn bánh trong lúc gia đình không có nhà.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "家族がいないうちに、こっそりケーキを食べました。",
         "vietnamese": "Tôi đã lén ăn bánh trong lúc gia đình không có nhà.",
@@ -289,7 +289,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S013-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: お金があるうちに、必要なものを買っておきます。\nDịch: Tôi sẽ mua những thứ cần thiết trong lúc còn có tiền.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: お金があるうちに、必要なものを買っておきます。\nDịch: Tôi sẽ mua những thứ cần thiết trong lúc còn có tiền.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "お金があるうちに、必要なものを買っておきます。",
         "vietnamese": "Tôi sẽ mua những thứ cần thiết trong lúc còn có tiền.",
@@ -306,7 +306,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S019-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 気が変わらないうちに、早く契約にサインしてください。\nDịch: Hãy mau ký hợp đồng trong lúc tôi chưa đổi ý.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 気が変わらないうちに、早く契約にサインしてください。\nDịch: Hãy mau ký hợp đồng trong lúc tôi chưa đổi ý.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "originalSentence": "気が変わらないうちに、早く契約にサインしてください。"
       },
@@ -368,7 +368,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S011-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 子供が寝ているうちに、掃除をしてしまいます。\nDịch: Tôi sẽ dọn dẹp xong trong lúc con đang ngủ.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 子供が寝ているうちに、掃除をしてしまいます。\nDịch: Tôi sẽ dọn dẹp xong trong lúc con đang ngủ.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "originalSentence": "子供が寝ているうちに、掃除をしてしまいます。"
       },
@@ -430,7 +430,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S017-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 日本にいるうちに、一度富士山に登りたいです。\nDịch: Tôi muốn leo núi Phú Sĩ một lần trong lúc còn ở Nhật.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 日本にいるうちに、一度富士山に登りたいです。\nDịch: Tôi muốn leo núi Phú Sĩ một lần trong lúc còn ở Nhật.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "originalSentence": "日本にいるうちに、一度富士山に登りたいです。"
       },
@@ -451,7 +451,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S005-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 若いうちに、たくさん本を読んだほうがいいです。\nDịch: Nên đọc nhiều sách trong lúc còn trẻ.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 若いうちに、たくさん本を読んだほうがいいです。\nDịch: Nên đọc nhiều sách trong lúc còn trẻ.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "若いうちに、たくさん本を読んだほうがいいです。",
         "vietnamese": "Nên đọc nhiều sách trong lúc còn trẻ.",
@@ -468,7 +468,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S004-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 元気なうちに、いろいろな国へ旅行したいです。\nDịch: Tôi muốn đi du lịch nhiều nước trong lúc còn khỏe.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 元気なうちに、いろいろな国へ旅行したいです。\nDịch: Tôi muốn đi du lịch nhiều nước trong lúc còn khỏe.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "originalSentence": "元気なうちに、いろいろな国へ旅行したいです。"
       },
@@ -530,7 +530,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S007-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 両親が元気なうちに、新しい家を建ててあげたいです。\nDịch: Tôi muốn xây nhà mới cho bố mẹ trong lúc họ còn khỏe.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 両親が元気なうちに、新しい家を建ててあげたいです。\nDịch: Tôi muốn xây nhà mới cho bố mẹ trong lúc họ còn khỏe.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "両親が元気なうちに、新しい家を建ててあげたいです。",
         "vietnamese": "Tôi muốn xây nhà mới cho bố mẹ trong lúc họ còn khỏe.",
@@ -553,7 +553,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S001-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 忘れないうちに、予定をメモしてください。\nDịch: Hãy ghi lại kế hoạch trước khi quên.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 忘れないうちに、予定をメモしてください。\nDịch: Hãy ghi lại kế hoạch trước khi quên.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "忘れないうちに、予定をメモしてください。",
         "vietnamese": "Hãy ghi lại kế hoạch trước khi quên.",
@@ -576,7 +576,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-01_S009-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-01",
       "hint": "Trong lúc (trạng thái chưa thay đổi) thì làm V...",
-      "explanation": "Câu gốc: 桜がきれいなうちに、お花見に行きましょう。\nDịch: Hãy đi ngắm hoa trong lúc hoa anh đào còn đẹp.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
+      "explanation": "Câu đầy đủ: 桜がきれいなうちに、お花見に行きましょう。\nDịch: Hãy đi ngắm hoa trong lúc hoa anh đào còn đẹp.\nNgữ pháp: ～うちに（状態） - Trong lúc (trạng thái chưa thay đổi) thì làm V...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong lúc trạng thái A vẫn chưa thay đổi, thì hãy tranh thủ làm việc B\". Nếu để trạng thái A thay đổi thì sẽ khó hoặc không thể làm việc B được nữa.",
       "metadata": {
         "japanese": "桜がきれいなうちに、お花見に行きましょう。",
         "vietnamese": "Hãy đi ngắm hoa trong lúc hoa anh đào còn đẹp.",
@@ -595,7 +595,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S012-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: この町に住んでいるうちに、町の歴史に興味を持ちました。\nDịch: Trong thời gian sống ở thị trấn này, tôi đã trở nên hứng thú với lịch sử của nó.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: この町に住んでいるうちに、町の歴史に興味を持ちました。\nDịch: Trong thời gian sống ở thị trấn này, tôi đã trở nên hứng thú với lịch sử của nó.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "originalSentence": "この町に住んでいるうちに、町の歴史に興味を持ちました。"
       },
@@ -657,7 +657,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S010-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 話を聞いているうちに、だんだん怒りが湧いてきました。\nDịch: Trong khi nghe chuyện thì cơn giận dần sôi sục lên.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 話を聞いているうちに、だんだん怒りが湧いてきました。\nDịch: Trong khi nghe chuyện thì cơn giận dần sôi sục lên.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "originalSentence": "話を聞いているうちに、だんだん怒りが湧いてきました。"
       },
@@ -678,7 +678,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S008-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: テレビを見ているうちに、いつの間にか寝ていました。\nDịch: Trong lúc xem tivi thì tôi đã ngủ quên lúc nào không hay.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: テレビを見ているうちに、いつの間にか寝ていました。\nDịch: Trong lúc xem tivi thì tôi đã ngủ quên lúc nào không hay.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "テレビを見ているうちに、いつの間にか寝ていました。",
         "vietnamese": "Trong lúc xem tivi thì tôi đã ngủ quên lúc nào không hay.",
@@ -701,7 +701,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S006-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 気づかないうちに、外は暗くなっていました。\nDịch: Trong lúc không để ý thì bên ngoài trời đã tối.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 気づかないうちに、外は暗くなっていました。\nDịch: Trong lúc không để ý thì bên ngoài trời đã tối.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "気づかないうちに、外は暗くなっていました。",
         "vietnamese": "Trong lúc không để ý thì bên ngoài trời đã tối.",
@@ -724,7 +724,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S020-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 先生の話を聞いているうちに、将来の目標が決まりました。\nDịch: Trong khi nghe thầy giáo nói chuyện, tôi đã quyết định được mục tiêu tương lai.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 先生の話を聞いているうちに、将来の目標が決まりました。\nDịch: Trong khi nghe thầy giáo nói chuyện, tôi đã quyết định được mục tiêu tương lai.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "先生の話を聞いているうちに、将来の目標が決まりました。",
         "vietnamese": "Trong khi nghe thầy giáo nói chuyện, tôi đã quyết định được mục tiêu tương lai.",
@@ -747,7 +747,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S002-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 何度も練習しているうちに、自転車に乗れるようになりました。\nDịch: Trong lúc luyện tập nhiều lần thì tôi đã biết đi xe đạp.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 何度も練習しているうちに、自転車に乗れるようになりました。\nDịch: Trong lúc luyện tập nhiều lần thì tôi đã biết đi xe đạp.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "何度も練習しているうちに、自転車に乗れるようになりました。",
         "vietnamese": "Trong lúc luyện tập nhiều lần thì tôi đã biết đi xe đạp.",
@@ -770,7 +770,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S016-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 何回も読んでいるうちに、この小説の面白さが分かりました。\nDịch: Trong lúc đọc đi đọc lại nhiều lần, tôi đã hiểu được sự thú vị của cuốn tiểu thuyết này.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 何回も読んでいるうちに、この小説の面白さが分かりました。\nDịch: Trong lúc đọc đi đọc lại nhiều lần, tôi đã hiểu được sự thú vị của cuốn tiểu thuyết này.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "何回も読んでいるうちに、この小説の面白さが分かりました。",
         "vietnamese": "Trong lúc đọc đi đọc lại nhiều lần, tôi đã hiểu được sự thú vị của cuốn tiểu thuyết này.",
@@ -793,7 +793,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S014-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 彼女の笑顔を見ているうちに、元気が出てきました。\nDịch: Trong lúc nhìn nụ cười của cô ấy, tôi đã thấy khỏe khoắn trở lại.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 彼女の笑顔を見ているうちに、元気が出てきました。\nDịch: Trong lúc nhìn nụ cười của cô ấy, tôi đã thấy khỏe khoắn trở lại.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "originalSentence": "彼女の笑顔を見ているうちに、元気が出てきました。"
       },
@@ -814,7 +814,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S003-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 友達と話しているうちに、悩みが消えてしまいました。\nDịch: Trong lúc nói chuyện với bạn thì những muộn phiền đã biến mất.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 友達と話しているうちに、悩みが消えてしまいました。\nDịch: Trong lúc nói chuyện với bạn thì những muộn phiền đã biến mất.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "友達と話しているうちに、悩みが消えてしまいました。",
         "vietnamese": "Trong lúc nói chuyện với bạn thì những muộn phiền đã biến mất.",
@@ -831,7 +831,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S018-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 一緒に遊んでいるうちに、犬は私にすっかり慣れました。\nDịch: Trong quá trình chơi cùng nhau, con chó đã hoàn toàn quen với tôi.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 一緒に遊んでいるうちに、犬は私にすっかり慣れました。\nDịch: Trong quá trình chơi cùng nhau, con chó đã hoàn toàn quen với tôi.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "originalSentence": "一緒に遊んでいるうちに、犬は私にすっかり慣れました。"
       },
@@ -852,7 +852,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S015-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: ずっと待っているうちに、だんだん不安になってきました。\nDịch: Trong lúc mải chờ đợi, tôi dần trở nên bất an.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: ずっと待っているうちに、だんだん不安になってきました。\nDịch: Trong lúc mải chờ đợi, tôi dần trở nên bất an.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "ずっと待っているうちに、だんだん不安になってきました。",
         "vietnamese": "Trong lúc mải chờ đợi, tôi dần trở nên bất an.",
@@ -875,7 +875,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S013-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 教えているうちに、自分もたくさん学ぶことができました。\nDịch: Trong khi đi dạy, bản thân tôi cũng đã học hỏi được rất nhiều.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 教えているうちに、自分もたくさん学ぶことができました。\nDịch: Trong khi đi dạy, bản thân tôi cũng đã học hỏi được rất nhiều.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "教えているうちに、自分もたくさん学ぶことができました。",
         "vietnamese": "Trong khi đi dạy, bản thân tôi cũng đã học hỏi được rất nhiều.",
@@ -892,7 +892,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S019-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: インターネットで調べているうちに、面白いサイトを見つけました。\nDịch: Trong lúc đang tìm kiếm trên mạng, tôi đã tìm thấy một trang web thú vị.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: インターネットで調べているうちに、面白いサイトを見つけました。\nDịch: Trong lúc đang tìm kiếm trên mạng, tôi đã tìm thấy một trang web thú vị.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "originalSentence": "インターネットで調べているうちに、面白いサイトを見つけました。"
       },
@@ -954,7 +954,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S011-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 毎日使っているうちに、スマートフォンの使い方が分かりました。\nDịch: Trong quá trình sử dụng mỗi ngày thì tôi đã hiểu cách dùng smartphone.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 毎日使っているうちに、スマートフォンの使い方が分かりました。\nDịch: Trong quá trình sử dụng mỗi ngày thì tôi đã hiểu cách dùng smartphone.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "originalSentence": "毎日使っているうちに、スマートフォンの使い方が分かりました。"
       },
@@ -1016,7 +1016,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S017-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 知らないうちに、子供はすっかり大きくなっていました。\nDịch: Bọn trẻ đã lớn phổng phao lúc nào không hay.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 知らないうちに、子供はすっかり大きくなっていました。\nDịch: Bọn trẻ đã lớn phổng phao lúc nào không hay.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "originalSentence": "知らないうちに、子供はすっかり大きくなっていました。"
       },
@@ -1037,7 +1037,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S005-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: その音楽を聞いているうちに、昔のことを思い出しました。\nDịch: Trong khi đang nghe bản nhạc đó thì tôi nhớ lại chuyện ngày xưa.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: その音楽を聞いているうちに、昔のことを思い出しました。\nDịch: Trong khi đang nghe bản nhạc đó thì tôi nhớ lại chuyện ngày xưa.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "その音楽を聞いているうちに、昔のことを思い出しました。",
         "vietnamese": "Trong khi đang nghe bản nhạc đó thì tôi nhớ lại chuyện ngày xưa.",
@@ -1054,7 +1054,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S004-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 本を読んでいるうちに、だんだん眠くなりました。\nDịch: Trong lúc đang đọc sách thì tôi dần thấy buồn ngủ.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 本を読んでいるうちに、だんだん眠くなりました。\nDịch: Trong lúc đang đọc sách thì tôi dần thấy buồn ngủ.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "originalSentence": "本を読んでいるうちに、だんだん眠くなりました。"
       },
@@ -1116,7 +1116,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S007-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 二人で会っているうちに、彼女のことが好きになりました。\nDịch: Trong lúc hai đứa hay gặp nhau thì tôi đã thích cô ấy.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 二人で会っているうちに、彼女のことが好きになりました。\nDịch: Trong lúc hai đứa hay gặp nhau thì tôi đã thích cô ấy.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "二人で会っているうちに、彼女のことが好きになりました。",
         "vietnamese": "Trong lúc hai đứa hay gặp nhau thì tôi đã thích cô ấy.",
@@ -1139,7 +1139,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S001-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 日本で生活しているうちに、日本語が上手になりました。\nDịch: Sống ở Nhật một thời gian thì tiếng Nhật đã giỏi lên lúc nào không hay.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 日本で生活しているうちに、日本語が上手になりました。\nDịch: Sống ở Nhật một thời gian thì tiếng Nhật đã giỏi lên lúc nào không hay.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "日本で生活しているうちに、日本語が上手になりました。",
         "vietnamese": "Sống ở Nhật một thời gian thì tiếng Nhật đã giỏi lên lúc nào không hay.",
@@ -1162,7 +1162,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-UCHINI-02_S009-12345",
       "grammarId": "N3-SKZ-L01-UCHINI-02",
       "hint": "Trong khi đang (làm V) thì có một sự thay đổi xảy ra...",
-      "explanation": "Câu gốc: 仕事をしているうちに、新しいアイデアが浮かびました。\nDịch: Trong khi đang làm việc thì tôi đã nảy ra ý tưởng mới.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
+      "explanation": "Câu đầy đủ: 仕事をしているうちに、新しいアイデアが浮かびました。\nDịch: Trong khi đang làm việc thì tôi đã nảy ra ý tưởng mới.\nNgữ pháp: ～うちに（変化） - Trong khi đang (làm V) thì có một sự thay đổi xảy ra...\nGiải thích: Sử dụng khi muốn diễn tả ý: \"Trong quá trình đang làm việc A, thì một sự thay đổi B diễn ra một cách tự nhiên (ngoài ý muốn)\".",
       "metadata": {
         "japanese": "仕事をしているうちに、新しいアイデアが浮かびました。",
         "vietnamese": "Trong khi đang làm việc thì tôi đã nảy ra ý tưởng mới.",
@@ -1181,7 +1181,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S012-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 飛行機に乗っている間、ずっと寝ていました。\nDịch: Trong suốt lúc đi máy bay, tôi đã ngủ li bì.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 飛行機に乗っている間、ずっと寝ていました。\nDịch: Trong suốt lúc đi máy bay, tôi đã ngủ li bì.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "originalSentence": "飛行機に乗っている間、ずっと寝ていました。"
       },
@@ -1243,7 +1243,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S010-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 電車に乗っている間、ずっと音楽を聞いていました。\nDịch: Trong suốt lúc đi tàu, tôi đã liên tục nghe nhạc.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 電車に乗っている間、ずっと音楽を聞いていました。\nDịch: Trong suốt lúc đi tàu, tôi đã liên tục nghe nhạc.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "originalSentence": "電車に乗っている間、ずっと音楽を聞いていました。"
       },
@@ -1264,7 +1264,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S008-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 子供が遊んでいる間、母はずっと本を読んでいました。\nDịch: Trong suốt lúc bọn trẻ chơi, mẹ đã liên tục đọc sách.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 子供が遊んでいる間、母はずっと本を読んでいました。\nDịch: Trong suốt lúc bọn trẻ chơi, mẹ đã liên tục đọc sách.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "子供が遊んでいる間、母はずっと本を読んでいました。",
         "vietnamese": "Trong suốt lúc bọn trẻ chơi, mẹ đã liên tục đọc sách.",
@@ -1287,7 +1287,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S006-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 私が寝ている間、猫はずっと私のそばにいました。\nDịch: Trong suốt lúc tôi ngủ, con mèo đã luôn ở bên cạnh tôi.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 私が寝ている間、猫はずっと私のそばにいました。\nDịch: Trong suốt lúc tôi ngủ, con mèo đã luôn ở bên cạnh tôi.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "私が寝ている間、猫はずっと私のそばにいました。",
         "vietnamese": "Trong suốt lúc tôi ngủ, con mèo đã luôn ở bên cạnh tôi.",
@@ -1310,7 +1310,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S020-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 家族が旅行に出かけている間、私一人でずっと家を守っていました。\nDịch: Trong suốt lúc gia đình đi du lịch, tôi đã ở một mình trông nhà.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 家族が旅行に出かけている間、私一人でずっと家を守っていました。\nDịch: Trong suốt lúc gia đình đi du lịch, tôi đã ở một mình trông nhà.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "家族が旅行に出かけている間、私一人でずっと家を守っていました。",
         "vietnamese": "Trong suốt lúc gia đình đi du lịch, tôi đã ở một mình trông nhà.",
@@ -1333,7 +1333,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S002-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 日本にいる間、ずっと日本語を勉強していました。\nDịch: Trong suốt thời gian ở Nhật, tôi đã liên tục học tiếng Nhật.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 日本にいる間、ずっと日本語を勉強していました。\nDịch: Trong suốt thời gian ở Nhật, tôi đã liên tục học tiếng Nhật.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "日本にいる間、ずっと日本語を勉強していました。",
         "vietnamese": "Trong suốt thời gian ở Nhật, tôi đã liên tục học tiếng Nhật.",
@@ -1356,7 +1356,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S016-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 会議の間、ずっと眠くて仕方がなかった。\nDịch: Trong suốt buổi họp, tôi đã luôn buồn ngủ không chịu được.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 会議の間、ずっと眠くて仕方がなかった。\nDịch: Trong suốt buổi họp, tôi đã luôn buồn ngủ không chịu được.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "会議の間、ずっと眠くて仕方がなかった。",
         "vietnamese": "Trong suốt buổi họp, tôi đã luôn buồn ngủ không chịu được.",
@@ -1379,7 +1379,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S014-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 私が日本に留学している間、父はずっと仕送りをしてくれました。\nDịch: Trong suốt thời gian tôi du học ở Nhật, bố đã luôn gửi tiền chu cấp.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 私が日本に留学している間、父はずっと仕送りをしてくれました。\nDịch: Trong suốt thời gian tôi du học ở Nhật, bố đã luôn gửi tiền chu cấp.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "originalSentence": "私が日本に留学している間、父はずっと仕送りをしてくれました。"
       },
@@ -1400,7 +1400,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S003-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 授業の間、ずっと静かにしていました。\nDịch: Trong suốt buổi học, tôi đã luôn giữ im lặng.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 授業の間、ずっと静かにしていました。\nDịch: Trong suốt buổi học, tôi đã luôn giữ im lặng.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "授業の間、ずっと静かにしていました。",
         "vietnamese": "Trong suốt buổi học, tôi đã luôn giữ im lặng.",
@@ -1417,7 +1417,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S018-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: テストの間、ずっと時計を気にしていました。\nDịch: Trong suốt lúc làm bài kiểm tra, tôi đã luôn để ý đồng hồ.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: テストの間、ずっと時計を気にしていました。\nDịch: Trong suốt lúc làm bài kiểm tra, tôi đã luôn để ý đồng hồ.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "originalSentence": "テストの間、ずっと時計を気にしていました。"
       },
@@ -1438,7 +1438,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S015-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 彼女が料理を作っている間、私はずっと部屋の掃除をしていました。\nDịch: Trong suốt lúc cô ấy nấu ăn, tôi đã liên tục dọn dẹp phòng.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 彼女が料理を作っている間、私はずっと部屋の掃除をしていました。\nDịch: Trong suốt lúc cô ấy nấu ăn, tôi đã liên tục dọn dẹp phòng.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "彼女が料理を作っている間、私はずっと部屋の掃除をしていました。",
         "vietnamese": "Trong suốt lúc cô ấy nấu ăn, tôi đã liên tục dọn dẹp phòng.",
@@ -1461,7 +1461,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S013-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 社長が話している間、みんなずっと真剣に聞いていました。\nDịch: Trong suốt lúc giám đốc phát biểu, mọi người đã luôn lắng nghe nghiêm túc.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 社長が話している間、みんなずっと真剣に聞いていました。\nDịch: Trong suốt lúc giám đốc phát biểu, mọi người đã luôn lắng nghe nghiêm túc.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "社長が話している間、みんなずっと真剣に聞いていました。",
         "vietnamese": "Trong suốt lúc giám đốc phát biểu, mọi người đã luôn lắng nghe nghiêm túc.",
@@ -1478,7 +1478,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S019-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 彼を待っている間、ずっと本を読んで時間を潰していました。\nDịch: Trong suốt lúc đợi anh ấy, tôi đã liên tục đọc sách để giết thời gian.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 彼を待っている間、ずっと本を読んで時間を潰していました。\nDịch: Trong suốt lúc đợi anh ấy, tôi đã liên tục đọc sách để giết thời gian.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "originalSentence": "彼を待っている間、ずっと本を読んで時間を潰していました。"
       },
@@ -1540,7 +1540,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S011-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 雨が降っている間、ずっと喫茶店で雨宿りをしていました。\nDịch: Trong suốt lúc trời mưa, tôi đã liên tục trú mưa ở quán cà phê.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 雨が降っている間、ずっと喫茶店で雨宿りをしていました。\nDịch: Trong suốt lúc trời mưa, tôi đã liên tục trú mưa ở quán cà phê.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "originalSentence": "雨が降っている間、ずっと喫茶店で雨宿りをしていました。"
       },
@@ -1602,7 +1602,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S017-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 停電の間、ずっと暗闇の中で座っていました。\nDịch: Trong suốt lúc mất điện, tôi đã luôn ngồi trong bóng tối.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 停電の間、ずっと暗闇の中で座っていました。\nDịch: Trong suốt lúc mất điện, tôi đã luôn ngồi trong bóng tối.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "originalSentence": "停電の間、ずっと暗闇の中で座っていました。"
       },
@@ -1623,7 +1623,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S005-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 映画を見ている間、ずっと彼と手をつないでいました。\nDịch: Trong suốt lúc xem phim, tôi đã luôn nắm tay anh ấy.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 映画を見ている間、ずっと彼と手をつないでいました。\nDịch: Trong suốt lúc xem phim, tôi đã luôn nắm tay anh ấy.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "映画を見ている間、ずっと彼と手をつないでいました。",
         "vietnamese": "Trong suốt lúc xem phim, tôi đã luôn nắm tay anh ấy.",
@@ -1640,7 +1640,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S004-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 旅行の間、ずっと写真を撮っていました。\nDịch: Trong suốt chuyến du lịch, tôi đã liên tục chụp ảnh.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 旅行の間、ずっと写真を撮っていました。\nDịch: Trong suốt chuyến du lịch, tôi đã liên tục chụp ảnh.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "originalSentence": "旅行の間、ずっと写真を撮っていました。"
       },
@@ -1702,7 +1702,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S007-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 彼がシャワーを浴びている間、ずっとテレビを見ていました。\nDịch: Trong suốt lúc anh ấy tắm, tôi đã liên tục xem tivi.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 彼がシャワーを浴びている間、ずっとテレビを見ていました。\nDịch: Trong suốt lúc anh ấy tắm, tôi đã liên tục xem tivi.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "彼がシャワーを浴びている間、ずっとテレビを見ていました。",
         "vietnamese": "Trong suốt lúc anh ấy tắm, tôi đã liên tục xem tivi.",
@@ -1725,7 +1725,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S001-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 夏休みの間、ずっとアルバイトをしていました。\nDịch: Trong suốt kỳ nghỉ hè, tôi liên tục làm thêm.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 夏休みの間、ずっとアルバイトをしていました。\nDịch: Trong suốt kỳ nghỉ hè, tôi liên tục làm thêm.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "夏休みの間、ずっとアルバイトをしていました。",
         "vietnamese": "Trong suốt kỳ nghỉ hè, tôi liên tục làm thêm.",
@@ -1748,7 +1748,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDA_S009-12345",
       "grammarId": "N3-SKZ-L01-AIDA",
       "hint": "Trong suốt (khoảng thời gian) ...",
-      "explanation": "Câu gốc: 入院している間、友達がずっと世話をしてくれました。\nDịch: Trong suốt thời gian nằm viện, bạn tôi đã luôn chăm sóc cho tôi.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
+      "explanation": "Câu đầy đủ: 入院している間、友達がずっと世話をしてくれました。\nDịch: Trong suốt thời gian nằm viện, bạn tôi đã luôn chăm sóc cho tôi.\nNgữ pháp: ～間（ずっと） - Trong suốt (khoảng thời gian) ...\nGiải thích: Dùng khi muốn nói: \"Trong suốt khoảng thời gian A diễn ra, thì trạng thái/hành động B cũng liên tục diễn ra theo\".",
       "metadata": {
         "japanese": "入院している間、友達がずっと世話をしてくれました。",
         "vietnamese": "Trong suốt thời gian nằm viện, bạn tôi đã luôn chăm sóc cho tôi.",
@@ -1767,7 +1767,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S012-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 学生の間に、運転免許を取っておきたいです。\nDịch: Trong khoảng thời gian còn là học sinh, tôi muốn lấy bằng lái xe.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 学生の間に、運転免許を取っておきたいです。\nDịch: Trong khoảng thời gian còn là học sinh, tôi muốn lấy bằng lái xe.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "originalSentence": "学生の間に、運転免許を取っておきたいです。"
       },
@@ -1829,7 +1829,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S010-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 子供が昼寝をしている間に、本を読みました。\nDịch: Trong lúc con đang ngủ trưa, tôi đã đọc sách.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 子供が昼寝をしている間に、本を読みました。\nDịch: Trong lúc con đang ngủ trưa, tôi đã đọc sách.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "originalSentence": "子供が昼寝をしている間に、本を読みました。"
       },
@@ -1850,7 +1850,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S008-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 私が留守にしている間に、泥棒が入りました。\nDịch: Trong lúc tôi vắng nhà thì trộm đã lẻn vào.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 私が留守にしている間に、泥棒が入りました。\nDịch: Trong lúc tôi vắng nhà thì trộm đã lẻn vào.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "私が留守にしている間に、泥棒が入りました。",
         "vietnamese": "Trong lúc tôi vắng nhà thì trộm đã lẻn vào.",
@@ -1873,7 +1873,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S006-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 先生がいない間に、こっそりお菓子を食べました。\nDịch: Trong lúc thầy giáo không có mặt, tôi đã lén ăn kẹo.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 先生がいない間に、こっそりお菓子を食べました。\nDịch: Trong lúc thầy giáo không có mặt, tôi đã lén ăn kẹo.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "先生がいない間に、こっそりお菓子を食べました。",
         "vietnamese": "Trong lúc thầy giáo không có mặt, tôi đã lén ăn kẹo.",
@@ -1896,7 +1896,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S020-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 仕事が暇な間に、資格の勉強をしています。\nDịch: Trong lúc công việc rảnh rỗi, tôi đang học lấy chứng chỉ.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 仕事が暇な間に、資格の勉強をしています。\nDịch: Trong lúc công việc rảnh rỗi, tôi đang học lấy chứng chỉ.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "仕事が暇な間に、資格の勉強をしています。",
         "vietnamese": "Trong lúc công việc rảnh rỗi, tôi đang học lấy chứng chỉ.",
@@ -1919,7 +1919,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S002-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 日本にいる間に、富士山を見たいです。\nDịch: Trong khoảng thời gian ở Nhật, tôi muốn được nhìn thấy núi Phú Sĩ.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 日本にいる間に、富士山を見たいです。\nDịch: Trong khoảng thời gian ở Nhật, tôi muốn được nhìn thấy núi Phú Sĩ.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "日本にいる間に、富士山を見たいです。",
         "vietnamese": "Trong khoảng thời gian ở Nhật, tôi muốn được nhìn thấy núi Phú Sĩ.",
@@ -1942,7 +1942,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S016-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 親が元気な間に、親孝行をしたいです。\nDịch: Trong lúc bố mẹ còn khỏe mạnh, tôi muốn báo hiếu.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 親が元気な間に、親孝行をしたいです。\nDịch: Trong lúc bố mẹ còn khỏe mạnh, tôi muốn báo hiếu.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "親が元気な間に、親孝行をしたいです。",
         "vietnamese": "Trong lúc bố mẹ còn khỏe mạnh, tôi muốn báo hiếu.",
@@ -1965,7 +1965,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S014-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 電車を待っている間に、自動販売機でジュースを買いました。\nDịch: Trong lúc chờ tàu, tôi đã mua nước trái cây ở máy bán hàng tự động.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 電車を待っている間に、自動販売機でジュースを買いました。\nDịch: Trong lúc chờ tàu, tôi đã mua nước trái cây ở máy bán hàng tự động.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "originalSentence": "電車を待っている間に、自動販売機でジュースを買いました。"
       },
@@ -1986,7 +1986,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S003-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 母が料理している間に、宿題をしました。\nDịch: Trong lúc mẹ đang nấu ăn, tôi đã làm bài tập.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 母が料理している間に、宿題をしました。\nDịch: Trong lúc mẹ đang nấu ăn, tôi đã làm bài tập.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "母が料理している間に、宿題をしました。",
         "vietnamese": "Trong lúc mẹ đang nấu ăn, tôi đã làm bài tập.",
@@ -2003,7 +2003,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S018-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 若くて体力がある間に、世界一周をしてみたいです。\nDịch: Trong lúc còn trẻ và có thể lực, tôi muốn đi vòng quanh thế giới.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 若くて体力がある間に、世界一周をしてみたいです。\nDịch: Trong lúc còn trẻ và có thể lực, tôi muốn đi vòng quanh thế giới.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "originalSentence": "若くて体力がある間に、世界一周をしてみたいです。"
       },
@@ -2024,7 +2024,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S015-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 雨が降っている間に、少し休みましょう。\nDịch: Trong lúc trời đang mưa thì chúng ta hãy nghỉ ngơi một chút.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 雨が降っている間に、少し休みましょう。\nDịch: Trong lúc trời đang mưa thì chúng ta hãy nghỉ ngơi một chút.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "雨が降っている間に、少し休みましょう。",
         "vietnamese": "Trong lúc trời đang mưa thì chúng ta hãy nghỉ ngơi một chút.",
@@ -2047,7 +2047,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S013-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 妻が買い物に行っている間に、部屋を片付けました。\nDịch: Trong lúc vợ đi mua sắm, tôi đã dọn dẹp phòng.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 妻が買い物に行っている間に、部屋を片付けました。\nDịch: Trong lúc vợ đi mua sắm, tôi đã dọn dẹp phòng.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "妻が買い物に行っている間に、部屋を片付けました。",
         "vietnamese": "Trong lúc vợ đi mua sắm, tôi đã dọn dẹp phòng.",
@@ -2064,7 +2064,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S019-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: みんなが寝静まった間に、サンタクロースがプレゼントを置きました。\nDịch: Trong lúc mọi người đã ngủ say, ông già Noel đã đặt quà xuống.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: みんなが寝静まった間に、サンタクロースがプレゼントを置きました。\nDịch: Trong lúc mọi người đã ngủ say, ông già Noel đã đặt quà xuống.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "originalSentence": "みんなが寝静まった間に、サンタクロースがプレゼントを置きました。"
       },
@@ -2126,7 +2126,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S011-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 社長が出張している間に、新しいプロジェクトが始まりました。\nDịch: Trong khoảng thời gian giám đốc đi công tác, dự án mới đã bắt đầu.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 社長が出張している間に、新しいプロジェクトが始まりました。\nDịch: Trong khoảng thời gian giám đốc đi công tác, dự án mới đã bắt đầu.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "originalSentence": "社長が出張している間に、新しいプロジェクトが始まりました。"
       },
@@ -2188,7 +2188,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S017-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 私が旅行している間に、大事な手紙が届きました。\nDịch: Trong lúc tôi đang đi du lịch thì bức thư quan trọng đã được gửi tới.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 私が旅行している間に、大事な手紙が届きました。\nDịch: Trong lúc tôi đang đi du lịch thì bức thư quan trọng đã được gửi tới.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "originalSentence": "私が旅行している間に、大事な手紙が届きました。"
       },
@@ -2209,7 +2209,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S005-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 独身の間に、いろいろなことに挑戦したいです。\nDịch: Trong lúc còn độc thân, tôi muốn thử thách nhiều điều.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 独身の間に、いろいろなことに挑戦したいです。\nDịch: Trong lúc còn độc thân, tôi muốn thử thách nhiều điều.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "独身の間に、いろいろなことに挑戦したいです。",
         "vietnamese": "Trong lúc còn độc thân, tôi muốn thử thách nhiều điều.",
@@ -2226,7 +2226,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S004-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 夏休みの間に、京都へ行きました。\nDịch: Trong khoảng thời gian nghỉ hè, tôi đã đi Kyoto.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 夏休みの間に、京都へ行きました。\nDịch: Trong khoảng thời gian nghỉ hè, tôi đã đi Kyoto.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "originalSentence": "夏休みの間に、京都へ行きました。"
       },
@@ -2288,7 +2288,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S007-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 彼がシャワーを浴びている間に、こっそりメッセージを見ました。\nDịch: Trong lúc anh ấy đang tắm, tôi đã lén xem tin nhắn.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 彼がシャワーを浴びている間に、こっそりメッセージを見ました。\nDịch: Trong lúc anh ấy đang tắm, tôi đã lén xem tin nhắn.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "彼がシャワーを浴びている間に、こっそりメッセージを見ました。",
         "vietnamese": "Trong lúc anh ấy đang tắm, tôi đã lén xem tin nhắn.",
@@ -2311,7 +2311,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S001-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 私が寝ている間に、電話がありました。\nDịch: Trong lúc tôi đang ngủ thì có điện thoại.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 私が寝ている間に、電話がありました。\nDịch: Trong lúc tôi đang ngủ thì có điện thoại.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "私が寝ている間に、電話がありました。",
         "vietnamese": "Trong lúc tôi đang ngủ thì có điện thoại.",
@@ -2334,7 +2334,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-AIDANI_S009-12345",
       "grammarId": "N3-SKZ-L01-AIDANI",
       "hint": "Trong lúc (một khoảnh khắc nào đó) ...",
-      "explanation": "Câu gốc: 明るい間に、庭の掃除を終わらせましょう。\nDịch: Trong lúc trời còn sáng thì hãy dọn dẹp xong khu vườn.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
+      "explanation": "Câu đầy đủ: 明るい間に、庭の掃除を終わらせましょう。\nDịch: Trong lúc trời còn sáng thì hãy dọn dẹp xong khu vườn.\nNgữ pháp: ～間に（瞬間） - Trong lúc (một khoảnh khắc nào đó) ...\nGiải thích: Dùng khi muốn nói: \"Trong khoảng thời gian A đang diễn ra, thì hành động B chen ngang hoặc hoàn thành\".",
       "metadata": {
         "japanese": "明るい間に、庭の掃除を終わらせましょう。",
         "vietnamese": "Trong lúc trời còn sáng thì hãy dọn dẹp xong khu vườn.",
@@ -2353,7 +2353,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S012-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 病気が完全に治ってからでないと、退院できません。\nDịch: Nếu bệnh chưa hoàn toàn khỏi thì không thể xuất viện.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 病気が完全に治ってからでないと、退院できません。\nDịch: Nếu bệnh chưa hoàn toàn khỏi thì không thể xuất viện.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "originalSentence": "病気が完全に治ってからでないと、退院できません。"
       },
@@ -2415,7 +2415,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S010-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 手を洗ってからでないと、ご飯を食べてはいけません。\nDịch: Nếu chưa rửa tay thì không được ăn cơm.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 手を洗ってからでないと、ご飯を食べてはいけません。\nDịch: Nếu chưa rửa tay thì không được ăn cơm.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "originalSentence": "手を洗ってからでないと、ご飯を食べてはいけません。"
       },
@@ -2436,7 +2436,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S008-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 親に相談してからでないと、留学を決めることはできません。\nDịch: Nếu chưa bàn bạc với bố mẹ thì tôi không thể quyết định việc đi du học.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 親に相談してからでないと、留学を決めることはできません。\nDịch: Nếu chưa bàn bạc với bố mẹ thì tôi không thể quyết định việc đi du học.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "親に相談してからでないと、留学を決めることはできません。",
         "vietnamese": "Nếu chưa bàn bạc với bố mẹ thì tôi không thể quyết định việc đi du học.",
@@ -2459,7 +2459,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S006-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 練習してからでないと、本番ではうまくできません。\nDịch: Nếu chưa luyện tập thì không thể làm tốt trong buổi biểu diễn chính thức.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 練習してからでないと、本番ではうまくできません。\nDịch: Nếu chưa luyện tập thì không thể làm tốt trong buổi biểu diễn chính thức.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "練習してからでないと、本番ではうまくできません。",
         "vietnamese": "Nếu chưa luyện tập thì không thể làm tốt trong buổi biểu diễn chính thức.",
@@ -2482,7 +2482,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S020-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: パスワードを入力してからでないと、ログインできません。\nDịch: Nếu chưa nhập mật khẩu thì không thể đăng nhập.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: パスワードを入力してからでないと、ログインできません。\nDịch: Nếu chưa nhập mật khẩu thì không thể đăng nhập.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "パスワードを入力してからでないと、ログインできません。",
         "vietnamese": "Nếu chưa nhập mật khẩu thì không thể đăng nhập.",
@@ -2505,7 +2505,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S002-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 予約してからでないと、ホテルに泊まれません。\nDịch: Nếu chưa đặt trước thì không thể ở khách sạn.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 予約してからでないと、ホテルに泊まれません。\nDịch: Nếu chưa đặt trước thì không thể ở khách sạn.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "予約してからでないと、ホテルに泊まれません。",
         "vietnamese": "Nếu chưa đặt trước thì không thể ở khách sạn.",
@@ -2528,7 +2528,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S016-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 実物を見てからでないと、買うかどうか決められません。\nDịch: Nếu chưa nhìn thấy đồ thật thì tôi không thể quyết định mua hay không.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 実物を見てからでないと、買うかどうか決められません。\nDịch: Nếu chưa nhìn thấy đồ thật thì tôi không thể quyết định mua hay không.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "実物を見てからでないと、買うかどうか決められません。",
         "vietnamese": "Nếu chưa nhìn thấy đồ thật thì tôi không thể quyết định mua hay không.",
@@ -2551,7 +2551,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S014-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 全員が集まってからでないと、会議を始められません。\nDịch: Nếu chưa tập trung đủ mọi người thì không thể bắt đầu cuộc họp.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 全員が集まってからでないと、会議を始められません。\nDịch: Nếu chưa tập trung đủ mọi người thì không thể bắt đầu cuộc họp.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "originalSentence": "全員が集まってからでないと、会議を始められません。"
       },
@@ -2572,7 +2572,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S003-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 申し込んでからでないと、参加できません。\nDịch: Nếu chưa đăng ký thì không thể tham gia.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 申し込んでからでないと、参加できません。\nDịch: Nếu chưa đăng ký thì không thể tham gia.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "申し込んでからでないと、参加できません。",
         "vietnamese": "Nếu chưa đăng ký thì không thể tham gia.",
@@ -2589,7 +2589,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S018-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 試験に合格してからでないと、次のレベルに進めません。\nDịch: Nếu chưa thi đỗ thì không thể lên cấp độ tiếp theo.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 試験に合格してからでないと、次のレベルに進めません。\nDịch: Nếu chưa thi đỗ thì không thể lên cấp độ tiếp theo.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "originalSentence": "試験に合格してからでないと、次のレベルに進めません。"
       },
@@ -2610,7 +2610,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S015-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 安全を確認してからでないと、出発できません。\nDịch: Nếu chưa xác nhận an toàn thì không thể xuất phát.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 安全を確認してからでないと、出発できません。\nDịch: Nếu chưa xác nhận an toàn thì không thể xuất phát.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "安全を確認してからでないと、出発できません。",
         "vietnamese": "Nếu chưa xác nhận an toàn thì không thể xuất phát.",
@@ -2633,7 +2633,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S013-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 免許を取ってからでないと、車を運転してはいけません。\nDịch: Nếu chưa lấy bằng lái thì không được phép lái xe.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 免許を取ってからでないと、車を運転してはいけません。\nDịch: Nếu chưa lấy bằng lái thì không được phép lái xe.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "免許を取ってからでないと、車を運転してはいけません。",
         "vietnamese": "Nếu chưa lấy bằng lái thì không được phép lái xe.",
@@ -2650,7 +2650,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S019-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 熱が下がってからでないと、お風呂に入ってはいけません。\nDịch: Nếu chưa hạ sốt thì không được đi tắm.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 熱が下がってからでないと、お風呂に入ってはいけません。\nDịch: Nếu chưa hạ sốt thì không được đi tắm.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "originalSentence": "熱が下がってからでないと、お風呂に入ってはいけません。"
       },
@@ -2712,7 +2712,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S011-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 上司の許可をもらってからでないと、このデータは使えません。\nDịch: Nếu chưa nhận được sự cho phép của sếp thì không thể sử dụng dữ liệu này.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 上司の許可をもらってからでないと、このデータは使えません。\nDịch: Nếu chưa nhận được sự cho phép của sếp thì không thể sử dụng dữ liệu này.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "originalSentence": "上司の許可をもらってからでないと、このデータは使えません。"
       },
@@ -2774,7 +2774,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S017-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 詳しい説明を聞いてからでないと、契約書にサインできません。\nDịch: Nếu chưa nghe giải thích chi tiết thì tôi không thể ký vào hợp đồng.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 詳しい説明を聞いてからでないと、契約書にサインできません。\nDịch: Nếu chưa nghe giải thích chi tiết thì tôi không thể ký vào hợp đồng.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "originalSentence": "詳しい説明を聞いてからでないと、契約書にサインできません。"
       },
@@ -2795,7 +2795,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S005-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: お金を払ってからでないと、商品を受け取れません。\nDịch: Nếu chưa trả tiền thì không thể nhận hàng.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: お金を払ってからでないと、商品を受け取れません。\nDịch: Nếu chưa trả tiền thì không thể nhận hàng.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "お金を払ってからでないと、商品を受け取れません。",
         "vietnamese": "Nếu chưa trả tiền thì không thể nhận hàng.",
@@ -2812,7 +2812,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S004-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 宿題をしてからでないと、ゲームをしてはいけません。\nDịch: Nếu chưa làm xong bài tập thì không được chơi game.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 宿題をしてからでないと、ゲームをしてはいけません。\nDịch: Nếu chưa làm xong bài tập thì không được chơi game.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "originalSentence": "宿題をしてからでないと、ゲームをしてはいけません。"
       },
@@ -2874,7 +2874,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S007-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: よく考えてからでないと、決めることができません。\nDịch: Nếu chưa suy nghĩ kỹ thì tôi không thể quyết định.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: よく考えてからでないと、決めることができません。\nDịch: Nếu chưa suy nghĩ kỹ thì tôi không thể quyết định.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "よく考えてからでないと、決めることができません。",
         "vietnamese": "Nếu chưa suy nghĩ kỹ thì tôi không thể quyết định.",
@@ -2897,7 +2897,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S001-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 切符を買ってからでないと、電車に乗れません。\nDịch: Nếu chưa mua vé thì không thể lên tàu.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 切符を買ってからでないと、電車に乗れません。\nDịch: Nếu chưa mua vé thì không thể lên tàu.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "切符を買ってからでないと、電車に乗れません。",
         "vietnamese": "Nếu chưa mua vé thì không thể lên tàu.",
@@ -2920,7 +2920,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TEKARA-DENAITO_S009-12345",
       "grammarId": "N3-SKZ-L01-TEKARA-DENAITO",
       "hint": "Nếu chưa ... thì không thể ...",
-      "explanation": "Câu gốc: 説明書をよく読んでからでないと、この機械は使えません。\nDịch: Nếu chưa đọc kỹ sách hướng dẫn thì không thể sử dụng cái máy này.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
+      "explanation": "Câu đầy đủ: 説明書をよく読んでからでないと、この機械は使えません。\nDịch: Nếu chưa đọc kỹ sách hướng dẫn thì không thể sử dụng cái máy này.\nNgữ pháp: ～てからでないと / ～てからでなければ - Nếu chưa ... thì không thể ...\nGiải thích: Dùng khi muốn nhấn mạnh thứ tự trước sau: \"Hành động A bắt buộc phải được thực hiện trước, nếu không có A thì B không thể xảy ra hoặc không được phép xảy ra\".",
       "metadata": {
         "japanese": "説明書をよく読んでからでないと、この機械は使えません。",
         "vietnamese": "Nếu chưa đọc kỹ sách hướng dẫn thì không thể sử dụng cái máy này.",
@@ -2939,7 +2939,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S012-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: 今、駅に向かっているところです。\nDịch: Bây giờ tôi đang hướng đến nhà ga.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: 今、駅に向かっているところです。\nDịch: Bây giờ tôi đang hướng đến nhà ga.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "originalSentence": "今、駅に向かっているところです。"
       },
@@ -3001,7 +3001,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S010-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: 今、友達と話しているところです。\nDịch: Bây giờ tôi đang nói chuyện với bạn.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: 今、友達と話しているところです。\nDịch: Bây giờ tôi đang nói chuyện với bạn.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "originalSentence": "今、友達と話しているところです。"
       },
@@ -3022,7 +3022,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S008-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: 今、日本語を勉強しているところです。\nDịch: Bây giờ tôi đang học tiếng Nhật.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: 今、日本語を勉強しているところです。\nDịch: Bây giờ tôi đang học tiếng Nhật.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "今、日本語を勉強しているところです。",
         "vietnamese": "Bây giờ tôi đang học tiếng Nhật.",
@@ -3045,7 +3045,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S006-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: 今から彼に電話をかけるところです。\nDịch: Bây giờ tôi chuẩn bị gọi điện cho anh ấy.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: 今から彼に電話をかけるところです。\nDịch: Bây giờ tôi chuẩn bị gọi điện cho anh ấy.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "今から彼に電話をかけるところです。",
         "vietnamese": "Bây giờ tôi chuẩn bị gọi điện cho anh ấy.",
@@ -3068,7 +3068,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S020-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: たった今、彼からメールが来たところです。\nDịch: Tôi vừa mới nhận được email từ anh ấy tức thì.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: たった今、彼からメールが来たところです。\nDịch: Tôi vừa mới nhận được email từ anh ấy tức thì.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "たった今、彼からメールが来たところです。",
         "vietnamese": "Tôi vừa mới nhận được email từ anh ấy tức thì.",
@@ -3091,7 +3091,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S002-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: 今から出かけるところです。\nDịch: Bây giờ tôi chuẩn bị đi ra ngoài.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: 今から出かけるところです。\nDịch: Bây giờ tôi chuẩn bị đi ra ngoài.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "今から出かけるところです。",
         "vietnamese": "Bây giờ tôi chuẩn bị đi ra ngoài.",
@@ -3114,7 +3114,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S016-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: 今、宿題が終わったところです。\nDịch: Bây giờ tôi vừa mới làm xong bài tập.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: 今、宿題が終わったところです。\nDịch: Bây giờ tôi vừa mới làm xong bài tập.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "今、宿題が終わったところです。",
         "vietnamese": "Bây giờ tôi vừa mới làm xong bài tập.",
@@ -3137,7 +3137,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S014-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: ちょうど部屋の掃除をしているところです。\nDịch: Đúng lúc này tôi đang dọn dẹp phòng.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: ちょうど部屋の掃除をしているところです。\nDịch: Đúng lúc này tôi đang dọn dẹp phòng.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "originalSentence": "ちょうど部屋の掃除をしているところです。"
       },
@@ -3158,7 +3158,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S003-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: これから勉強するところです。\nDịch: Bây giờ chuẩn bị bắt đầu học.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: これから勉強するところです。\nDịch: Bây giờ chuẩn bị bắt đầu học.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "これから勉強するところです。",
         "vietnamese": "Bây giờ chuẩn bị bắt đầu học.",
@@ -3175,7 +3175,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S018-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: たった今、家に帰ってきたところです。\nDịch: Tôi vừa mới về đến nhà tức thì.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: たった今、家に帰ってきたところです。\nDịch: Tôi vừa mới về đến nhà tức thì.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "originalSentence": "たった今、家に帰ってきたところです。"
       },
@@ -3196,7 +3196,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S015-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: たった今、駅に着いたところです。\nDịch: Tôi vừa mới đến nhà ga tức thì.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: たった今、駅に着いたところです。\nDịch: Tôi vừa mới đến nhà ga tức thì.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "たった今、駅に着いたところです。",
         "vietnamese": "Tôi vừa mới đến nhà ga tức thì.",
@@ -3219,7 +3219,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S013-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: 今、資料を読んでいるところです。\nDịch: Bây giờ tôi đang đọc tài liệu.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: 今、資料を読んでいるところです。\nDịch: Bây giờ tôi đang đọc tài liệu.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "今、資料を読んでいるところです。",
         "vietnamese": "Bây giờ tôi đang đọc tài liệu.",
@@ -3236,7 +3236,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S019-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: 今、レポートを提出したところです。\nDịch: Bây giờ tôi vừa mới nộp báo cáo.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: 今、レポートを提出したところです。\nDịch: Bây giờ tôi vừa mới nộp báo cáo.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "originalSentence": "今、レポートを提出したところです。"
       },
@@ -3298,7 +3298,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S011-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: 今、晩ご飯を作っているところです。\nDịch: Bây giờ tôi đang nấu bữa tối.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: 今、晩ご飯を作っているところです。\nDịch: Bây giờ tôi đang nấu bữa tối.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "originalSentence": "今、晩ご飯を作っているところです。"
       },
@@ -3360,7 +3360,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S017-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: ちょうどご飯を食べたところです。\nDịch: Tôi vừa mới ăn cơm xong đúng lúc này.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: ちょうどご飯を食べたところです。\nDịch: Tôi vừa mới ăn cơm xong đúng lúc này.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "originalSentence": "ちょうどご飯を食べたところです。"
       },
@@ -3381,7 +3381,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S005-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: これから映画が始まるところです。\nDịch: Bây giờ bộ phim chuẩn bị bắt đầu.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: これから映画が始まるところです。\nDịch: Bây giờ bộ phim chuẩn bị bắt đầu.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "これから映画が始まるところです。",
         "vietnamese": "Bây giờ bộ phim chuẩn bị bắt đầu.",
@@ -3398,7 +3398,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S004-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: 今からお風呂に入るところです。\nDịch: Bây giờ chuẩn bị đi tắm.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: 今からお風呂に入るところです。\nDịch: Bây giờ chuẩn bị đi tắm.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "originalSentence": "今からお風呂に入るところです。"
       },
@@ -3460,7 +3460,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S007-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: これから家を出るところです。\nDịch: Bây giờ tôi chuẩn bị ra khỏi nhà.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: これから家を出るところです。\nDịch: Bây giờ tôi chuẩn bị ra khỏi nhà.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "これから家を出るところです。",
         "vietnamese": "Bây giờ tôi chuẩn bị ra khỏi nhà.",
@@ -3483,7 +3483,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S001-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: これからご飯を食べるところです。\nDịch: Bây giờ chuẩn bị ăn cơm.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: これからご飯を食べるところです。\nDịch: Bây giờ chuẩn bị ăn cơm.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "これからご飯を食べるところです。",
         "vietnamese": "Bây giờ chuẩn bị ăn cơm.",
@@ -3506,7 +3506,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3-SKZ-L01-TOKORO_S009-12345",
       "grammarId": "N3-SKZ-L01-TOKORO",
       "hint": "Đúng lúc sắp / đang / vừa mới ...",
-      "explanation": "Câu gốc: ちょうど宿題をしているところです。\nDịch: Đúng lúc này tôi đang làm bài tập.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
+      "explanation": "Câu đầy đủ: ちょうど宿題をしているところです。\nDịch: Đúng lúc này tôi đang làm bài tập.\nNgữ pháp: ～ところだ - Đúng lúc sắp / đang / vừa mới ...\nGiải thích: Nhấn mạnh một thời điểm cụ thể của hành động. Tùy thuộc vào thì của động từ đi trước mà ý nghĩa khác nhau: Vるところ (chuẩn bị làm), Vているところ (đang làm dở), Vたところ (vừa mới làm xong).",
       "metadata": {
         "japanese": "ちょうど宿題をしているところです。",
         "vietnamese": "Đúng lúc này tôi đang làm bài tập.",
@@ -3525,7 +3525,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S012-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 矢印のとおりに、進んでください。\nDịch: Hãy đi theo đúng hướng mũi tên.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 矢印のとおりに、進んでください。\nDịch: Hãy đi theo đúng hướng mũi tên.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "originalSentence": "矢印のとおりに、進んでください。"
       },
@@ -3587,7 +3587,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S010-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 思ったとおり、彼女は今日のパーティーに来ませんでした。\nDịch: Đúng như tôi đã nghĩ, cô ấy đã không đến bữa tiệc hôm nay.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 思ったとおり、彼女は今日のパーティーに来ませんでした。\nDịch: Đúng như tôi đã nghĩ, cô ấy đã không đến bữa tiệc hôm nay.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "originalSentence": "思ったとおり、彼女は今日のパーティーに来ませんでした。"
       },
@@ -3608,7 +3608,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S008-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 先生が言ったとおり、昨日のテストはとても難しかったです。\nDịch: Đúng như lời thầy giáo nói, bài kiểm tra hôm qua rất khó.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 先生が言ったとおり、昨日のテストはとても難しかったです。\nDịch: Đúng như lời thầy giáo nói, bài kiểm tra hôm qua rất khó.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "先生が言ったとおり、昨日のテストはとても難しかったです。",
         "vietnamese": "Đúng như lời thầy giáo nói, bài kiểm tra hôm qua rất khó.",
@@ -3631,7 +3631,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S006-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: この絵のとおりに、紙を切ってください。\nDịch: Hãy cắt giấy theo đúng như bức tranh này.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: この絵のとおりに、紙を切ってください。\nDịch: Hãy cắt giấy theo đúng như bức tranh này.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "この絵のとおりに、紙を切ってください。",
         "vietnamese": "Hãy cắt giấy theo đúng như bức tranh này.",
@@ -3654,7 +3654,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S020-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 噂どおり、あのレストランの料理はとても美味しいです。\nDịch: Đúng như lời đồn, đồ ăn ở nhà hàng đó rất ngon.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 噂どおり、あのレストランの料理はとても美味しいです。\nDịch: Đúng như lời đồn, đồ ăn ở nhà hàng đó rất ngon.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "噂どおり、あのレストランの料理はとても美味しいです。",
         "vietnamese": "Đúng như lời đồn, đồ ăn ở nhà hàng đó rất ngon.",
@@ -3677,7 +3677,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S002-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 説明書に書いてあるとおりに、組み立ててください。\nDịch: Xin hãy lắp ráp theo đúng như được viết trong sách hướng dẫn.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 説明書に書いてあるとおりに、組み立ててください。\nDịch: Xin hãy lắp ráp theo đúng như được viết trong sách hướng dẫn.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "説明書に書いてあるとおりに、組み立ててください。",
         "vietnamese": "Xin hãy lắp ráp theo đúng như được viết trong sách hướng dẫn.",
@@ -3700,7 +3700,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S016-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 彼のアドバイスのとおりにしたら、問題が解決しました。\nDịch: Sau khi tôi làm theo lời khuyên của anh ấy, vấn đề đã được giải quyết.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 彼のアドバイスのとおりにしたら、問題が解決しました。\nDịch: Sau khi tôi làm theo lời khuyên của anh ấy, vấn đề đã được giải quyết.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "彼のアドバイスのとおりにしたら、問題が解決しました。",
         "vietnamese": "Sau khi tôi làm theo lời khuyên của anh ấy, vấn đề đã được giải quyết.",
@@ -3723,7 +3723,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S014-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 映画のストーリーは、私が想像したとおりでした。\nDịch: Cốt truyện của bộ phim đúng như tôi đã tưởng tượng.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 映画のストーリーは、私が想像したとおりでした。\nDịch: Cốt truyện của bộ phim đúng như tôi đã tưởng tượng.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "originalSentence": "映画のストーリーは、私が想像したとおりでした。"
       },
@@ -3744,7 +3744,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S003-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 今から私が言うとおりに、書いてください。\nDịch: Bây giờ xin hãy viết theo đúng như những gì tôi nói.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 今から私が言うとおりに、書いてください。\nDịch: Bây giờ xin hãy viết theo đúng như những gì tôi nói.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "今から私が言うとおりに、書いてください。",
         "vietnamese": "Bây giờ xin hãy viết theo đúng như những gì tôi nói.",
@@ -3761,7 +3761,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S018-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 私が考えたとおりの結末でした。\nDịch: Một cái kết đúng như tôi đã nghĩ.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 私が考えたとおりの結末でした。\nDịch: Một cái kết đúng như tôi đã nghĩ.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "originalSentence": "私が考えたとおりの結末でした。"
       },
@@ -3782,7 +3782,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S015-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 注文どおりの品物が届きました。\nDịch: Hàng hóa đã được giao đến đúng như đơn đặt hàng.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 注文どおりの品物が届きました。\nDịch: Hàng hóa đã được giao đến đúng như đơn đặt hàng.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "注文どおりの品物が届きました。",
         "vietnamese": "Hàng hóa đã được giao đến đúng như đơn đặt hàng.",
@@ -3805,7 +3805,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S013-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: みんなが予想したとおりだ。\nDịch: Thật đúng như mọi người đã dự đoán.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: みんなが予想したとおりだ。\nDịch: Thật đúng như mọi người đã dự đoán.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "みんなが予想したとおりだ。",
         "vietnamese": "Thật đúng như mọi người đã dự đoán.",
@@ -3822,7 +3822,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S019-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: マニュアルのとおりに操作してください。\nDịch: Hãy thao tác đúng theo sách hướng dẫn (manual).\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: マニュアルのとおりに操作してください。\nDịch: Hãy thao tác đúng theo sách hướng dẫn (manual).\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "originalSentence": "マニュアルのとおりに操作してください。"
       },
@@ -3884,7 +3884,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S011-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: この町は、昔私が住んでいたときのまま、記憶のとおりでした。\nDịch: Thị trấn này vẫn y hệt như hồi tôi từng sống, đúng như trong ký ức.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: この町は、昔私が住んでいたときのまま、記憶のとおりでした。\nDịch: Thị trấn này vẫn y hệt như hồi tôi từng sống, đúng như trong ký ức.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "originalSentence": "この町は、昔私が住んでいたときのまま、記憶のとおりでした。"
       },
@@ -3946,7 +3946,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S017-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: スケジュールどおりに電車が出発しました。\nDịch: Chuyến tàu đã xuất phát theo đúng lịch trình.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: スケジュールどおりに電車が出発しました。\nDịch: Chuyến tàu đã xuất phát theo đúng lịch trình.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "originalSentence": "スケジュールどおりに電車が出発しました。"
       },
@@ -3966,7 +3966,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S005-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 予定どおりに、会議は３時に終わりました。\nDịch: Theo đúng kế hoạch, cuộc họp đã kết thúc lúc 3 giờ.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 予定どおりに、会議は３時に終わりました。\nDịch: Theo đúng kế hoạch, cuộc họp đã kết thúc lúc 3 giờ.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "予定どおりに、会議は３時に終わりました。",
         "vietnamese": "Theo đúng kế hoạch, cuộc họp đã kết thúc lúc 3 giờ.",
@@ -3983,7 +3983,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S004-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 予想したとおり、今日の試合は私たちのチームが勝ちました。\nDịch: Đúng như dự đoán, trận đấu hôm nay đội của chúng tôi đã thắng.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 予想したとおり、今日の試合は私たちのチームが勝ちました。\nDịch: Đúng như dự đoán, trận đấu hôm nay đội của chúng tôi đã thắng.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "originalSentence": "予想したとおり、今日の試合は私たちのチームが勝ちました。"
       },
@@ -4045,7 +4045,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S007-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 母が教えてくれたとおりに料理を作ったら、美味しくできました。\nDịch: Sau khi tôi nấu ăn theo đúng như mẹ đã chỉ dạy, món ăn đã rất ngon.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 母が教えてくれたとおりに料理を作ったら、美味しくできました。\nDịch: Sau khi tôi nấu ăn theo đúng như mẹ đã chỉ dạy, món ăn đã rất ngon.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "母が教えてくれたとおりに料理を作ったら、美味しくできました。",
         "vietnamese": "Sau khi tôi nấu ăn theo đúng như mẹ đã chỉ dạy, món ăn đã rất ngon.",
@@ -4068,7 +4068,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S001-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 先輩に教えてもらったとおりに、パソコンを設定しました。\nDịch: Tôi đã cài đặt máy tính theo đúng như tiền bối đã chỉ dạy.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 先輩に教えてもらったとおりに、パソコンを設定しました。\nDịch: Tôi đã cài đặt máy tính theo đúng như tiền bối đã chỉ dạy.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "先輩に教えてもらったとおりに、パソコンを設定しました。",
         "vietnamese": "Tôi đã cài đặt máy tính theo đúng như tiền bối đã chỉ dạy.",
@@ -4091,7 +4091,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G001_S009-12345",
       "grammarId": "N3_L02_G001",
       "hint": "Theo đúng như / Y như ...",
-      "explanation": "Câu gốc: 計画どおりにプロジェクトが進んでいます。\nDịch: Dự án đang tiến triển theo đúng như kế hoạch.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
+      "explanation": "Câu đầy đủ: 計画どおりにプロジェクトが進んでいます。\nDịch: Dự án đang tiến triển theo đúng như kế hoạch.\nNgữ pháp: ～とおりだ・～とおり（に）／～どおりだ・～どおり（に） - Theo đúng như / Y như ...\nGiải thích: Sử dụng khi muốn nói hành động ở vế sau được thực hiện giống hệt, tuân theo đúng nội dung, quy định, dự đoán hay chỉ dẫn ở vế trước.",
       "metadata": {
         "japanese": "計画どおりにプロジェクトが進んでいます。",
         "vietnamese": "Dự án đang tiến triển theo đúng như kế hoạch.",
@@ -4110,7 +4110,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S012-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 努力によって、結果は変わると思います。\nDịch: Tôi nghĩ rằng kết quả sẽ thay đổi tùy theo sự nỗ lực.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 努力によって、結果は変わると思います。\nDịch: Tôi nghĩ rằng kết quả sẽ thay đổi tùy theo sự nỗ lực.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "originalSentence": "努力によって、結果は変わると思います。"
       },
@@ -4172,7 +4172,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S010-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 年齢によって、好みの音楽が異なります。\nDịch: Sở thích âm nhạc sẽ khác nhau tùy vào độ tuổi.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 年齢によって、好みの音楽が異なります。\nDịch: Sở thích âm nhạc sẽ khác nhau tùy vào độ tuổi.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "originalSentence": "年齢によって、好みの音楽が異なります。"
       },
@@ -4193,7 +4193,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S008-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 薬によっては、眠くなる副作用があります。\nDịch: Tùy vào loại thuốc (mà có một số loại) có tác dụng phụ gây buồn ngủ.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 薬によっては、眠くなる副作用があります。\nDịch: Tùy vào loại thuốc (mà có một số loại) có tác dụng phụ gây buồn ngủ.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "薬によっては、眠くなる副作用があります。",
         "vietnamese": "Tùy vào loại thuốc (mà có một số loại) có tác dụng phụ gây buồn ngủ.",
@@ -4216,7 +4216,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S006-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 経験によって、給料が違います。\nDịch: Tiền lương sẽ khác nhau tùy vào kinh nghiệm.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 経験によって、給料が違います。\nDịch: Tiền lương sẽ khác nhau tùy vào kinh nghiệm.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "経験によって、給料が違います。",
         "vietnamese": "Tiền lương sẽ khác nhau tùy vào kinh nghiệm.",
@@ -4239,7 +4239,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S020-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 商品によっては、返品できないものもあります。\nDịch: Tùy theo sản phẩm (mà có những loại) không thể trả lại được.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 商品によっては、返品できないものもあります。\nDịch: Tùy theo sản phẩm (mà có những loại) không thể trả lại được.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "商品によっては、返品できないものもあります。",
         "vietnamese": "Tùy theo sản phẩm (mà có những loại) không thể trả lại được.",
@@ -4262,7 +4262,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S002-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 人によって、考え方が異なります。\nDịch: Tùy vào mỗi người mà cách suy nghĩ sẽ khác biệt.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 人によって、考え方が異なります。\nDịch: Tùy vào mỗi người mà cách suy nghĩ sẽ khác biệt.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "人によって、考え方が異なります。",
         "vietnamese": "Tùy vào mỗi người mà cách suy nghĩ sẽ khác biệt.",
@@ -4285,7 +4285,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S016-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 時間帯によって、電気の料金が違います。\nDịch: Giá điện sẽ khác nhau tùy theo khung giờ.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 時間帯によって、電気の料金が違います。\nDịch: Giá điện sẽ khác nhau tùy theo khung giờ.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "時間帯によって、電気の料金が違います。",
         "vietnamese": "Giá điện sẽ khác nhau tùy theo khung giờ.",
@@ -4308,7 +4308,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S014-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 交通機関によって、かかる時間が違います。\nDịch: Tùy vào phương tiện giao thông mà thời gian mất sẽ khác nhau.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 交通機関によって、かかる時間が違います。\nDịch: Tùy vào phương tiện giao thông mà thời gian mất sẽ khác nhau.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "originalSentence": "交通機関によって、かかる時間が違います。"
       },
@@ -4329,7 +4329,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S003-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 季節によって、見える景色が変わります。\nDịch: Tùy vào mùa mà phong cảnh có thể nhìn thấy sẽ thay đổi.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 季節によって、見える景色が変わります。\nDịch: Tùy vào mùa mà phong cảnh có thể nhìn thấy sẽ thay đổi.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "季節によって、見える景色が変わります。",
         "vietnamese": "Tùy vào mùa mà phong cảnh có thể nhìn thấy sẽ thay đổi.",
@@ -4346,7 +4346,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S018-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 読む本によって、得られる知識が違います。\nDịch: Lượng kiến thức nhận được sẽ khác nhau tùy vào quyển sách mà bạn đọc.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 読む本によって、得られる知識が違います。\nDịch: Lượng kiến thức nhận được sẽ khác nhau tùy vào quyển sách mà bạn đọc.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "originalSentence": "読む本によって、得られる知識が違います。"
       },
@@ -4366,7 +4366,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S015-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 地域によって、ゴミの出し方が異なります。\nDịch: Tùy vào từng khu vực mà cách đổ rác sẽ khác nhau.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 地域によって、ゴミの出し方が異なります。\nDịch: Tùy vào từng khu vực mà cách đổ rác sẽ khác nhau.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "地域によって、ゴミの出し方が異なります。",
         "vietnamese": "Tùy vào từng khu vực mà cách đổ rác sẽ khác nhau.",
@@ -4389,7 +4389,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S013-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 人によっては、この映画は退屈だと感じるかもしれません。\nDịch: Tùy vào người xem (có những người) có thể cảm thấy bộ phim này nhàm chán.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 人によっては、この映画は退屈だと感じるかもしれません。\nDịch: Tùy vào người xem (có những người) có thể cảm thấy bộ phim này nhàm chán.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "人によっては、この映画は退屈だと感じるかもしれません。",
         "vietnamese": "Tùy vào người xem (có những người) có thể cảm thấy bộ phim này nhàm chán.",
@@ -4406,7 +4406,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S019-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 先生によって、教え方が異なります。\nDịch: Cách dạy học sẽ khác biệt tùy vào từng giáo viên.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 先生によって、教え方が異なります。\nDịch: Cách dạy học sẽ khác biệt tùy vào từng giáo viên.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "originalSentence": "先生によって、教え方が異なります。"
       },
@@ -4468,7 +4468,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S011-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 状況によっては、計画を変更する必要があります。\nDịch: Tùy vào tình hình (trong một số trường hợp) mà cần phải thay đổi kế hoạch.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 状況によっては、計画を変更する必要があります。\nDịch: Tùy vào tình hình (trong một số trường hợp) mà cần phải thay đổi kế hoạch.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "originalSentence": "状況によっては、計画を変更する必要があります。"
       },
@@ -4530,7 +4530,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S017-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 相手によっては、敬語を使わなければなりません。\nDịch: Tùy vào đối tượng (có những người) mà mình phải sử dụng kính ngữ.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 相手によっては、敬語を使わなければなりません。\nDịch: Tùy vào đối tượng (có những người) mà mình phải sử dụng kính ngữ.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "originalSentence": "相手によっては、敬語を使わなければなりません。"
       },
@@ -4550,7 +4550,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S005-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 天気によっては、明日のイベントは中止になるかもしれません。\nDịch: Tùy thuộc vào thời tiết mà sự kiện ngày mai có thể bị hủy (đôi khi xảy ra).\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 天気によっては、明日のイベントは中止になるかもしれません。\nDịch: Tùy thuộc vào thời tiết mà sự kiện ngày mai có thể bị hủy (đôi khi xảy ra).\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "天気によっては、明日のイベントは中止になるかもしれません。",
         "vietnamese": "Tùy thuộc vào thời tiết mà sự kiện ngày mai có thể bị hủy (đôi khi xảy ra).",
@@ -4567,7 +4567,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S004-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 時代によって、流行する服が変わります。\nDịch: Tùy vào từng thời đại mà quần áo thịnh hành sẽ thay đổi.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 時代によって、流行する服が変わります。\nDịch: Tùy vào từng thời đại mà quần áo thịnh hành sẽ thay đổi.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "originalSentence": "時代によって、流行する服が変わります。"
       },
@@ -4629,7 +4629,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S007-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 料理の味は、作る人によって大きく変わります。\nDịch: Vị của món ăn thay đổi rất lớn tùy vào người nấu.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 料理の味は、作る人によって大きく変わります。\nDịch: Vị của món ăn thay đổi rất lớn tùy vào người nấu.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "料理の味は、作る人によって大きく変わります。",
         "vietnamese": "Vị của món ăn thay đổi rất lớn tùy vào người nấu.",
@@ -4652,7 +4652,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S001-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 国によって、文化や習慣が違います。\nDịch: Tùy vào mỗi quốc gia mà văn hóa và phong tục sẽ khác nhau.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 国によって、文化や習慣が違います。\nDịch: Tùy vào mỗi quốc gia mà văn hóa và phong tục sẽ khác nhau.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "国によって、文化や習慣が違います。",
         "vietnamese": "Tùy vào mỗi quốc gia mà văn hóa và phong tục sẽ khác nhau.",
@@ -4675,7 +4675,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G002_S009-12345",
       "grammarId": "N3_L02_G002",
       "hint": "Tùy vào / Tùy theo ... mà khác nhau",
-      "explanation": "Câu gốc: 会社によって、ルールが違います。\nDịch: Quy tắc sẽ khác nhau tùy thuộc vào mỗi công ty.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
+      "explanation": "Câu đầy đủ: 会社によって、ルールが違います。\nDịch: Quy tắc sẽ khác nhau tùy thuộc vào mỗi công ty.\nNgữ pháp: ～によって・～によっては - Tùy vào / Tùy theo ... mà khác nhau\nGiải thích: Diễn tả ý nghĩa: tùy thuộc vào từng người, từng nơi, từng thời điểm hay từng trường hợp (A) mà kết quả, cách thức hoặc sự việc (B) sẽ khác nhau hoặc thay đổi theo.",
       "metadata": {
         "japanese": "会社によって、ルールが違います。",
         "vietnamese": "Quy tắc sẽ khác nhau tùy thuộc vào mỗi công ty.",
@@ -4694,7 +4694,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S012-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 友達と話すたびに、元気をもらえます。\nDịch: Mỗi khi nói chuyện với bạn bè, tôi lại nhận được sự động viên.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 友達と話すたびに、元気をもらえます。\nDịch: Mỗi khi nói chuyện với bạn bè, tôi lại nhận được sự động viên.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "originalSentence": "友達と話すたびに、元気をもらえます。"
       },
@@ -4756,7 +4756,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S010-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 引っ越しのたびに、荷物を捨てるので物が減りました。\nDịch: Vì cứ mỗi lần chuyển nhà là tôi vứt bớt đồ đạc nên đồ đã ít đi.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 引っ越しのたびに、荷物を捨てるので物が減りました。\nDịch: Vì cứ mỗi lần chuyển nhà là tôi vứt bớt đồ đạc nên đồ đã ít đi.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "originalSentence": "引っ越しのたびに、荷物を捨てるので物が減りました。"
       },
@@ -4777,7 +4777,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S008-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: コンビニに行くたびに、お菓子を買ってしまいます。\nDịch: Cứ mỗi lần đi cửa hàng tiện lợi là tôi lại lỡ mua bánh kẹo.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: コンビニに行くたびに、お菓子を買ってしまいます。\nDịch: Cứ mỗi lần đi cửa hàng tiện lợi là tôi lại lỡ mua bánh kẹo.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "コンビニに行くたびに、お菓子を買ってしまいます。",
         "vietnamese": "Cứ mỗi lần đi cửa hàng tiện lợi là tôi lại lỡ mua bánh kẹo.",
@@ -4800,7 +4800,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S006-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: この曲を聞くたびに、昔の恋人を思い出して泣いてしまいます。\nDịch: Mỗi khi nghe khúc nhạc này, tôi lại nhớ người yêu cũ và rơi nước mắt.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: この曲を聞くたびに、昔の恋人を思い出して泣いてしまいます。\nDịch: Mỗi khi nghe khúc nhạc này, tôi lại nhớ người yêu cũ và rơi nước mắt.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "この曲を聞くたびに、昔の恋人を思い出して泣いてしまいます。",
         "vietnamese": "Mỗi khi nghe khúc nhạc này, tôi lại nhớ người yêu cũ và rơi nước mắt.",
@@ -4823,7 +4823,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S020-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 彼の話を聞くたびに、本当にすごい人だと思います。\nDịch: Mỗi lần nghe anh ấy nói chuyện, tôi đều nghĩ anh ấy thực sự là người tuyệt vời.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 彼の話を聞くたびに、本当にすごい人だと思います。\nDịch: Mỗi lần nghe anh ấy nói chuyện, tôi đều nghĩ anh ấy thực sự là người tuyệt vời.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "彼の話を聞くたびに、本当にすごい人だと思います。",
         "vietnamese": "Mỗi lần nghe anh ấy nói chuyện, tôi đều nghĩ anh ấy thực sự là người tuyệt vời.",
@@ -4846,7 +4846,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S002-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 父は出張のたびに、お土産を買ってきてくれます。\nDịch: Bố tôi cứ mỗi lần đi công tác lại mua quà lưu niệm về cho tôi.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 父は出張のたびに、お土産を買ってきてくれます。\nDịch: Bố tôi cứ mỗi lần đi công tác lại mua quà lưu niệm về cho tôi.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "父は出張のたびに、お土産を買ってきてくれます。",
         "vietnamese": "Bố tôi cứ mỗi lần đi công tác lại mua quà lưu niệm về cho tôi.",
@@ -4869,7 +4869,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S016-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 誕生日が来るたびに、両親への感謝の気持ちが強くなります。\nDịch: Mỗi khi sinh nhật đến, lòng biết ơn đối với bố mẹ lại mạnh mẽ hơn.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 誕生日が来るたびに、両親への感謝の気持ちが強くなります。\nDịch: Mỗi khi sinh nhật đến, lòng biết ơn đối với bố mẹ lại mạnh mẽ hơn.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "誕生日が来るたびに、両親への感謝の気持ちが強くなります。",
         "vietnamese": "Mỗi khi sinh nhật đến, lòng biết ơn đối với bố mẹ lại mạnh mẽ hơn.",
@@ -4892,7 +4892,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S014-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 給料日のたびに、家族でレストランに行きます。\nDịch: Cứ mỗi lần đến ngày nhận lương, cả nhà tôi lại đi nhà hàng.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 給料日のたびに、家族でレストランに行きます。\nDịch: Cứ mỗi lần đến ngày nhận lương, cả nhà tôi lại đi nhà hàng.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "originalSentence": "給料日のたびに、家族でレストランに行きます。"
       },
@@ -4913,7 +4913,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S003-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 彼女は会うたびに、きれいになっていきます。\nDịch: Cô ấy cứ mỗi lần gặp lại trở nên xinh đẹp hơn.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 彼女は会うたびに、きれいになっていきます。\nDịch: Cô ấy cứ mỗi lần gặp lại trở nên xinh đẹp hơn.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "彼女は会うたびに、きれいになっていきます。",
         "vietnamese": "Cô ấy cứ mỗi lần gặp lại trở nên xinh đẹp hơn.",
@@ -4930,7 +4930,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S018-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 買い物のたびに、エコバッグを持っていきます。\nDịch: Mỗi lần đi mua sắm, tôi đều mang theo túi bảo vệ môi trường.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 買い物のたびに、エコバッグを持っていきます。\nDịch: Mỗi lần đi mua sắm, tôi đều mang theo túi bảo vệ môi trường.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "originalSentence": "買い物のたびに、エコバッグを持っていきます。"
       },
@@ -4950,7 +4950,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S015-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 本を読むたびに、新しい発見があります。\nDịch: Mỗi lần đọc sách, tôi lại có những khám phá mới.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 本を読むたびに、新しい発見があります。\nDịch: Mỗi lần đọc sách, tôi lại có những khám phá mới.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "本を読むたびに、新しい発見があります。",
         "vietnamese": "Mỗi lần đọc sách, tôi lại có những khám phá mới.",
@@ -4973,7 +4973,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S013-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 映画を見るたびに、感動して涙が出ます。\nDịch: Mỗi lần xem phim, tôi lại cảm động rớt nước mắt.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 映画を見るたびに、感動して涙が出ます。\nDịch: Mỗi lần xem phim, tôi lại cảm động rớt nước mắt.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "映画を見るたびに、感動して涙が出ます。",
         "vietnamese": "Mỗi lần xem phim, tôi lại cảm động rớt nước mắt.",
@@ -4990,7 +4990,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S019-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 季節が変わるたびに、服を買いたくなります。\nDịch: Cứ mỗi lần chuyển mùa là tôi lại muốn mua quần áo.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 季節が変わるたびに、服を買いたくなります。\nDịch: Cứ mỗi lần chuyển mùa là tôi lại muốn mua quần áo.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "originalSentence": "季節が変わるたびに、服を買いたくなります。"
       },
@@ -5052,7 +5052,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S011-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 実家に帰るたびに、母の料理の美味しさに感動します。\nDịch: Mỗi lần về nhà đẻ, tôi lại cảm động trước sự ngon miệng của món ăn mẹ nấu.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 実家に帰るたびに、母の料理の美味しさに感動します。\nDịch: Mỗi lần về nhà đẻ, tôi lại cảm động trước sự ngon miệng của món ăn mẹ nấu.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "originalSentence": "実家に帰るたびに、母の料理の美味しさに感動します。"
       },
@@ -5114,7 +5114,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S017-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 英語を話すたびに、自分の発音が気になります。\nDịch: Mỗi khi nói tiếng Anh, tôi lại để ý đến phát âm của mình.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 英語を話すたびに、自分の発音が気になります。\nDịch: Mỗi khi nói tiếng Anh, tôi lại để ý đến phát âm của mình.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "originalSentence": "英語を話すたびに、自分の発音が気になります。"
       },
@@ -5135,7 +5135,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S005-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 日本へ行くたびに、新しい友達ができます。\nDịch: Mỗi lần đi Nhật, tôi lại có thêm bạn mới.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 日本へ行くたびに、新しい友達ができます。\nDịch: Mỗi lần đi Nhật, tôi lại có thêm bạn mới.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "日本へ行くたびに、新しい友達ができます。",
         "vietnamese": "Mỗi lần đi Nhật, tôi lại có thêm bạn mới.",
@@ -5152,7 +5152,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S004-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 辞書を引くたびに、新しい漢字を覚えます。\nDịch: Mỗi lần tra từ điển, tôi lại nhớ thêm được chữ Kanji mới.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 辞書を引くたびに、新しい漢字を覚えます。\nDịch: Mỗi lần tra từ điển, tôi lại nhớ thêm được chữ Kanji mới.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "originalSentence": "辞書を引くたびに、新しい漢字を覚えます。"
       },
@@ -5214,7 +5214,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S007-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 彼は試験のたびに、お腹が痛くなります。\nDịch: Anh ấy cứ mỗi lần có kỳ thi là lại bị đau bụng.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 彼は試験のたびに、お腹が痛くなります。\nDịch: Anh ấy cứ mỗi lần có kỳ thi là lại bị đau bụng.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "彼は試験のたびに、お腹が痛くなります。",
         "vietnamese": "Anh ấy cứ mỗi lần có kỳ thi là lại bị đau bụng.",
@@ -5237,7 +5237,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S001-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: この写真を見るたびに、学生時代を思い出します。\nDịch: Mỗi khi nhìn bức ảnh này, tôi lại nhớ về thời sinh viên.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: この写真を見るたびに、学生時代を思い出します。\nDịch: Mỗi khi nhìn bức ảnh này, tôi lại nhớ về thời sinh viên.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "この写真を見るたびに、学生時代を思い出します。",
         "vietnamese": "Mỗi khi nhìn bức ảnh này, tôi lại nhớ về thời sinh viên.",
@@ -5260,7 +5260,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G003_S009-12345",
       "grammarId": "N3_L02_G003",
       "hint": "Mỗi khi / Cứ mỗi lần ...",
-      "explanation": "Câu gốc: 失敗するたびに、何かを学ぶことができます。\nDịch: Mỗi lần thất bại, chúng ta lại có thể học được một điều gì đó.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
+      "explanation": "Câu đầy đủ: 失敗するたびに、何かを学ぶことができます。\nDịch: Mỗi lần thất bại, chúng ta lại có thể học được một điều gì đó.\nNgữ pháp: ～たびに - Mỗi khi / Cứ mỗi lần ...\nGiải thích: Dùng khi muốn nói: \"Cứ mỗi lần hành động A xảy ra, thì chắc chắn hành động/sự việc B cũng sẽ xảy ra theo\". Nhấn mạnh tính lặp đi lặp lại một cách thường xuyên.",
       "metadata": {
         "japanese": "失敗するたびに、何かを学ぶことができます。",
         "vietnamese": "Mỗi lần thất bại, chúng ta lại có thể học được một điều gì đó.",
@@ -5279,7 +5279,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S012-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 忙しい人ほど、時間の使い方が上手です。\nDịch: Người càng bận rộn thì cách sử dụng thời gian càng giỏi.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 忙しい人ほど、時間の使い方が上手です。\nDịch: Người càng bận rộn thì cách sử dụng thời gian càng giỏi.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "originalSentence": "忙しい人ほど、時間の使い方が上手です。"
       },
@@ -5341,7 +5341,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S010-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 会場は広ければ広いほど、多くの人が入れます。\nDịch: Hội trường càng rộng thì càng có nhiều người vào được.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 会場は広ければ広いほど、多くの人が入れます。\nDịch: Hội trường càng rộng thì càng có nhiều người vào được.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "originalSentence": "会場は広ければ広いほど、多くの人が入れます。"
       },
@@ -5362,7 +5362,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S008-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 物価は安ければ安いほど、生活が楽になります。\nDịch: Vật giá càng rẻ thì cuộc sống càng dễ chịu.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 物価は安ければ安いほど、生活が楽になります。\nDịch: Vật giá càng rẻ thì cuộc sống càng dễ chịu.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "物価は安ければ安いほど、生活が楽になります。",
         "vietnamese": "Vật giá càng rẻ thì cuộc sống càng dễ chịu.",
@@ -5385,7 +5385,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S006-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 料理は簡単なら簡単なほど、ありがたいです。\nDịch: Nấu ăn càng đơn giản thì càng tốt.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 料理は簡単なら簡単なほど、ありがたいです。\nDịch: Nấu ăn càng đơn giản thì càng tốt.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "料理は簡単なら簡単なほど、ありがたいです。",
         "vietnamese": "Nấu ăn càng đơn giản thì càng tốt.",
@@ -5408,7 +5408,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S020-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 経験を重ねれば重ねるほど、自信がついてきます。\nDịch: Càng tích lũy kinh nghiệm thì bạn sẽ càng tự tin.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 経験を重ねれば重ねるほど、自信がついてきます。\nDịch: Càng tích lũy kinh nghiệm thì bạn sẽ càng tự tin.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "経験を重ねれば重ねるほど、自信がついてきます。",
         "vietnamese": "Càng tích lũy kinh nghiệm thì bạn sẽ càng tự tin.",
@@ -5431,7 +5431,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S002-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 荷物は軽ければ軽いほど、旅行に便利です。\nDịch: Hành lý càng nhẹ thì càng tiện lợi cho chuyến du lịch.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 荷物は軽ければ軽いほど、旅行に便利です。\nDịch: Hành lý càng nhẹ thì càng tiện lợi cho chuyến du lịch.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "荷物は軽ければ軽いほど、旅行に便利です。",
         "vietnamese": "Hành lý càng nhẹ thì càng tiện lợi cho chuyến du lịch.",
@@ -5454,7 +5454,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S016-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 給料は高ければ高いほど嬉しいです。\nDịch: Lương thì càng cao sẽ càng vui.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 給料は高ければ高いほど嬉しいです。\nDịch: Lương thì càng cao sẽ càng vui.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "給料は高ければ高いほど嬉しいです。",
         "vietnamese": "Lương thì càng cao sẽ càng vui.",
@@ -5477,7 +5477,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S014-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 知識が増えれば増えるほど、自分の無知に気づきます。\nDịch: Càng nhiều kiến thức, bạn sẽ càng nhận ra sự thiếu hiểu biết của bản thân.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 知識が増えれば増えるほど、自分の無知に気づきます。\nDịch: Càng nhiều kiến thức, bạn sẽ càng nhận ra sự thiếu hiểu biết của bản thân.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "originalSentence": "知識が増えれば増えるほど、自分の無知に気づきます。"
       },
@@ -5498,7 +5498,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S003-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: この本は、読めば読むほど面白くなります。\nDịch: Quyển sách này càng đọc thì càng thấy thú vị.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: この本は、読めば読むほど面白くなります。\nDịch: Quyển sách này càng đọc thì càng thấy thú vị.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "この本は、読めば読むほど面白くなります。",
         "vietnamese": "Quyển sách này càng đọc thì càng thấy thú vị.",
@@ -5515,7 +5515,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S018-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 車は便利なら便利なほど、運動不足になります。\nDịch: Xe ô tô thì càng tiện lợi sẽ càng dẫn đến thiếu vận động.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 車は便利なら便利なほど、運動不足になります。\nDịch: Xe ô tô thì càng tiện lợi sẽ càng dẫn đến thiếu vận động.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "originalSentence": "車は便利なら便利なほど、運動不足になります。"
       },
@@ -5536,7 +5536,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S015-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 真面目な人ほど、ストレスを感じやすいです。\nDịch: Người càng nghiêm túc thì càng dễ cảm thấy căng thẳng.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 真面目な人ほど、ストレスを感じやすいです。\nDịch: Người càng nghiêm túc thì càng dễ cảm thấy căng thẳng.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "真面目な人ほど、ストレスを感じやすいです。",
         "vietnamese": "Người càng nghiêm túc thì càng dễ cảm thấy căng thẳng.",
@@ -5559,7 +5559,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S013-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 富士山は、上に登れば登るほど寒くなります。\nDịch: Núi Phú Sĩ thì càng leo lên cao sẽ càng lạnh.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 富士山は、上に登れば登るほど寒くなります。\nDịch: Núi Phú Sĩ thì càng leo lên cao sẽ càng lạnh.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "富士山は、上に登れば登るほど寒くなります。",
         "vietnamese": "Núi Phú Sĩ thì càng leo lên cao sẽ càng lạnh.",
@@ -5576,7 +5576,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S019-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 薬は新しければ新しいほど、値段が高い傾向があります。\nDịch: Thuốc thì càng mới sẽ càng có xu hướng giá đắt.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 薬は新しければ新しいほど、値段が高い傾向があります。\nDịch: Thuốc thì càng mới sẽ càng có xu hướng giá đắt.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "originalSentence": "薬は新しければ新しいほど、値段が高い傾向があります。"
       },
@@ -5638,7 +5638,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S011-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: デザインはシンプルならシンプルなほど、美しいと思います。\nDịch: Tôi nghĩ thiết kế càng đơn giản thì càng đẹp.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: デザインはシンプルならシンプルなほど、美しいと思います。\nDịch: Tôi nghĩ thiết kế càng đơn giản thì càng đẹp.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "originalSentence": "デザインはシンプルならシンプルなほど、美しいと思います。"
       },
@@ -5700,7 +5700,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S017-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 考えれば考えるほど、分からなくなってきました。\nDịch: Càng nghĩ thì tôi càng trở nên không hiểu gì cả.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 考えれば考えるほど、分からなくなってきました。\nDịch: Càng nghĩ thì tôi càng trở nên không hiểu gì cả.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "originalSentence": "考えれば考えるほど、分からなくなってきました。"
       },
@@ -5719,7 +5719,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S005-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: パソコンの操作は、使えば使うほど慣れてきます。\nDịch: Thao tác máy tính thì càng dùng nhiều sẽ càng quen.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: パソコンの操作は、使えば使うほど慣れてきます。\nDịch: Thao tác máy tính thì càng dùng nhiều sẽ càng quen.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "パソコンの操作は、使えば使うほど慣れてきます。",
         "vietnamese": "Thao tác máy tính thì càng dùng nhiều sẽ càng quen.",
@@ -5736,7 +5736,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S004-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: アパートは駅から近ければ近いほど、家賃が高くなります。\nDịch: Căn hộ càng gần nhà ga thì tiền thuê nhà càng cao.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: アパートは駅から近ければ近いほど、家賃が高くなります。\nDịch: Căn hộ càng gần nhà ga thì tiền thuê nhà càng cao.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "originalSentence": "アパートは駅から近ければ近いほど、家賃が高くなります。"
       },
@@ -5798,7 +5798,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S007-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 睡眠時間は長ければ長いほどいいというわけではありません。\nDịch: Thời gian ngủ không hẳn là cứ càng dài thì càng tốt.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 睡眠時間は長ければ長いほどいいというわけではありません。\nDịch: Thời gian ngủ không hẳn là cứ càng dài thì càng tốt.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "睡眠時間は長ければ長いほどいいというわけではありません。",
         "vietnamese": "Thời gian ngủ không hẳn là cứ càng dài thì càng tốt.",
@@ -5821,7 +5821,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S001-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 外国語は、勉強すればするほど難しくなります。\nDịch: Ngoại ngữ thì càng học càng trở nên khó.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 外国語は、勉強すればするほど難しくなります。\nDịch: Ngoại ngữ thì càng học càng trở nên khó.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "外国語は、勉強すればするほど難しくなります。",
         "vietnamese": "Ngoại ngữ thì càng học càng trở nên khó.",
@@ -5844,7 +5844,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G004_S009-12345",
       "grammarId": "N3_L02_G004",
       "hint": "Càng ... càng ...",
-      "explanation": "Câu gốc: 練習すればするほど、ピアノが上手になります。\nDịch: Càng luyện tập thì đánh piano càng giỏi.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
+      "explanation": "Câu đầy đủ: 練習すればするほど、ピアノが上手になります。\nDịch: Càng luyện tập thì đánh piano càng giỏi.\nNgữ pháp: （～ば）～ほど・（～なら）～ほど・～ほど - Càng ... càng ...\nGiải thích: Diễn tả ý nghĩa: Nếu mức độ của A tăng lên thì mức độ của B cũng tăng lên (hoặc giảm đi) tương ứng.",
       "metadata": {
         "japanese": "練習すればするほど、ピアノが上手になります。",
         "vietnamese": "Càng luyện tập thì đánh piano càng giỏi.",
@@ -5863,7 +5863,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S012-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 病院へお見舞いに行くついでに、花を買いました。\nDịch: Nhân tiện đến bệnh viện thăm người ốm, tôi đã mua hoa.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 病院へお見舞いに行くついでに、花を買いました。\nDịch: Nhân tiện đến bệnh viện thăm người ốm, tôi đã mua hoa.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "originalSentence": "病院へお見舞いに行くついでに、花を買いました。"
       },
@@ -5925,7 +5925,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S010-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 洗濯のついでに、靴も洗いました。\nDịch: Nhân tiện giặt giũ, tôi đã giặt luôn cả giày.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 洗濯のついでに、靴も洗いました。\nDịch: Nhân tiện giặt giũ, tôi đã giặt luôn cả giày.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "originalSentence": "洗濯のついでに、靴も洗いました。"
       },
@@ -5945,7 +5945,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S008-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: ゴミを捨てるついでに、ポストの手紙を見てきてください。\nDịch: Nhân tiện đi vứt rác, hãy xem giúp thư trong hòm nhé.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: ゴミを捨てるついでに、ポストの手紙を見てきてください。\nDịch: Nhân tiện đi vứt rác, hãy xem giúp thư trong hòm nhé.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "ゴミを捨てるついでに、ポストの手紙を見てきてください。",
         "vietnamese": "Nhân tiện đi vứt rác, hãy xem giúp thư trong hòm nhé.",
@@ -5968,7 +5968,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S006-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 図書館へ本を返しに行くついでに、新しい本を借りました。\nDịch: Nhân tiện đi trả sách cho thư viện, tôi đã mượn cuốn sách mới.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 図書館へ本を返しに行くついでに、新しい本を借りました。\nDịch: Nhân tiện đi trả sách cho thư viện, tôi đã mượn cuốn sách mới.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "図書館へ本を返しに行くついでに、新しい本を借りました。",
         "vietnamese": "Nhân tiện đi trả sách cho thư viện, tôi đã mượn cuốn sách mới.",
@@ -5991,7 +5991,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S020-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 本屋に寄るついでに、文房具も買いました。\nDịch: Nhân tiện ghé hiệu sách, tôi đã mua luôn cả văn phòng phẩm.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 本屋に寄るついでに、文房具も買いました。\nDịch: Nhân tiện ghé hiệu sách, tôi đã mua luôn cả văn phòng phẩm.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "本屋に寄るついでに、文房具も買いました。",
         "vietnamese": "Nhân tiện ghé hiệu sách, tôi đã mua luôn cả văn phòng phẩm.",
@@ -6014,7 +6014,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S002-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: スーパーへ買い物のついでに、本屋へ行きました。\nDịch: Nhân tiện đi siêu thị mua sắm, tôi đã đến hiệu sách.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: スーパーへ買い物のついでに、本屋へ行きました。\nDịch: Nhân tiện đi siêu thị mua sắm, tôi đã đến hiệu sách.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "スーパーへ買い物のついでに、本屋へ行きました。",
         "vietnamese": "Nhân tiện đi siêu thị mua sắm, tôi đã đến hiệu sách.",
@@ -6037,7 +6037,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S016-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 外に出るついでに、ジュースを買ってきて。\nDịch: Nhân tiện ra ngoài thì mua nước trái cây về cho tôi nhé.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 外に出るついでに、ジュースを買ってきて。\nDịch: Nhân tiện ra ngoài thì mua nước trái cây về cho tôi nhé.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "外に出るついでに、ジュースを買ってきて。",
         "vietnamese": "Nhân tiện ra ngoài thì mua nước trái cây về cho tôi nhé.",
@@ -6060,7 +6060,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S014-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: お茶をいれるついでに、私にも一杯お願いします。\nDịch: Nhân tiện pha trà, pha cho tôi một cốc luôn nhé.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: お茶をいれるついでに、私にも一杯お願いします。\nDịch: Nhân tiện pha trà, pha cho tôi một cốc luôn nhé.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "originalSentence": "お茶をいれるついでに、私にも一杯お願いします。"
       },
@@ -6081,7 +6081,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S003-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 散歩のついでに、コンビニでパンを買ってきました。\nDịch: Nhân tiện đi dạo, tôi đã mua bánh mì ở cửa hàng tiện lợi.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 散歩のついでに、コンビニでパンを買ってきました。\nDịch: Nhân tiện đi dạo, tôi đã mua bánh mì ở cửa hàng tiện lợi.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "散歩のついでに、コンビニでパンを買ってきました。",
         "vietnamese": "Nhân tiện đi dạo, tôi đã mua bánh mì ở cửa hàng tiện lợi.",
@@ -6098,7 +6098,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S018-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 旅行のついでに、美味しいものをたくさん食べました。\nDịch: Nhân tiện đi du lịch, tôi đã ăn rất nhiều đồ ngon.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 旅行のついでに、美味しいものをたくさん食べました。\nDịch: Nhân tiện đi du lịch, tôi đã ăn rất nhiều đồ ngon.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "originalSentence": "旅行のついでに、美味しいものをたくさん食べました。"
       },
@@ -6119,7 +6119,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S015-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 車を洗うついでに、中も掃除しました。\nDịch: Nhân tiện rửa xe, tôi đã dọn dẹp luôn bên trong.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 車を洗うついでに、中も掃除しました。\nDịch: Nhân tiện rửa xe, tôi đã dọn dẹp luôn bên trong.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "車を洗うついでに、中も掃除しました。",
         "vietnamese": "Nhân tiện rửa xe, tôi đã dọn dẹp luôn bên trong.",
@@ -6142,7 +6142,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S013-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: コピーをするついでに、この書類もお願いします。\nDịch: Nhân tiện bạn photo thì làm giúp tôi cả tài liệu này với nhé.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: コピーをするついでに、この書類もお願いします。\nDịch: Nhân tiện bạn photo thì làm giúp tôi cả tài liệu này với nhé.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "コピーをするついでに、この書類もお願いします。",
         "vietnamese": "Nhân tiện bạn photo thì làm giúp tôi cả tài liệu này với nhé.",
@@ -6159,7 +6159,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S019-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 犬の散歩のついでに、公園を一周しました。\nDịch: Nhân tiện dắt chó đi dạo, tôi đã đi một vòng công viên.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 犬の散歩のついでに、公園を一周しました。\nDịch: Nhân tiện dắt chó đi dạo, tôi đã đi một vòng công viên.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "originalSentence": "犬の散歩のついでに、公園を一周しました。"
       },
@@ -6221,7 +6221,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S011-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 帰省のついでに、温泉に行きました。\nDịch: Nhân tiện về quê, tôi đã đi tắm suối nước nóng.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 帰省のついでに、温泉に行きました。\nDịch: Nhân tiện về quê, tôi đã đi tắm suối nước nóng.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "originalSentence": "帰省のついでに、温泉に行きました。"
       },
@@ -6283,7 +6283,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S017-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: トイレに行くついでに、手を洗いました。\nDịch: Nhân tiện đi vệ sinh, tôi đã rửa tay.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: トイレに行くついでに、手を洗いました。\nDịch: Nhân tiện đi vệ sinh, tôi đã rửa tay.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "originalSentence": "トイレに行くついでに、手を洗いました。"
       },
@@ -6304,7 +6304,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S005-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 部屋の掃除をするついでに、窓も拭きました。\nDịch: Nhân tiện dọn dẹp phòng, tôi đã lau luôn cả cửa sổ.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 部屋の掃除をするついでに、窓も拭きました。\nDịch: Nhân tiện dọn dẹp phòng, tôi đã lau luôn cả cửa sổ.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "部屋の掃除をするついでに、窓も拭きました。",
         "vietnamese": "Nhân tiện dọn dẹp phòng, tôi đã lau luôn cả cửa sổ.",
@@ -6321,7 +6321,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S004-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 仕事で東京へ行ったついでに、友達に会いました。\nDịch: Nhân tiện đi Tokyo công tác, tôi đã gặp bạn bè.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 仕事で東京へ行ったついでに、友達に会いました。\nDịch: Nhân tiện đi Tokyo công tác, tôi đã gặp bạn bè.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "originalSentence": "仕事で東京へ行ったついでに、友達に会いました。"
       },
@@ -6383,7 +6383,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S007-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 京都へ出張したついでに、お寺を見学しました。\nDịch: Nhân tiện đi công tác đến Kyoto, tôi đã đi tham quan chùa.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 京都へ出張したついでに、お寺を見学しました。\nDịch: Nhân tiện đi công tác đến Kyoto, tôi đã đi tham quan chùa.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "京都へ出張したついでに、お寺を見学しました。",
         "vietnamese": "Nhân tiện đi công tác đến Kyoto, tôi đã đi tham quan chùa.",
@@ -6406,7 +6406,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S001-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 銀行へ行くついでに、郵便局にも寄りました。\nDịch: Nhân tiện đi ngân hàng, tôi đã ghé qua cả bưu điện.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 銀行へ行くついでに、郵便局にも寄りました。\nDịch: Nhân tiện đi ngân hàng, tôi đã ghé qua cả bưu điện.\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "銀行へ行くついでに、郵便局にも寄りました。",
         "vietnamese": "Nhân tiện đi ngân hàng, tôi đã ghé qua cả bưu điện.",
@@ -6429,7 +6429,7 @@ export const lesson01PracticeBank: Record<string, PracticeQuestion[]> = {
       "id": "N3_L02_G005_S009-12345",
       "grammarId": "N3_L02_G005",
       "hint": "Nhân tiện / Tiện thể ...",
-      "explanation": "Câu gốc: 駅まで行くついでに、この手紙を出してくれませんか。\nDịch: Nhân tiện đi ra nhà ga, bạn gửi giúp tôi bức thư này được không?\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
+      "explanation": "Câu đầy đủ: 駅まで行くついでに、この手紙を出してくれませんか。\nDịch: Nhân tiện đi ra nhà ga, bạn gửi giúp tôi bức thư này được không?\nNgữ pháp: ～ついでに - Nhân tiện / Tiện thể ...\nGiải thích: Dùng khi muốn nói: \"Nhân cơ hội đang làm việc chính (A), thì tranh thủ làm luôn việc phụ (B)\".",
       "metadata": {
         "japanese": "駅まで行くついでに、この手紙を出してくれませんか。",
         "vietnamese": "Nhân tiện đi ra nhà ga, bạn gửi giúp tôi bức thư này được không?",

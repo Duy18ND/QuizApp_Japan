@@ -31,12 +31,12 @@ import {
   EXAM_FORMAT_META,
   EXAM_FORMAT_MINUTES,
   JLPT_MODULES,
-  REAL_JLPT_EXAM_PRESETS,
+  JLPT_MOCK_EXAM_PRESETS,
   toStarQuestionShape,
   type ExamCounts,
   type ExamFormat,
   type JLPTLevelFilter,
-  type RealJlptExamPreset,
+  type JlptMockExamPreset,
 } from '../../data/jlpt/jlptDataset';
 import { useCurriculumSnapshot } from '../../hooks/useCurriculumData';
 import {
@@ -225,7 +225,7 @@ export const JlptFullTestView: React.FC<JlptFullTestViewProps> = ({
   const [examFormat, setExamFormat] = useState<ExamFormat>('jlpt');
   const presetsOfLevel = useMemo(
     () =>
-      REAL_JLPT_EXAM_PRESETS,
+      JLPT_MOCK_EXAM_PRESETS,
     [],
   );
   const availablePresets = useMemo(
@@ -236,7 +236,7 @@ export const JlptFullTestView: React.FC<JlptFullTestViewProps> = ({
   // undefined = first group open, null = all closed
   const [openLevel, setOpenLevel] = useState<JLPTLevelFilter | null | undefined>(undefined);
   const examCounts: ExamCounts = EXAM_FORMAT_COUNTS[examFormat];
-  const activePreset: RealJlptExamPreset | null = useMemo(() => {
+  const activePreset: JlptMockExamPreset | null = useMemo(() => {
     if (selectedPresetId === 'random') return null;
     const explicit = availablePresets.find((p) => p.id === selectedPresetId);
     // default paper: first one of the level the page was opened with
@@ -482,7 +482,7 @@ export const JlptFullTestView: React.FC<JlptFullTestViewProps> = ({
 
 interface JlptFullTestSessionProps {
   levelFilter: JLPTLevelFilter;
-  preset: RealJlptExamPreset | null;
+  preset: JlptMockExamPreset | null;
   counts: ExamCounts;
   includedSections: ExamSectionId[];
   durationMinutes: number;

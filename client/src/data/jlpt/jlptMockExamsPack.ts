@@ -4,7 +4,7 @@ import type {
   JLPTReadingPassage,
 } from './jlptDataset';
 
-export interface RealJlptExamPreset {
+export interface JlptMockExamPreset {
   id: string;
   level: JLPTExamLevel;
   title: string;
@@ -64,7 +64,7 @@ export const EXAM_FORMAT_META: Record<ExamFormat, { label: string; hint: string 
 
 const PASS_SCORE: Record<'N5' | 'N4' | 'N3', number> = { N5: 80, N4: 90, N3: 95 };
 
-function buildMiniPresets(): RealJlptExamPreset[] {
+function buildMiniPresets(): JlptMockExamPreset[] {
   return (['N5', 'N4', 'N3'] as const).flatMap((level) =>
     [1, 2, 3, 4, 5, 6].map((n) => ({
       id: `mini-${level.toLowerCase()}-${n}`,
@@ -81,7 +81,7 @@ function buildMiniPresets(): RealJlptExamPreset[] {
   );
 }
 
-function buildNatPresets(): RealJlptExamPreset[] {
+function buildNatPresets(): JlptMockExamPreset[] {
   const minutes = EXAM_FORMAT_MINUTES.nat!;
   const natLevel = { N5: '5級', N4: '4級', N3: '3級' } as const;
   return (['N5', 'N4', 'N3'] as const).flatMap((level) =>
@@ -100,8 +100,12 @@ function buildNatPresets(): RealJlptExamPreset[] {
   );
 }
 
-export const REAL_JLPT_EXAM_PRESETS: RealJlptExamPreset[] = [
-  // N5 Real-format exams (6 full exams)
+/**
+ * Practice papers written for this app in the JLPT format; none is a past exam.
+ * The "real-…" ids are kept only because saved progress is stored under them.
+ */
+export const JLPT_MOCK_EXAM_PRESETS: JlptMockExamPreset[] = [
+  // N5: 6 self-written practice papers in the JLPT format
   {
     id: 'real-n5-2025-07',
     level: 'N5',
@@ -162,7 +166,7 @@ export const REAL_JLPT_EXAM_PRESETS: RealJlptExamPreset[] = [
     seedOffset: 5,
     description: 'Đề tổng ôn N5 kiểm tra toàn diện động từ nhóm I/II/III, tính từ và bẫy nghe giờ giấc/địa điểm.',
   },
-  // N4 Real-format exams (6 full exams)
+  // N4: 6 self-written practice papers in the JLPT format
   {
     id: 'real-n4-2025-07',
     level: 'N4',
@@ -223,7 +227,7 @@ export const REAL_JLPT_EXAM_PRESETS: RealJlptExamPreset[] = [
     seedOffset: 5,
     description: 'Đề tổng ôn N4 đánh giá phản xạ ngữ pháp liên kết câu, sắp xếp ★ và nghe hội thoại đời thường.',
   },
-  // N3 Real-format exams (6 full exams)
+  // N3: 6 self-written practice papers in the JLPT format
   {
     id: 'real-n3-2025-07',
     level: 'N3',
