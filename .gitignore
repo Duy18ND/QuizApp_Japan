@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Test output
+client/e2e/.dist
+client/test-results
+client/playwright-report
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
