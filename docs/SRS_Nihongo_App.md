@@ -4,8 +4,8 @@
 | Thông tin tài liệu | Chi tiết |
 | :--- | :--- |
 | **Tên dự án** | **Nihongo 問** (`nihongo-mon` / `Quizz_App_NiHon`) |
-| **Phiên bản tài liệu** | `v2.1` (Số liệu thật của `v1.0.0` + Kế hoạch 14 tuần: `v1.1` → `v1.2` → `v2.0`) |
-| **Ngày cập nhật** | `10/12/2026` |
+| **Phiên bản tài liệu** | `v2.2` (Số liệu thật của `v1.0.0` + Kế hoạch 14 tuần: `v1.1` → `v1.2` → `v2.0`) |
+| **Ngày cập nhật** | `15/12/2026` |
 | **Chuẩn áp dụng** | ISO/IEC/IEEE 29148 & IEEE 830 |
 | **Mô hình thực hiện** | Dự án cá nhân — **tôi chịu trách nhiệm toàn bộ**: ý tưởng, đặc tả, thiết kế, duyệt code, CSDL/RLS, kiểm thử, deploy và vận hành. Code và nội dung được viết với sự hỗ trợ của công cụ AI (Claude Code, Gemini) — xem mục 9.1 |
 | **Lộ trình phát triển tiếp theo** | **14 tuần: 14/12/2026 – 21/03/2027** (Đợt 0 → `v1.1` → `v1.2` → `v2.0` → nợ kỹ thuật; nghỉ Tết 01–14/02/2027) |
@@ -22,6 +22,7 @@
 | `v1.0` | `01/12/2026` | Chủ dự án | Khởi tạo tài liệu SRS chuẩn IEEE 29148 cho 13 phân hệ học tập, Admin CMS, PWA Web Push và 14 bảng Supabase. |
 | `v2.0` | `10/12/2026` | Chủ dự án (Tôi) | **Đồng bộ hoàn chỉnh bản phát hành `v1.0.0`** (Chế độ Dùng thử Demo Mode, hệ sinh thái Gia sư & Chia sẻ lộ trình `shared_roadmaps` / `shared_roadmap_members`, xuất `.xlsx` không thư viện, 57 test tự động Vitest/PGlite + Playwright E2E + CI/CD) và **đặc tả trọn bộ kế hoạch 2 tháng `v2.0.0`**: Hệ thống Lặp lại Ngắt quãng **SRS/FSRS-5** (`srs_cards`, `srs_review_logs`, `/review`), tái cấu trúc `StageRoadmapPage.tsx`, và mở rộng kiểm thử tự động lên 90+ test. |
 | `v2.1` | `10/12/2026` | Chủ dự án | Soát lại với git và code: sửa số trang (28 trang tải lười), số tệp/dòng, gỡ FR-38 (đã bỏ ngày 26/11), sửa mô tả CI và việc dùng AI. Chốt định vị (người đi làm bận 10–20 phút/ngày + gia sư tự do, mục 1.2). Thay kế hoạch 8 tuần bằng kế hoạch 14 tuần (`FR-59` – `FR-81`); đổi thiết kế đồng bộ SRS sang "lịch sử ôn là dữ liệu gốc". |
+| `v2.2` | `15/12/2026` | Chủ dự án | Thêm mục 9.4: tiến độ `FR-59` – `FR-67` kèm liên kết commit GitHub; Đợt 0 và `v1.1` đã làm xong phần code (T39–T57), còn T47 và T58. |
 
 ---
 
@@ -710,6 +711,32 @@ Prompt cho từng task nằm trong tệp `docs/Nihongo_AI_Prompts_v2.md` (lưu c
 | **Nợ kỹ thuật** (tuần 25–27) | `01/03 – 21/03/2027` | Tách `StageRoadmapPage.tsx`, E2E luồng gia sư. | `T74`–`T75` | 34 |
 
 > Tổng: **37 task (`T39` – `T75`) · 191 giờ** (~16 giờ/tuần trong 12 tuần làm việc, không tính Tết). Chi tiết từng task, model AI phụ trách và trạng thái theo dõi trong [Nihongo_Project_Management.xlsx](./Nihongo_Project_Management.xlsx) (sheet `Tính năng`, `Task theo tuần`, `Kế hoạch tuần`).
+
+### 9.4 Tiến độ thực hiện (cập nhật 15/12/2026)
+
+Đối chiếu từng yêu cầu với commit trên nhánh `develop` của https://github.com/Duy18ND/QuizApp_Japan (bấm số commit để xem thay đổi). Mỗi dòng ứng với một mục trong 5.13, 5.14 hoặc 5.17.
+
+| Yêu cầu | Nội dung | Task | Trạng thái | Commit |
+| :--- | :--- | :---: | :--- | :--- |
+| **FR-59** | Đếm số liệu cộng đồng chính xác | T44 | Đã làm; SQL đã chạy trên Supabase thật 15/12 | [`be1a119`](https://github.com/Duy18ND/QuizApp_Japan/commit/be1a1196156511ca9f93232929d2aacd09758f6b) |
+| **FR-60** | Thanh số liệu cộng đồng ở đầu trang | T45 | Đã làm | [`f7fd49f`](https://github.com/Duy18ND/QuizApp_Japan/commit/f7fd49f5c8062f00b0d49cc37ded3cc852cb58af) |
+| **FR-77** | Báo lỗi khi ghi Supabase thất bại | T41 | Đã làm | [`6ed6667`](https://github.com/Duy18ND/QuizApp_Japan/commit/6ed66673672ddcacdbe16534f60e8fb0e348b9b0) |
+| **FR-79** | `CRON_SECRET` bắt buộc cho lịch nhắc học | T42 | Đã làm; chưa deploy | [`c58f875`](https://github.com/Duy18ND/QuizApp_Japan/commit/c58f8752c4c58153fb0c355c6eca88000d22fbe3) |
+| **FR-81** | Test lõi (gộp dữ liệu, chấm JLPT, sinh bài ngữ pháp), `npm audit` | T43, T46 | Đã làm | [`0dfd26e`](https://github.com/Duy18ND/QuizApp_Japan/commit/0dfd26eacdc8d783e5e5ea3815632d6207e82372), [`8536b74`](https://github.com/Duy18ND/QuizApp_Japan/commit/8536b74d6e8611b60b839df9b3d91c3069ac5da4), [`f6c9b2a`](https://github.com/Duy18ND/QuizApp_Japan/commit/f6c9b2aa3089c5b8e7a4c0c364adc966f29716ae), [`f8d172d`](https://github.com/Duy18ND/QuizApp_Japan/commit/f8d172d4bc6810710628638058ca934436bf5c42) |
+| **FR-64** | Lõi lịch ôn FSRS (`srsEngine`) | T48, T49 | Đã làm | [`e89e590`](https://github.com/Duy18ND/QuizApp_Japan/commit/e89e590652f6199a968fc26cc1fff414217f4551) |
+| **FR-65** | Ngày học đổi lúc 4:00 theo múi giờ người dùng | T50 | Đã làm | [`68e66ce`](https://github.com/Duy18ND/QuizApp_Japan/commit/68e66ce0a75349b936add330edca1c656c8fc1e6) |
+| **FR-66** | Kho thẻ cục bộ, tự nạp thẻ, hàng đợi mỗi ngày | T51 | Đã làm | [`49881ac`](https://github.com/Duy18ND/QuizApp_Japan/commit/49881ac60bfee9248ba7834d4ee77afd40e53b8a) |
+| **FR-67** | Màn `/review` và "Phiên hôm nay" | T52, T53 | Đã làm | [`d0cd6c4`](https://github.com/Duy18ND/QuizApp_Japan/commit/d0cd6c41129ad935514406266eeb856d8668569a), [`f5cec0b`](https://github.com/Duy18ND/QuizApp_Japan/commit/f5cec0bf27deb23c6b811837505ab2b254b46c67), [`1a58c51`](https://github.com/Duy18ND/QuizApp_Japan/commit/1a58c51124d7f469559fdc26d91372b3ee37724d) |
+| **FR-61** | Nút "Học thử 5 phút" vào 12 thẻ N5 mẫu | T54 | Đã làm | [`ba62f6c`](https://github.com/Duy18ND/QuizApp_Japan/commit/ba62f6c1060950351cf03a785f05cf90f9a5b099) |
+| **FR-62** | Giữ tiến độ dùng thử khi tạo tài khoản | T55 | Đã làm; chưa thử với Supabase thật | [`ea865d0`](https://github.com/Duy18ND/QuizApp_Japan/commit/ea865d067c66fce70bbe6a7b6ec45a3f8c4384f5) |
+| **FR-63** | Thẻ mời đăng nhập ở màn tổng kết | T56 | Đã làm | [`894662b`](https://github.com/Duy18ND/QuizApp_Japan/commit/894662bee2617dacb8e3b08eb1356d96d27f7037) |
+| **FR-61 – FR-63, FR-67** | E2E luồng học thử → ôn tập → tạo tài khoản | T57 | Đã làm; 12 E2E xanh | [`894662b`](https://github.com/Duy18ND/QuizApp_Japan/commit/894662bee2617dacb8e3b08eb1356d96d27f7037) |
+
+Kiểm thử tại 15/12/2026: 341 Vitest (22 tệp) + 6 kịch bản E2E chạy trên 2 thiết bị (12 lượt), `npm run lint` và `npx tsc -b` sạch.
+
+Chưa làm: T47 (phỏng vấn G1, G2), T58 (tự dùng 3 ngày, phát hành `v1.1.0`, video demo), FR-68 và các FR của `v1.2` trở đi.
+
+DoD `v1.1` (mục 10.3), phần riêng của bản: phiên ôn demo bằng bàn phím đã có E2E; test 1.000 chuỗi lịch ôn xanh; mục "học thử → tạo tài khoản không mất tiến độ" mới kiểm bằng unit test và E2E tới bước lưu bản chụp, còn chờ thử với tài khoản Supabase thật.
 
 ---
 
