@@ -2,6 +2,7 @@ import { LogIn, PlayCircle, UserPlus } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { GoogleSignInButton } from '../components/auth/LoginRequiredState';
+import { CommunityStatsBar } from '../components/home/CommunityStatsBar';
 import {
   Button,
   Card,
@@ -156,6 +157,7 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
       />
 
       <div className="grid gap-4">
+        <CommunityStatsBar />
         <Card padding="lg" className="space-y-4">
           <Tabs
             items={[

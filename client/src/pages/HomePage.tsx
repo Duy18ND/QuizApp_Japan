@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { LoginRequiredState } from '../components/auth/LoginRequiredState';
 import { CommunityReviewsSection } from '../components/home/CommunityReviewsSection';
+import { CommunityStatsBar } from '../components/home/CommunityStatsBar';
 import { StudyScheduleModal } from '../components/settings/StudyScheduleCard';
 import {
   ensureUnifiedStudySchedule,
@@ -646,6 +647,7 @@ export const HomePage: React.FC = () => {
           </div>
         )}
       </section>
+      <CommunityStatsBar />
       <GrammarQuizPickerModal
         open={grammarQuizOpen}
         defaultLevel={activeLevel}

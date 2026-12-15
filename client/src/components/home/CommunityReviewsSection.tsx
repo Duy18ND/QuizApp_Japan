@@ -5,13 +5,11 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
-  Globe,
   MessageSquarePlus,
   Pin,
   Star,
   ThumbsUp,
   Trash2,
-  Users,
 } from 'lucide-react';
 import { useAuth } from '../../context/auth-context';
 import { cn } from '../../lib/cn';
@@ -20,13 +18,10 @@ import {
   computeReviewSummary,
   deleteCommunityReview,
   fetchCommunityReviewsAndStats,
-  getCachedTotalVisits,
   REVIEW_FEATURE_TAGS,
-  SITE_VISITS_SYNC_EVENT,
   submitOneTimeCommunityReview,
   toggleCommunityReviewVote,
   type AppReviewRecord,
-  type CommunityStats,
 } from '../../services/communityReviewService';
 import type { StudyLevel } from '../../services/userLevelService';
 import {
@@ -77,15 +72,6 @@ export const CommunityReviewsSection: React.FC = () => {
 
   const [reviews, setReviews] = useState<AppReviewRecord[]>([]);
   const [votedIds, setVotedIds] = useState<string[]>([]);
-  const [stats, setStats] = useState<CommunityStats>({
-    totalUsers: 0,
-    totalVisits: getCachedTotalVisits(),
-    totalAttempts: 0,
-    practicingLearners: 0,
-    demoStarts: 0,
-    totalReviews: 0,
-    avgRating: 0,
-  });
   const [loading, setLoading] = useState(true);
   const [tableNotReady, setTableNotReady] = useState(false);
 
@@ -106,7 +92,6 @@ export const CommunityReviewsSection: React.FC = () => {
     const res = await fetchCommunityReviewsAndStats(user?.id);
     setReviews(res.reviews);
     setVotedIds(res.votedReviewIds);
-    setStats(res.stats);
     setTableNotReady(res.tableNotReady);
     setLoading(false);
   }, [user?.id]);
@@ -115,19 +100,8 @@ export const CommunityReviewsSection: React.FC = () => {
     const id = window.setTimeout(() => {
       void refreshReviews();
     }, 0);
-    const onVisitsSync = (event: Event) => {
-      const detail = (event as CustomEvent<{ totalVisits?: number }>).detail;
-      const nextVisits = Number(detail?.totalVisits) || getCachedTotalVisits();
-      if (nextVisits > 0) {
-        setStats((prev) =>
-          nextVisits > prev.totalVisits ? { ...prev, totalVisits: nextVisits } : prev,
-        );
-      }
-    };
-    window.addEventListener(SITE_VISITS_SYNC_EVENT, onVisitsSync);
     return () => {
       window.clearTimeout(id);
-      window.removeEventListener(SITE_VISITS_SYNC_EVENT, onVisitsSync);
     };
   }, [refreshReviews]);
 
@@ -322,7 +296,7 @@ export const CommunityReviewsSection: React.FC = () => {
 
       {/* Rating Summary */}
       <div className="grid grid-cols-1 gap-4 rounded-xl border border-line bg-surface-2/55 p-4 md:grid-cols-[minmax(200px,auto)_1fr]">
-        <div className="flex flex-col justify-between gap-3 md:border-r md:border-line md:pr-5">
+        <div className="flex flex-col justify-center gap-2 md:border-r md:border-line md:pr-5">
           <div className="flex items-baseline gap-2.5">
             <span className="tabular text-4xl font-extrabold tracking-tight text-fg">
               {summary.visibleCount > 0 ? summary.avgRating.toFixed(1) : '—'}
@@ -351,23 +325,6 @@ export const CommunityReviewsSection: React.FC = () => {
                   : 'Chưa có đánh giá'}
               </p>
             </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2 text-xs">
-            <span className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-1 font-medium text-fg tabular">
-              <Users className="size-3.5 text-primary-fg" aria-hidden />
-              {stats.totalUsers.toLocaleString('vi-VN')} người đăng nhập
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-1 font-medium text-fg tabular">
-              <Globe className="size-3.5 text-primary-fg" aria-hidden />
-              {stats.totalVisits.toLocaleString('vi-VN')} lượt vào web
-            </span>
-            {stats.totalAttempts > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-1 font-medium text-fg tabular">
-                <CheckCircle2 className="size-3.5 text-success-fg" aria-hidden />
-                {stats.totalAttempts.toLocaleString('vi-VN')} lượt luyện bài
-              </span>
-            )}
           </div>
         </div>
 
