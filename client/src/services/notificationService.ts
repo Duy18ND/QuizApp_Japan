@@ -9,6 +9,7 @@ import {
   getActiveAuthenticatedUserId,
   isSupabaseAccountUuid,
 } from './sessionScope';
+import { getUserTimezone } from './srs/studyDay';
 import { supabase } from './supabaseClient';
 import { runCloudWrite } from './supabaseResult';
 
@@ -17,7 +18,6 @@ export const STUDY_SCHEDULE_SYNC_EVENT = 'nihonmaster:study-schedule-sync';
 export const ONLINE_TIME_STORAGE_KEY = 'nihonmaster_online_time_v1';
 export const ONLINE_TIME_SYNC_EVENT = 'nihonmaster:online-time-sync';
 export const ONLINE_STREAK_THRESHOLD_SECONDS = 60;
-export const DEFAULT_TIMEZONE = 'Asia/Ho_Chi_Minh';
 
 export type RepeatIntervalMinutes = 0 | 5 | 10 | 15;
 export type ScheduleType = 'recurring' | 'once';
@@ -114,12 +114,12 @@ const WEEKDAY_MAP: Record<string, number> = {
 };
 
 /**
- * Extracts exact local date/time/weekday in `Asia/Ho_Chi_Minh` (or specified IANA timezone)
+ * Extracts exact local date/time/weekday in the user's timezone (or a specified IANA timezone)
  * without UTC offset drift.
  */
 export function getNowInTimezone(
   date = new Date(),
-  timeZone = DEFAULT_TIMEZONE,
+  timeZone = getUserTimezone(),
 ): TimezoneDateParts {
   try {
     const formatter = new Intl.DateTimeFormat('en-US', {
@@ -177,7 +177,7 @@ export function getNowInTimezone(
   }
 }
 
-export function getLocalDateKey(date = new Date(), timeZone = DEFAULT_TIMEZONE): string {
+export function getLocalDateKey(date = new Date(), timeZone = getUserTimezone()): string {
   return getNowInTimezone(date, timeZone).dateKey;
 }
 
@@ -238,7 +238,10 @@ export const DEFAULT_STUDY_SCHEDULE: StudyScheduleConfig = {
   continuousRepeatEnabled: true,
   continuousRepeatMinutes: 5,
   maxRepeatCount: 5,
-  timezone: DEFAULT_TIMEZONE,
+  // getter: đọc lúc dùng, không phải lúc nạp tệp
+  get timezone() {
+    return getUserTimezone();
+  },
   lastStudiedDate: null,
   updatedAt: new Date(0).toISOString(),
 };
@@ -523,10 +526,9 @@ export function sanitizeStudySchedule(
         : continuousRepeatMinutes
       : 0,
     maxRepeatCount: 5,
-    timezone:
-      typeof r.timezone === 'string' && r.timezone.trim()
-        ? r.timezone.trim().slice(0, 64)
-        : DEFAULT_TIMEZONE,
+    // Luôn là múi giờ đang dùng trên máy này, không lấy giá trị đã lưu: bản cũ ghi 'Asia/Ho_Chi_Minh'
+    // cho mọi người, nên không phân biệt được đâu là người dùng tự chọn.
+    timezone: getUserTimezone(),
     lastStudiedDate:
       completedDates.length > 0 ? completedDates[completedDates.length - 1] : lastStudiedDate,
     updatedAt:
@@ -551,7 +553,7 @@ export function isRequiredStreakDay(
 }
 
 /**
- * Calculates Current Streak, Longest Streak, and Total Completed Days in `Asia/Ho_Chi_Minh`.
+ * Calculates Current Streak, Longest Streak, and Total Completed Days in the user's timezone.
  * - Mode A (`every_day`): Every calendar day is required. Missing a day breaks the streak.
  * - Mode B (`custom_weekly`): Only selected `streakDaysOfWeek` are required; unselected days are rest days and do NOT break the streak.
  * - Sending a reminder notification NEVER counts as a completed day.
@@ -900,7 +902,7 @@ export async function saveStudySchedule(
 }
 
 /**
- * Records a completed study date (`YYYY-MM-DD` in `Asia/Ho_Chi_Minh`).
+ * Records a completed study date (`YYYY-MM-DD` in the user's timezone).
  * Deduplicates automatically so completing multiple quizzes on the same day never creates duplicate entries.
  */
 export async function recordStudyCompletion(
@@ -1475,7 +1477,6 @@ export async function syncStudyScheduleFromCloud(
       daysOfWeek: data.days_of_week ?? local.daysOfWeek,
       continuousRepeatEnabled: repeatMin > 0,
       continuousRepeatMinutes: repeatMin === 5 || repeatMin === 10 || repeatMin === 15 ? repeatMin : 5,
-      timezone: data.timezone || local.timezone,
       updatedAt: data.updated_at || new Date().toISOString(),
     });
 

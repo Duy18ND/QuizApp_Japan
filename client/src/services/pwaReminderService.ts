@@ -8,8 +8,8 @@
  *   + 10–15 minute online target is completed.
  */
 
-import { DEFAULT_TIMEZONE } from './notificationService';
 import { isSupabaseAccountUuid } from './sessionScope';
+import { getUserTimezone } from './srs/studyDay';
 import { supabase } from './supabaseClient';
 import { runCloudWrite } from './supabaseResult';
 
@@ -210,7 +210,7 @@ export async function subscribeAndSyncWebPush(
         daily_minutes_target: payload.dailyMinutesTarget,
         last_completed_date: payload.lastCompletedDate,
         active_stage_label: payload.activeStageLabel ?? null,
-        timezone: DEFAULT_TIMEZONE,
+        timezone: getUserTimezone(),
         updated_at: new Date().toISOString(),
       },
       { onConflict: 'user_id,endpoint' },
@@ -244,7 +244,7 @@ export async function syncWebPushScheduleToCloud(
         daily_minutes_target: payload.dailyMinutesTarget,
         last_completed_date: payload.lastCompletedDate,
         active_stage_label: payload.activeStageLabel ?? null,
-        timezone: DEFAULT_TIMEZONE,
+        timezone: getUserTimezone(),
         updated_at: new Date().toISOString(),
       })
       .eq('user_id', payload.userId),

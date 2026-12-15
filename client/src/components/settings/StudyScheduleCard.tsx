@@ -44,6 +44,12 @@ import {
   didScheduleUploadFail,
 } from '../../services/notificationService';
 import {
+  getBrowserTimezone,
+  getSavedTimezone,
+  listTimezones,
+  saveTimezone,
+} from '../../services/srs/studyDay';
+import {
   getBrowserNotificationPermission,
   isIosDevice,
   isRunningStandalone,
@@ -140,6 +146,11 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     useState<SlotRepeatMinutes>(DEFAULT_REPEAT_MINUTES);
   const [formError, setFormError] = useState<string | null>(null);
 
+  // '' = đi theo trình duyệt
+  const [timezoneChoice, setTimezoneChoice] = useState(() => getSavedTimezone(user?.id) ?? '');
+  const browserTimezone = getBrowserTimezone();
+  const timezones = useMemo(() => listTimezones(browserTimezone, schedule.timezone), [browserTimezone, schedule.timezone]);
+
   const streakStats = useMemo(
     () =>
       calculateStudyStreakStats(
@@ -168,6 +179,7 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     setSchedule(loadStudySchedule(latestDate, user?.id));
     setTodayOnlineSeconds(getTodayOnlineSeconds(latestDate, user?.id));
     setTotalOnlineSeconds(getTotalOnlineSeconds(loadOnlineTimeMap(user?.id)));
+    setTimezoneChoice(getSavedTimezone(user?.id) ?? '');
   }
 
   useEffect(() => {
@@ -271,7 +283,8 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
       studyWeekdays:
         updated.streakDaysOfWeek.length > 0 ? updated.streakDaysOfWeek : ALL_SEVEN_DAYS,
       dailyMinutesTarget: rmState.fixedDailyMinutesTarget || 15,
-      lastCompletedDate: updated.completedDates.includes(todayKey) ? todayKey : null,
+      // Tính lại: todayKey trong state còn là ngày cũ ngay sau khi đổi múi giờ
+      lastCompletedDate: updated.completedDates.includes(getLocalDateKey()) ? getLocalDateKey() : null,
     };
 
     let permission = getBrowserNotificationPermission();
@@ -301,6 +314,16 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     if (toastMsg) {
       toast({ title: toastMsg, tone: 'success' });
     }
+  };
+
+  const handleTimezoneChange = async (value: string) => {
+    saveTimezone(value || null, user?.id);
+    setTimezoneChoice(value);
+    const today = getLocalDateKey();
+    setTodayKey(today);
+    setFormDate((date) => (date < today ? today : date));
+    setTodayOnlineSeconds(getTodayOnlineSeconds(today, user?.id));
+    await applyUpdate({ timezone: value || browserTimezone }, 'Đã đổi múi giờ');
   };
 
   const handleAllowNotifications = async () => {
@@ -479,6 +502,24 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
             )}
           </div>
         </Notice>
+      )}
+
+      {user && (
+        <Field label="Múi giờ" htmlFor="study-timezone">
+          <Select
+            id="study-timezone"
+            wrapperClassName="sm:max-w-sm"
+            value={timezoneChoice}
+            onChange={(e) => void handleTimezoneChange(e.target.value)}
+          >
+            <option value="">Theo thiết bị ({browserTimezone})</option>
+            {timezones.map((zone) => (
+              <option key={zone} value={zone}>
+                {zone}
+              </option>
+            ))}
+          </Select>
+        </Field>
       )}
 
       {/* Time slots */}

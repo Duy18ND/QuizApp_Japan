@@ -9,7 +9,6 @@ import {
 import { getListeningSituation, getReadingSituation, SITUATION_TAGS } from '../data/jlpt/situationPackUtils';
 import {
   addDaysToDateKey,
-  DEFAULT_TIMEZONE,
   getLocalDateKey,
   getNowInTimezone,
   getWeekdayForDateKey,
@@ -2663,7 +2662,7 @@ export function isDailyEnforcementPending(
   repeatIntervalMinutes: RepeatMinutesOption;
 } {
   const settings = getEffectiveReminderSettings(state);
-  const nowParts = getNowInTimezone(now, DEFAULT_TIMEZONE);
+  const nowParts = getNowInTimezone(now);
   const targetSeconds = settings.dailyMinutesTarget * 60;
   const remainingSeconds = Math.max(0, targetSeconds - todayOnlineSeconds);
   const completedToday =
