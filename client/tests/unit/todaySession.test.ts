@@ -164,6 +164,24 @@ describe('buildTodaySessionPlan', () => {
     expect(isTodaySessionDone(plan)).toBe(true);
   });
 
+  it('uses the calendar day (todayKey) to detect a stage finished today, not the 4:00 study day', () => {
+    // 02:00 on the 16th: the SRS study day is still the 15th, but the stage was completed on calendar day 16
+    const queue = makeQueue({ day: '2026-12-15' });
+    const roadmap: TodayRoadmapInput = {
+      stages: [makeStage(1, 'stage-1', [5, 5]), makeStage(2, 'stage-2', [5, 5])],
+      completedStages: { 'stage-1': makeCompletion('stage-1', '2026-12-16') },
+      todayKey: '2026-12-16',
+    };
+
+    expect(buildTodaySessionPlan(queue, roadmap, DEFAULT_SETTINGS).nextLesson).toBeNull();
+    // yesterday's completion (calendar day 15) does not count once the calendar day is 16
+    const yesterday: TodayRoadmapInput = {
+      ...roadmap,
+      completedStages: { 'stage-1': makeCompletion('stage-1', '2026-12-15') },
+    };
+    expect(buildTodaySessionPlan(queue, yesterday, DEFAULT_SETTINGS).nextLesson?.title).toContain('Màn 2');
+  });
+
   it('picks the next uncompleted stage when prior stage was finished on an earlier day and excludes done tasks', () => {
     const queue = makeQueue({ day: '2026-12-15' });
     const roadmap: TodayRoadmapInput = {

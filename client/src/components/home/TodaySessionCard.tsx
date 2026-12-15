@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Flame, Play } from 'lucide-react';
 import type { CmsSnapshot } from '../../services/adminCmsService';
+import { getLocalDateKey } from '../../services/notificationService';
 import { buildDailyQueue } from '../../services/srs/dailyQueue';
 import { reconcileEnrollment } from '../../services/srs/srsEnrollment';
 import { loadSrsSettings, openSrsStore } from '../../services/srs/srsLocalStore';
@@ -81,7 +82,7 @@ export const TodaySessionCard: React.FC<TodaySessionCardProps> = ({
     const settings = loadSrsSettings(userId);
     const queue = buildDailyQueue(playable, settings, new Date());
     return {
-      plan: buildTodaySessionPlan(queue, roadmap, settings),
+      plan: buildTodaySessionPlan(queue, roadmap ? { todayKey: getLocalDateKey(), ...roadmap } : null, settings),
       newPaused: queue.newPaused,
     };
   }, [cards, roadmap, snapshot, userId]);

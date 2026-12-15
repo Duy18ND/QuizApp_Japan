@@ -57,6 +57,11 @@ export function ReviewPage() {
   const savingRef = useRef(false);
   const shownAtRef = useRef(0);
   const completedRecordedRef = useRef(false);
+  // Đổi trình độ giữa phiên không được dựng lại hàng đợi đang ôn: effect dựng phiên đọc giá trị mới nhất qua ref
+  const studyContextRef = useRef({ studyLevel, studyTextbookId });
+  useEffect(() => {
+    studyContextRef.current = { studyLevel, studyTextbookId };
+  }, [studyLevel, studyTextbookId]);
   const cardRef = useRef<HTMLElement>(null);
 
   // Dựng phiên một lần khi vào trang. Dữ liệu bài đổi giữa chừng không làm đổi hàng đợi đang học.
@@ -84,8 +89,8 @@ export function ReviewPage() {
       const roadmapInput = isTodaySession
         ? loadTodayRoadmapInput({
             userId,
-            studyLevel,
-            studyTextbookId,
+            studyLevel: studyContextRef.current.studyLevel,
+            studyTextbookId: studyContextRef.current.studyTextbookId,
             snapshot: curriculum,
           })
         : null;
@@ -107,7 +112,7 @@ export function ReviewPage() {
     return () => {
       cancelled = true;
     };
-  }, [userId, attempt, isTodaySession, studyLevel, studyTextbookId]);
+  }, [userId, attempt, isTodaySession]);
 
   // Nội dung bị gỡ giữa phiên (Admin xóa bài): bỏ thẻ đó, không để trang trắng
   const playable = useMemo(
@@ -209,11 +214,12 @@ export function ReviewPage() {
     const optimisticDates = localSchedule.completedDates.includes(todayKey)
       ? localSchedule.completedDates
       : [...localSchedule.completedDates, todayKey];
+    // Cùng chế độ chuỗi với Trang chủ (mỗi ngày hoặc các ngày tự chọn)
     setSummaryStreak(
       calculateStudyStreakStats(
         {
-          streakMode: 'every_day',
-          streakDaysOfWeek: [1, 2, 3, 4, 5, 6, 0],
+          streakMode: localSchedule.streakMode,
+          streakDaysOfWeek: localSchedule.streakDaysOfWeek,
           completedDates: optimisticDates,
         },
         todayKey,
@@ -223,8 +229,8 @@ export function ReviewPage() {
       .then((schedule) => {
         const stats = calculateStudyStreakStats(
           {
-            streakMode: 'every_day',
-            streakDaysOfWeek: [1, 2, 3, 4, 5, 6, 0],
+            streakMode: schedule.streakMode,
+            streakDaysOfWeek: schedule.streakDaysOfWeek,
             completedDates: schedule.completedDates,
           },
           todayKey,

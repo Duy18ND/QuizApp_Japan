@@ -13,6 +13,7 @@ import type {
   TodaySessionPlan,
 } from '../../types/srs';
 import type { CmsSnapshot } from '../adminCmsService';
+import { getLocalDateKey } from '../notificationService';
 import {
   generateStageMap,
   getRecommendedFixedStageCount,
@@ -30,6 +31,11 @@ export interface TodayRoadmapInput {
   stages: readonly RoadmapStage[];
   completedStages: Readonly<Record<string, StageCompletionRecord>>;
   completedTaskIds?: readonly string[];
+  /**
+   * Ngày theo lịch (YYYY-MM-DD) dùng để so với ngày hoàn thành chặng. Mặc định lấy `queue.day`, nhưng ngày học
+   * của SRS đổi lúc 4:00 còn ngày hoàn thành chặng đổi lúc 0:00, nên nơi gọi thật phải truyền ngày theo lịch.
+   */
+  todayKey?: string;
   /** Ghi đè trạng thái đã hoàn thành chặng hôm nay; mặc định suy ra từ `completedStages` khớp `queue.day`. */
   completedToday?: boolean;
 }
@@ -77,7 +83,7 @@ export function buildTodaySessionPlan(
 ): TodaySessionPlan {
   const reviewCount = queue.relearn.length + queue.overdue.length + queue.dueToday.length;
   const newCount = queue.fresh.length;
-  const nextLesson = resolveNextLesson(roadmap, queue.day);
+  const nextLesson = resolveNextLesson(roadmap, roadmap?.todayKey ?? queue.day);
 
   const totalSeconds =
     reviewCount * SECONDS_PER_REVIEW_CARD +
@@ -186,5 +192,6 @@ export function loadTodayRoadmapInput(
     stages,
     completedStages: roadmapState.completedStages,
     completedTaskIds: roadmapState.completedTaskIds,
+    todayKey: getLocalDateKey(),
   };
 }
