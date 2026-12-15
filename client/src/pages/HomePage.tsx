@@ -17,6 +17,7 @@ import {
 import { LoginRequiredState } from '../components/auth/LoginRequiredState';
 import { CommunityReviewsSection } from '../components/home/CommunityReviewsSection';
 import { CommunityStatsBar } from '../components/home/CommunityStatsBar';
+import { TodaySessionCard } from '../components/home/TodaySessionCard';
 import { StudyScheduleModal } from '../components/settings/StudyScheduleCard';
 import {
   ensureUnifiedStudySchedule,
@@ -73,6 +74,7 @@ import {
   loadStageRoadmapState,
   STAGE_ROADMAP_SYNC_EVENT,
 } from '../services/stageRoadmapService';
+import type { TodayRoadmapInput } from '../services/srs/todaySession';
 import {
   fetchRoadmapLevelCounts,
   requestOpenLevelModal,
@@ -309,6 +311,7 @@ export const HomePage: React.FC = () => {
     return {
       isCustom,
       planLabel: isCustom && cfg ? cfg.name : `Lộ trình JLPT ${activeLevel}`,
+      stages,
       activeStage,
       doneCount,
       totalCount: stages.length,
@@ -317,6 +320,15 @@ export const HomePage: React.FC = () => {
       forecast,
     };
   }, [activeLevel, activeTextbook?.id, cmsSnapshot, stageRoadmapState, studyTextbookId, todayOnlineSeconds, user?.id]);
+
+  const todayRoadmapInput = useMemo<TodayRoadmapInput | null>(() => {
+    if (!stageMapSummary) return null;
+    return {
+      stages: stageMapSummary.stages,
+      completedStages: stageRoadmapState.completedStages,
+      completedTaskIds: stageRoadmapState.completedTaskIds,
+    };
+  }, [stageMapSummary, stageRoadmapState.completedStages, stageRoadmapState.completedTaskIds]);
 
   const jlptQuery =
     activeLevel === 'N5' || activeLevel === 'N4' || activeLevel === 'N3'
@@ -648,6 +660,15 @@ export const HomePage: React.FC = () => {
         )}
       </section>
       <CommunityStatsBar />
+      {user && (
+        <TodaySessionCard
+          userId={user.id}
+          roadmap={todayRoadmapInput}
+          snapshot={cmsSnapshot}
+          streakDays={streakStats.currentStreak}
+          completedStreakToday={streakStats.completedToday}
+        />
+      )}
       <GrammarQuizPickerModal
         open={grammarQuizOpen}
         defaultLevel={activeLevel}
@@ -655,10 +676,10 @@ export const HomePage: React.FC = () => {
       />
       <StudyScheduleModal open={scheduleModalOpen} onClose={() => setScheduleModalOpen(false)} />
 
-      {/* Today */}
+      {/* Roadmap progress */}
       <Card as="section" aria-labelledby="today-heading" padding="md" className="space-y-4">
         <h2 id="today-heading" className="text-xs font-semibold tracking-wide text-muted uppercase">
-          Hôm nay
+          {user ? 'Lộ trình' : 'Hôm nay'}
         </h2>
 
         {!activeLevel ? (
@@ -725,7 +746,7 @@ export const HomePage: React.FC = () => {
               </div>
               <Link
                 to="/roadmap"
-                className={buttonStyles({ variant: 'primary', size: 'lg', className: 'w-full sm:w-auto' })}
+                className={buttonStyles({ variant: 'secondary', size: 'md', className: 'w-full sm:w-auto' })}
               >
                 {activeStage ? `Học tiếp Màn ${activeStage.stageNumber}` : 'Xem bản đồ Màn'}
                 <ArrowRight className="size-4" aria-hidden />
