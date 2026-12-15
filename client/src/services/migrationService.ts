@@ -22,6 +22,7 @@ import type { KanjiItem } from '../types/kanji';
 import type { JLPTLevel } from '../types/quiz';
 import { getAllLoadedVocabulary } from '../utils/vocabularyHelpers';
 import { supabase } from './supabaseClient';
+import { runCloudWrite } from './supabaseResult';
 
 export interface StaticDatasetCounts {
   units: number;
@@ -539,18 +540,21 @@ export async function writeAuditLog(
   }
 
   const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(actor.id);
-  if (!supabase || !isUuid) return;
-  try {
-    await supabase.from('audit_logs').insert({
-      actor_id: actor.id,
-      action,
-      entity_type: entityType,
-      entity_id: entityId,
-      details_json: details,
-    });
-  } catch {
-    // audit log failure should not block primary workflow
-  }
+  const sb = supabase;
+  if (!sb || !isUuid) return;
+  // audit log failure should not block primary workflow
+  await runCloudWrite(
+    'audit log',
+    () =>
+      sb.from('audit_logs').insert({
+        actor_id: actor.id,
+        action,
+        entity_type: entityType,
+        entity_id: entityId,
+        details_json: details,
+      }),
+    { retries: 0, notify: false },
+  );
 }
 
 interface MigrationStageSpec {

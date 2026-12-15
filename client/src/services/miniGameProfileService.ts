@@ -10,6 +10,7 @@
 import { MINIGAME_PROFILE_ITEM_ID } from './cloudProgressWriter';
 import { isSupabaseAccountUuid } from './sessionScope';
 import { supabase } from './supabaseClient';
+import { runCloudWrite } from './supabaseResult';
 
 export interface MiniGameProfile {
   xp: number;
@@ -106,9 +107,10 @@ export async function loadMiniGameProfile(userId: string | null | undefined): Pr
 }
 
 async function persistProfile(userId: string, profile: MiniGameProfile): Promise<void> {
-  if (!supabase) return;
-  try {
-    await supabase.from('user_progress').upsert(
+  const sb = supabase;
+  if (!sb) return;
+  await runCloudWrite('mini-game profile', () =>
+    sb.from('user_progress').upsert(
       {
         user_id: userId,
         item_type: 'mistake',
@@ -122,10 +124,9 @@ async function persistProfile(userId: string, profile: MiniGameProfile): Promise
         updated_at: new Date().toISOString(),
       },
       { onConflict: 'user_id,item_type,item_id' },
-    );
-  } catch (err) {
-    console.warn('Could not save mini-game profile:', err);
-  }
+    ),
+    { key: `${userId}|minigame` },
+  );
 }
 
 export interface AwardResult {

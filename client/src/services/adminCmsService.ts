@@ -1,4 +1,5 @@
 import { UNIT_DATA } from '../data/unitData';
+import { throwIfError } from './supabaseResult';
 import type { AuthUser, AccountRole } from '../store/slices/authSlice';
 import type {
   AccountProviderSummary,
@@ -1236,7 +1237,7 @@ export async function runAdminCrudAutoTest(actor: AuthUser | null): Promise<Crud
     });
 
     // Re-ensure unit temporarily while vocab test runs, then clean up unit at very end
-    await sb.from('units').upsert({
+    throwIfError(await sb.from('units').upsert({
       id: testUnitId,
       level: 'N3',
       unit_number: 999,
@@ -1244,7 +1245,7 @@ export async function runAdminCrudAutoTest(actor: AuthUser | null): Promise<Crud
       description: 'Temp E2E FK Unit',
       order_index: 999,
       is_published: false,
-    }, { onConflict: 'id' });
+    }, { onConflict: 'id' }), 'tạo lại unit tạm cho bài test');
 
     await runLifecycle({
       prefix: '2. VOCAB',
@@ -1374,11 +1375,19 @@ export async function runAdminCrudAutoTest(actor: AuthUser | null): Promise<Crud
       cleanupId: () => testJlptId,
     });
   } finally {
-    if (testVocabId !== null) await sb.from('vocabularies').delete().eq('id', testVocabId);
-    await sb.from('kanjis').delete().eq('id', testKanjiId);
-    await sb.from('grammar_rules').delete().eq('id', testGrammarId);
-    await sb.from('jlpt_questions').delete().eq('id', testJlptId);
-    await sb.from('units').delete().eq('id', testUnitId);
+    // Dọn dữ liệu test: chạy hết các bảng, báo ra console bảng nào xóa lỗi
+    const cleanups: Array<[string, string | number | null]> = [
+      ['vocabularies', testVocabId],
+      ['kanjis', testKanjiId],
+      ['grammar_rules', testGrammarId],
+      ['jlpt_questions', testJlptId],
+      ['units', testUnitId],
+    ];
+    for (const [table, id] of cleanups) {
+      if (id === null) continue;
+      const { error } = await sb.from(table).delete().eq('id', id);
+      if (error) console.warn(`Không xóa được dữ liệu test ở ${table}:`, error.message);
+    }
   }
 
   const passed = steps.filter((s) => s.status === 'PASS').length;

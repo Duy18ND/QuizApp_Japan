@@ -11,6 +11,7 @@
 import { DEFAULT_TIMEZONE } from './notificationService';
 import { isSupabaseAccountUuid } from './sessionScope';
 import { supabase } from './supabaseClient';
+import { runCloudWrite } from './supabaseResult';
 
 export interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
@@ -228,9 +229,12 @@ export async function subscribeAndSyncWebPush(
 export async function syncWebPushScheduleToCloud(
   payload: WebPushSchedulePayload,
 ): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(payload.userId)) return;
-  try {
-    await supabase
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(payload.userId)) return;
+  await runCloudWrite(
+    'push schedule',
+    () =>
+      sb
       .from('user_push_subscriptions')
       .update({
         notifications_enabled: payload.notificationsEnabled,
@@ -243,10 +247,10 @@ export async function syncWebPushScheduleToCloud(
         timezone: DEFAULT_TIMEZONE,
         updated_at: new Date().toISOString(),
       })
-      .eq('user_id', payload.userId);
-  } catch {
-    // Non-blocking if migration hasn't been executed yet
-  }
+      .eq('user_id', payload.userId),
+    // Không báo người dùng: DB có thể chưa chạy migration push
+    { notify: false },
+  );
 }
 
 const APP_OPEN_REPORT_THROTTLE_MS = 60_000;
@@ -261,14 +265,17 @@ export async function reportAppOpenedForReminders(userId: string | null | undefi
   const nowMs = Date.now();
   if (nowMs - lastAppOpenReportMs < APP_OPEN_REPORT_THROTTLE_MS) return;
   lastAppOpenReportMs = nowMs;
-  try {
-    await supabase
-      .from('user_push_subscriptions')
-      .update({ last_app_open_at: new Date(nowMs).toISOString() })
-      .eq('user_id', userId);
-  } catch {
-    // Offline: the next visibility change reports again
-  }
+  const sb = supabase;
+  // Offline: the next visibility change reports again
+  await runCloudWrite(
+    'last app open',
+    () =>
+      sb
+        .from('user_push_subscriptions')
+        .update({ last_app_open_at: new Date(nowMs).toISOString() })
+        .eq('user_id', userId),
+    { retries: 0, notify: false },
+  );
 }
 
 export async function dispatchStudyReminderNotification(payload: {

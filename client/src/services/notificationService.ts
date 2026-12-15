@@ -10,6 +10,7 @@ import {
   isSupabaseAccountUuid,
 } from './sessionScope';
 import { supabase } from './supabaseClient';
+import { runCloudWrite } from './supabaseResult';
 
 export const STUDY_SCHEDULE_STORAGE_KEY = 'nihonmaster_study_schedule';
 export const STUDY_SCHEDULE_SYNC_EVENT = 'nihonmaster:study-schedule-sync';
@@ -816,15 +817,14 @@ async function uploadStudySchedule(userId: string, schedule: StudyScheduleConfig
 
 /** Study history only: never touches the reminder times saved by another device. */
 async function uploadCompletedDates(userId: string, completedDates: string[]): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(userId)) return;
-  try {
-    await supabase
-      .from('user_reminders')
-      .update({ completed_dates: completedDates })
-      .eq('user_id', userId);
-  } catch {
-    // Offline: uploaded with the next study session
-  }
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(userId)) return;
+  // Offline: uploaded with the next study session
+  await runCloudWrite(
+    'completed study dates',
+    () => sb.from('user_reminders').update({ completed_dates: completedDates }).eq('user_id', userId),
+    { key: `${userId}|completed-dates`, notify: false },
+  );
 }
 
 export async function saveStudySchedule(

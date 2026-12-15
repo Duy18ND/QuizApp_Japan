@@ -30,6 +30,7 @@ import {
   OPEN_LEVEL_MODAL_EVENT,
 } from '../../services/userLevelService';
 import { DemoBanner } from '../auth/DemoBanner';
+import { CloudSaveNotice } from '../common/CloudSaveNotice';
 import { JapaneseLookupProvider } from '../common/JapaneseLookupPopover';
 import { Badge, LoadingState } from '../ui';
 import { buttonStyles } from '../ui/styles';
@@ -175,6 +176,7 @@ export const AppLayout: React.FC = () => {
   return (
     <div className="relative isolate flex h-dvh flex-col overflow-hidden bg-transparent text-fg">
       <JapaneseLandscapeBg subdued={!isHome} />
+      <CloudSaveNotice />
       <ClickEffect />
 
       <a
