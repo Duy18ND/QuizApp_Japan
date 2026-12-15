@@ -499,3 +499,26 @@ export function createCarryOverIo(dispatch: AppDispatch): CarryOverIo {
     openStore: (userId) => openSrsStore(userId),
   };
 }
+
+// ---------------------------------------------------------------- Thẻ mời đăng nhập (FR-63)
+
+export const SAVE_PROMPT_HIDDEN_KEY = 'nihongo_save_prompt_hidden_until_v1';
+export const SAVE_PROMPT_SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
+
+/** Còn trong thời gian ẩn sau "Để sau" không. Giá trị hỏng hoặc không đọc được thì coi là không ẩn. */
+export function isSavePromptSnoozed(now = new Date()): boolean {
+  try {
+    const until = Date.parse(localStorage.getItem(SAVE_PROMPT_HIDDEN_KEY) ?? '');
+    return Number.isFinite(until) && now.getTime() < until;
+  } catch {
+    return false;
+  }
+}
+
+export function snoozeSavePrompt(now = new Date()): void {
+  try {
+    localStorage.setItem(SAVE_PROMPT_HIDDEN_KEY, new Date(now.getTime() + SAVE_PROMPT_SNOOZE_MS).toISOString());
+  } catch {
+    // Không lưu được: lần sau thẻ hiện lại, không sao
+  }
+}

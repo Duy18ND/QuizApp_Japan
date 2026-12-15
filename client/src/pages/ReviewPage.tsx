@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Flame, X } from 'lucide-react';
+import { SaveProgressPrompt } from '../components/auth/SaveProgressPrompt';
 import { KanjiWriterDialog } from '../components/review/KanjiWriterDialog';
 import { RatingBar } from '../components/review/RatingBar';
 import { ReviewCardView } from '../components/review/ReviewCardView';
@@ -328,6 +329,7 @@ export function ReviewPage() {
               )}
             </div>
           </Card>
+          <SaveProgressPrompt />
         </div>
       );
     }

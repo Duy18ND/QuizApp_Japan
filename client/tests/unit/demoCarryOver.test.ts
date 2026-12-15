@@ -5,6 +5,10 @@ import {
   CARRY_OVER_MAX_BYTES,
   carryOverSrs,
   emptyProgress,
+  isSavePromptSnoozed,
+  SAVE_PROMPT_HIDDEN_KEY,
+  SAVE_PROMPT_SNOOZE_MS,
+  snoozeSavePrompt,
   keepDemoProgress,
   mergeDemoIntoAccount,
   parseSnapshot,
@@ -424,5 +428,41 @@ describe('thẻ lưu trong bản chụp', () => {
     const card: SrsCardState = parsed.srsCards[0];
     expect(log.syncedAt).toBeNull();
     expect(card.sources).toContain('demo');
+  });
+});
+
+describe('thẻ mời đăng nhập: Để sau', () => {
+  let data: Map<string, string>;
+  beforeEach(() => {
+    data = stubLocalStorage();
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('chưa bấm Để sau thì không ẩn', () => {
+    expect(isSavePromptSnoozed(NOW)).toBe(false);
+  });
+
+  it('ẩn đúng 3 ngày rồi hiện lại', () => {
+    snoozeSavePrompt(NOW);
+    expect(data.get(SAVE_PROMPT_HIDDEN_KEY)).toBe(new Date(NOW.getTime() + SAVE_PROMPT_SNOOZE_MS).toISOString());
+    expect(isSavePromptSnoozed(new Date(NOW.getTime() + SAVE_PROMPT_SNOOZE_MS - 1000))).toBe(true);
+    expect(isSavePromptSnoozed(new Date(NOW.getTime() + SAVE_PROMPT_SNOOZE_MS))).toBe(false);
+  });
+
+  it('giá trị hỏng hoặc localStorage bị chặn: không ẩn, không ném lỗi', () => {
+    data.set(SAVE_PROMPT_HIDDEN_KEY, 'rác');
+    expect(isSavePromptSnoozed(NOW)).toBe(false);
+    vi.stubGlobal('localStorage', {
+      getItem: () => {
+        throw new Error('blocked');
+      },
+      setItem: () => {
+        throw new Error('blocked');
+      },
+    });
+    expect(isSavePromptSnoozed(NOW)).toBe(false);
+    expect(() => snoozeSavePrompt(NOW)).not.toThrow();
   });
 });
