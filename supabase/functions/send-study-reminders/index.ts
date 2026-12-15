@@ -245,6 +245,16 @@ function jsonResponse(payload: Record<string, unknown>, status = 200): Response 
   });
 }
 
+/** Compares SHA-256 digests byte by byte, so response time does not leak the secret. */
+async function isSameSecret(provided: string, expected: string): Promise<boolean> {
+  const digest = async (value: string) =>
+    new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
+  const [a, b] = await Promise.all([digest(provided), digest(expected)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
 async function handleRequest(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { status: 200, headers: CORS_HEADERS });
@@ -422,13 +432,14 @@ async function handleRequest(req: Request): Promise<Response> {
     });
   }
 
-  // Mode 2: Cron reminder sweep (x-cron-secret required when CRON_SECRET is configured)
+  // Mode 2: Cron reminder sweep. CRON_SECRET is mandatory: without it nothing is sent.
   const cronSecret = Deno.env.get('CRON_SECRET');
-  if (cronSecret) {
-    const provided = req.headers.get('x-cron-secret');
-    if (provided !== cronSecret) {
-      return jsonResponse({ error: 'Unauthorized' }, 401);
-    }
+  if (!cronSecret) {
+    console.error('CRON_SECRET is not set: the cron reminder sweep is disabled.');
+    return jsonResponse({ error: 'cron_not_configured' }, 503);
+  }
+  if (!(await isSameSecret(req.headers.get('x-cron-secret') ?? '', cronSecret))) {
+    return jsonResponse({ error: 'Unauthorized' }, 401);
   }
 
   const { data: rows, error } = await supabase
