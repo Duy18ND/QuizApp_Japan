@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef } from 'react';
+import { KeepDemoProgressDialog } from '../components/auth/KeepDemoProgressDialog';
 import { broadcastUserProgressReset } from '../hooks/useUserProgress';
 import { clearInMemoryAccountData } from '../services/cloudProgressWriter';
 import { clearLastPracticeTarget } from '../services/lastPracticeService';
@@ -754,5 +755,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     startDemo,
   };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+      <KeepDemoProgressDialog />
+    </AuthContext.Provider>
+  );
 };
