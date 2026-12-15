@@ -57,6 +57,7 @@ import { StarQuestionComp } from '../practice/StarQuestionComp';
 import { AudioSpeechPlayer, ListeningTranscriptPanel } from './AudioSpeechPlayer';
 import { JlptReadingView, type JlptMistakePayload } from './JlptReadingView';
 import { McqQuestionBlock } from './McqQuestionBlock';
+import { scoreJlpt } from '../../utils/jlptScoring';
 
 type ExamSectionId = 's1' | 's2' | 's3' | 's4';
 
@@ -642,67 +643,16 @@ const JlptFullTestSession: React.FC<JlptFullTestSessionProps> = ({
 
   // Official JLPT 180-point scaled score + exact pass/fail cutoffs (N5/N4 vs N3)
   const jlptScaled = useMemo(() => {
-    const langTotal = Math.max(1, sectionScores.s1.total + sectionScores.s2.total);
-    const langCorrect = sectionScores.s1.correct + sectionScores.s2.correct;
-    const langScore = Math.round((langCorrect / langTotal) * 60);
-    const readScore =
-      sectionScores.s3.total > 0
-        ? Math.round((sectionScores.s3.correct / sectionScores.s3.total) * 60)
-        : 0;
-    const listenScore =
-      sectionScores.s4.total > 0
-        ? Math.round((sectionScores.s4.correct / sectionScores.s4.total) * 60)
-        : 0;
-
-    // Official N5 & N4 combine Language Knowledge + Reading into 1 section out of 120 (cutoff 38/120)
-    const combinedLangReadTotal = Math.max(
-      1,
-      sectionScores.s1.total + sectionScores.s2.total + sectionScores.s3.total,
-    );
-    const combinedLangReadCorrect =
-      sectionScores.s1.correct + sectionScores.s2.correct + sectionScores.s3.correct;
-    const combinedLangReadScore = Math.round(
-      (combinedLangReadCorrect / combinedLangReadTotal) * 120,
-    );
-
-    const isN3Format = levelFilter === 'N3';
-    const total180 = isN3Format
-      ? langScore + readScore + listenScore
-      : combinedLangReadScore + listenScore;
-
-    const passThreshold =
-      preset?.passScore ?? (levelFilter === 'N5' ? 80 : levelFilter === 'N4' ? 90 : 95);
-
-    const langCutoffOk = !isN3Format || langScore >= 19;
-    const readCutoffOk = !isN3Format || readScore >= 19;
-    const combinedCutoffOk = isN3Format || combinedLangReadScore >= 38;
-    const listenCutoffOk = listenScore >= 19;
-    const passedCutoffs = isN3Format
-      ? langCutoffOk && readCutoffOk && listenCutoffOk
-      : combinedCutoffOk && listenCutoffOk;
-
-    const isPassed = isFull4Sections ? total180 >= passThreshold && passedCutoffs : accuracyPct >= 65;
-
-    const failReasons: string[] = [];
-    if (isFull4Sections && !isPassed) {
-      if (total180 < passThreshold) {
-        failReasons.push(
-          `Tổng điểm ${total180}/180 chưa đạt chuẩn tối thiểu ${passThreshold}/180 (thiếu ${passThreshold - total180} điểm).`,
-        );
-      }
-      if (isN3Format) {
-        if (!langCutoffOk) failReasons.push(`Dính điểm liệt Kiến thức ngôn ngữ (${langScore}/60 < 19đ).`);
-        if (!readCutoffOk) failReasons.push(`Dính điểm liệt Đọc hiểu (${readScore}/60 < 19đ).`);
-        if (!listenCutoffOk) failReasons.push(`Dính điểm liệt Nghe hiểu (${listenScore}/60 < 19đ).`);
-      } else {
-        if (!combinedCutoffOk) {
-          failReasons.push(
-            `Dính điểm liệt Ngôn ngữ + Đọc hiểu (${combinedLangReadScore}/120 < 38đ).`,
-          );
-        }
-        if (!listenCutoffOk) failReasons.push(`Dính điểm liệt Nghe hiểu (${listenScore}/60 < 19đ).`);
-      }
-    }
+    const scaled = scoreJlpt({
+      s1: sectionScores.s1,
+      s2: sectionScores.s2,
+      s3: sectionScores.s3,
+      s4: sectionScores.s4,
+      level: levelFilter,
+      passScore: preset?.passScore,
+      isFull4Sections,
+      accuracyPct,
+    });
 
     const skillRanks = [
       ...(hasS1
@@ -720,20 +670,7 @@ const JlptFullTestSession: React.FC<JlptFullTestSessionProps> = ({
     ];
 
     return {
-      isN3Format,
-      langScore,
-      readScore,
-      combinedLangReadScore,
-      listenScore,
-      total180,
-      passThreshold,
-      langCutoffOk,
-      readCutoffOk,
-      combinedCutoffOk,
-      listenCutoffOk,
-      passedCutoffs,
-      isPassed,
-      failReasons,
+      ...scaled,
       skillRanks,
     };
   }, [accuracyPct, hasS1, hasS2, hasS3, hasS4, isFull4Sections, levelFilter, preset?.passScore, sectionScores]);
