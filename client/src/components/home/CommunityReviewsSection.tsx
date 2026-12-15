@@ -81,6 +81,8 @@ export const CommunityReviewsSection: React.FC = () => {
     totalUsers: 0,
     totalVisits: getCachedTotalVisits(),
     totalAttempts: 0,
+    practicingLearners: 0,
+    demoStarts: 0,
     totalReviews: 0,
     avgRating: 0,
   });

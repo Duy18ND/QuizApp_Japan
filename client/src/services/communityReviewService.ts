@@ -32,7 +32,12 @@ export interface AppReviewRecord {
 export interface CommunityStats {
   totalUsers: number;
   totalVisits: number;
+  /** Cộng dồn, không giảm khi lượt cũ bị dọn */
   totalAttempts: number;
+  /** Số tài khoản có ít nhất 1 lượt làm bài. 0 khi server chưa chạy add_community_counters.sql */
+  practicingLearners: number;
+  /** Số lượt bấm "Dùng thử". 0 khi server chưa chạy add_community_counters.sql */
+  demoStarts: number;
   totalReviews: number;
   avgRating: number;
 }
@@ -100,6 +105,20 @@ export async function recordWebVisitOncePerSession(): Promise<number | null> {
   })();
 
   return visitRecordPromise;
+}
+
+/**
+ * Đếm một lượt bấm "Dùng thử". Không chặn luồng dùng thử: lỗi (kể cả khi server chưa
+ * có RPC record_demo_start) chỉ ghi log.
+ */
+export async function recordDemoStart(): Promise<void> {
+  if (!supabase) return;
+  try {
+    const { error } = await supabase.rpc('record_demo_start');
+    if (error) console.warn('Could not record demo start:', error.message);
+  } catch (err) {
+    console.warn('Could not record demo start:', err);
+  }
 }
 
 export interface FetchReviewsResult {
@@ -180,6 +199,8 @@ export async function fetchCommunityReviewsAndStats(
     totalUsers: 0,
     totalVisits: cachedTotalVisits,
     totalAttempts: 0,
+    practicingLearners: 0,
+    demoStarts: 0,
     totalReviews: 0,
     avgRating: 0,
   };
@@ -237,6 +258,8 @@ export async function fetchCommunityReviewsAndStats(
     totalUsers: 0,
     totalVisits: cachedTotalVisits,
     totalAttempts: 0,
+    practicingLearners: 0,
+    demoStarts: 0,
     totalReviews: localSummary.visibleCount,
     avgRating: localSummary.avgRating,
   };
@@ -251,6 +274,8 @@ export async function fetchCommunityReviewsAndStats(
       totalUsers: Math.max(0, Number(rawStats.totalUsers) || 0),
       totalVisits: resolvedVisits,
       totalAttempts: Math.max(0, Number(rawStats.totalAttempts) || 0),
+      practicingLearners: Math.max(0, Number(rawStats.practicingLearners) || 0),
+      demoStarts: Math.max(0, Number(rawStats.demoStarts) || 0),
       totalReviews: Math.max(localSummary.visibleCount, Number(rawStats.totalReviews) || 0),
       avgRating:
         Number(rawStats.avgRating) > 0

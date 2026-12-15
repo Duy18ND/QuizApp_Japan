@@ -16,7 +16,7 @@ export function readSql(path: string): string {
  * A throwaway Postgres with the parts of Supabase the migrations rely on:
  * the anon/authenticated roles, auth.users and auth.uid().
  */
-export async function createDatabase(migrations: string[]) {
+export async function createDatabase(migrations: string[], setup = '') {
   const db = new PGlite();
   await db.exec(`
     create role anon nologin;
@@ -35,6 +35,8 @@ export async function createDatabase(migrations: string[]) {
     insert into auth.users values ('${A}'), ('${B}'), ('${C}'), ('${ADMIN}');
     insert into public.profiles values ('${B}', 'USER', 'Binh'), ('${C}', 'USER', ''), ('${ADMIN}', 'ADMIN', 'Admin');
   `);
+  // tables from schema.sql that a migration reads, kept to the columns it needs
+  if (setup) await db.exec(setup);
   // every migration must be safe to run twice
   for (let round = 0; round < 2; round += 1) {
     for (const file of migrations) await db.exec(readSql(file));
