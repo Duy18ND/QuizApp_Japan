@@ -1,6 +1,6 @@
-import { LogIn, PlayCircle, UserPlus } from 'lucide-react';
-import { useEffect, useState, type FormEvent } from 'react';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { LogIn, PlayCircle, Timer, UserPlus } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { GoogleSignInButton } from '../components/auth/LoginRequiredState';
 import { CommunityStatsBar } from '../components/home/CommunityStatsBar';
 import {
@@ -18,6 +18,7 @@ import {
   consumePostLoginRedirect,
   savePostLoginRedirect,
 } from '../services/supabaseClient';
+import { startQuickTrial } from '../services/srs/demoTrial';
 import type { AccountRole } from '../store/slices/authSlice';
 
 type AuthMode = 'login' | 'register';
@@ -39,6 +40,21 @@ const resolvePostAuthRoute = (role?: AccountRole, requestedFrom?: string): strin
   }
   return '/';
 };
+
+/**
+ * Chuyển người vừa đăng nhập tới trang họ muốn vào. Đọc đích bằng consumePostLoginRedirect (đọc xong là xóa) nên
+ * phải làm trong effect và chỉ một lần: đặt ở lúc render thì bản dev render hai lần, lần sau đọc ra rỗng.
+ */
+function PostAuthRedirect({ role, from }: { role?: AccountRole; from?: string }) {
+  const navigate = useNavigate();
+  const done = useRef(false);
+  useEffect(() => {
+    if (done.current) return;
+    done.current = true;
+    navigate(resolvePostAuthRoute(role, from ?? consumePostLoginRedirect() ?? undefined), { replace: true });
+  }, [navigate, role, from]);
+  return null;
+}
 
 export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
   const {
@@ -69,10 +85,10 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
   const [formError, setFormError] = useState<string | null>(null);
   const [infoNotice, setInfoNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [quickStarting, setQuickStarting] = useState(false);
 
   if (user) {
-    const targetFrom = redirectState?.from ?? consumePostLoginRedirect() ?? undefined;
-    return <Navigate to={resolvePostAuthRoute(user.role, targetFrom)} replace />;
+    return <PostAuthRedirect role={user.role} from={redirectState?.from} />;
   }
 
   const switchMode = (nextMode: AuthMode) => {
@@ -280,6 +296,21 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
               label="Tiếp tục với Google"
               onErrorMessage={(msg) => setFormError(msg)}
             />
+
+            <Button
+              type="button"
+              variant="soft"
+              size="lg"
+              fullWidth
+              loading={quickStarting}
+              leftIcon={<Timer className="size-4" aria-hidden />}
+              onClick={() => {
+                setQuickStarting(true);
+                void startQuickTrial(startDemo).catch(() => setQuickStarting(false));
+              }}
+            >
+              Học thử 5 phút
+            </Button>
 
             <Button
               type="button"
