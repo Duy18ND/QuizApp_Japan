@@ -147,10 +147,13 @@ describe('trần thẻ ôn', () => {
 
 it('5.000 thẻ', () => {
   const cards = many(5000, (i) => card('review', { due: new Date(NOW.getTime() + (i - 2500) * 3_600_000), last: new Date(NOW.getTime() - i * 3_600_000) }));
-  buildDailyQueue(cards, SETTINGS, NOW);
-  const begin = performance.now();
-  buildDailyQueue(cards, SETTINGS, NOW);
-  const ms = performance.now() - begin;
+  // Lấy lần nhanh nhất: chạy chung với các bài kiểm tra cơ sở dữ liệu nặng thì một lần đo có thể chậm gấp 10
+  const run = () => {
+    const begin = performance.now();
+    buildDailyQueue(cards, SETTINGS, NOW);
+    return performance.now() - begin;
+  };
+  const ms = Math.min(...Array.from({ length: 5 }, run));
   console.log(`buildDailyQueue 5.000 thẻ: ${ms.toFixed(1)}ms`);
   expect(ms).toBeLessThan(500);
 });

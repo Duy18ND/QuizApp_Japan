@@ -91,6 +91,9 @@ const CustomStudioPage = lazy(() =>
 const LegalPage = lazy(() =>
   import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })),
 );
+const ReviewPage = lazy(() =>
+  import('./pages/ReviewPage').then((m) => ({ default: m.ReviewPage })),
+);
 
 function RouteFallback() {
   return (
@@ -138,6 +141,7 @@ function App() {
 
               {/* All learning, quiz, exam, roadmap, mini-game, studio, PDF & history pages require login */}
               <Route element={<ProtectedRoute />}>
+                <Route path="review" element={<ReviewPage />} />
                 <Route path="roadmap" element={<StageRoadmapPage />} />
                 <Route path="roadmap/stages" element={<StageRoadmapPage />} />
                 <Route path="roadmap/stage/:stageId/:mode" element={<StageStudySessionPage />} />
