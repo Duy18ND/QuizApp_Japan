@@ -5,6 +5,13 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
+import {
+  buildReminderMessage,
+  pickTimezone,
+  shouldSendEvening,
+  shouldSendNow,
+  studyDayOf,
+} from './message.ts';
 
 // Provided by the Supabase Edge Runtime: keeps a background task alive after the response.
 declare const EdgeRuntime: { waitUntil(promise: Promise<unknown>): void } | undefined;
@@ -38,6 +45,9 @@ interface PushRow {
   slot_last_sent: Record<string, number> | null;
   /** Last time the user had the app open on this device (reported by the client every minute) */
   last_app_open_at: string | null;
+  /** Ngày học của lần nhắc thông minh đã gửi. Thiếu cột này nghĩa là chưa chạy add_smart_reminder_columns.sql. */
+  last_sent_study_day?: string | null;
+  evening_sent_study_day?: string | null;
 }
 
 /** One entry of user_reminders.time_slots (see StudyTimeSlot in the client). */
@@ -56,6 +66,16 @@ interface ReminderRow {
   user_id: string;
   enabled: boolean | null;
   time_slots: unknown;
+  timezone?: string | null;
+  timezone_chosen?: boolean | null;
+  evening_reminder?: boolean | null;
+}
+
+/** Kết quả get_reminder_activity */
+interface Activity {
+  dueToday: number;
+  overdue: number;
+  studiedToday: boolean;
 }
 
 type LocalParts = ReturnType<typeof getLocalParts>;
@@ -457,10 +477,17 @@ async function handleRequest(req: Request): Promise<Response> {
   const remindersByUser = new Map<string, ReminderRow>();
   const userIds = [...new Set(subs.map((row) => row.user_id))];
   if (userIds.length > 0) {
-    const { data: reminderRows, error: remindersErr } = await supabase
+    // Cột mới có thể chưa tồn tại (chưa chạy add_smart_reminder_columns.sql): đọc lại bằng cột cũ để các khung giờ vẫn chạy.
+    let { data: reminderRows, error: remindersErr } = await supabase
       .from('user_reminders')
-      .select('user_id, enabled, time_slots')
+      .select('user_id, enabled, time_slots, timezone, timezone_chosen, evening_reminder')
       .in('user_id', userIds);
+    if (remindersErr) {
+      ({ data: reminderRows, error: remindersErr } = await supabase
+        .from('user_reminders')
+        .select('user_id, enabled, time_slots')
+        .in('user_id', userIds));
+    }
     if (remindersErr) {
       console.error('load user_reminders failed', remindersErr.message);
     }
@@ -485,10 +512,44 @@ async function handleRequest(req: Request): Promise<Response> {
     }
   }
 
+  // Việc cần làm của từng người, hỏi máy chủ một lần cho mỗi lần quét. null = không hỏi được: nhắc theo cách cũ.
+  const activityCache = new Map<string, Promise<Activity | null>>();
+  const loadActivity = (userId: string, timeZone: string) => {
+    const key = `${userId}|${timeZone}`;
+    let pending = activityCache.get(key);
+    if (!pending) {
+      pending = (async () => {
+        const { data, error: rpcErr } = await supabase.rpc('get_reminder_activity', { p_user: userId, p_tz: timeZone });
+        if (rpcErr || !data) {
+          console.warn('get_reminder_activity failed, using classic reminders', rpcErr?.message);
+          return null;
+        }
+        return data as Activity;
+      })();
+      activityCache.set(key, pending);
+    }
+    return pending;
+  };
+
   for (const row of subs) {
-    const local = getLocalParts(now, row.timezone || 'Asia/Ho_Chi_Minh');
-    const completedToday = row.last_completed_date === local.dateKey;
+    // Một dòng lỗi (dữ liệu do người dùng tự ghi) không được làm dừng cả lượt quét
+    try {
     const reminders = remindersByUser.get(row.user_id);
+    const timeZone = pickTimezone(reminders?.timezone_chosen, reminders?.timezone, row.timezone);
+    const local = getLocalParts(now, timeZone);
+    const completedToday = row.last_completed_date === local.dateKey;
+    const studyDay = studyDayOf(local);
+    // Chưa chạy migration thì bảng chưa có cột: giữ cách nhắc cũ
+    const hasSmartColumns = 'last_sent_study_day' in row;
+    const smart = hasSmartColumns ? await loadActivity(row.user_id, timeZone) : null;
+    const dueCount = smart ? Math.max(0, Number(smart.dueToday) + Number(smart.overdue)) : 0;
+    const newLessons = completedToday ? 0 : 1;
+    const studiedToday = completedToday || smart?.studiedToday === true;
+    const minutes = row.daily_minutes_target || 10;
+    let lastSentDay = row.last_sent_study_day ?? null;
+    let eveningSentDay = row.evening_sent_study_day ?? null;
+    // Hôm nay đã nhận nhắc thông minh: dù lần này không hỏi được máy chủ, không nhắc kiểu cũ thêm
+    const alreadySmartToday = hasSmartColumns && lastSentDay === studyDay;
     const slotsActive = !!reminders && reminders.enabled !== false;
     const lastAppOpenMs = lastAppOpenByUser.get(row.user_id) ?? 0;
     const nowMs = now.getTime();
@@ -512,6 +573,7 @@ async function handleRequest(req: Request): Promise<Response> {
       const key = slotKey(local.dateKey, slot);
       const decision = decideSlot(slot, local, nowMs, sends[key], lastAppOpenMs);
       if (decision === 'none') continue;
+      if (alreadySmartToday && !smart && slot.scheduleType !== 'once') continue;
       if (decision === 'skip-active') {
         // Already in the app: count it as delivered so no repeat starts.
         sends[key] = nowMs;
@@ -519,13 +581,23 @@ async function handleRequest(req: Request): Promise<Response> {
         continue;
       }
 
-      const result = await sendPush(webpush, row, {
-        // No app name in the title: the phone already shows it above the notification.
-        title: decision === 'repeat' ? `⏰ ${slot.time} · Bạn chưa vào học` : `⏰ ${slot.time} · Đến giờ học`,
-        body: shortText(slot.label) || 'Chạm để vào bài hôm nay.',
-        url: `${baseUrl}/#/roadmap`,
-        tag: `nihongo-slot-${local.dateKey}-${slot.id ?? slot.time}`,
-      });
+      // Nhắc thông minh: nội dung theo việc cần làm, tối đa 1 lần mỗi ngày học. Hẹn một lần (once) giữ nguyên.
+      let message: PushMessage;
+      if (smart && slot.scheduleType !== 'once') {
+        const verdict = shouldSendNow({ studyDay, lastSentStudyDay: lastSentDay, studiedToday, dueCount, newLessons });
+        const smartMessage = verdict === 'send' ? buildReminderMessage({ dueCount, newLessons, minutes }) : null;
+        if (!smartMessage) continue;
+        message = { ...smartMessage, url: `${baseUrl}/#/review?session=today`, tag: `nihongo-smart-${studyDay}` };
+      } else {
+        message = {
+          // No app name in the title: the phone already shows it above the notification.
+          title: decision === 'repeat' ? `⏰ ${slot.time} · Bạn chưa vào học` : `⏰ ${slot.time} · Đến giờ học`,
+          body: shortText(slot.label) || 'Chạm để vào bài hôm nay.',
+          url: `${baseUrl}/#/roadmap`,
+          tag: `nihongo-slot-${local.dateKey}-${slot.id ?? slot.time}`,
+        };
+      }
+      const result = await sendPush(webpush, row, message);
       if (result === 'gone') {
         subscriptionGone = true;
         break;
@@ -535,6 +607,7 @@ async function handleRequest(req: Request): Promise<Response> {
         sendsChanged = true;
         notifiedThisRun = true;
         slotSentCount += 1;
+        if (smart && slot.scheduleType !== 'once') lastSentDay = studyDay;
       }
     }
 
@@ -546,23 +619,72 @@ async function handleRequest(req: Request): Promise<Response> {
       !hasOwnSlots &&
       !notifiedThisRun &&
       !completedToday &&
+      !(alreadySmartToday && !smart) &&
       isMainReminderDue(row, local, now, lastAppOpenMs)
     ) {
-      // active_stage_label holds the roadmap's name, not a stage
-      const roadmapName = shortText(row.active_stage_label, 30);
-      const targetMins = row.daily_minutes_target || 10;
-      const task = `Học ${targetMins} phút để xong bài hôm nay.`;
-      const result = await sendPush(webpush, row, {
-        title: '⏰ Đến giờ học tiếng Nhật',
-        body: roadmapName && roadmapName !== 'Giáo trình chuẩn' ? `${roadmapName}\n${task}` : task,
-        url: `${baseUrl}/#/roadmap`,
-        tag: `nihongo-stage-${local.dateKey}`,
-      });
+      let message: PushMessage | null;
+      if (smart) {
+        const reminderMinutes = parseHourMinute(row.reminder_time) ?? 20 * 60;
+        const verdict = shouldSendNow({
+          studyDay,
+          lastSentStudyDay: lastSentDay,
+          studiedToday,
+          dueCount,
+          newLessons,
+          minutesSinceStart: local.totalMinutes - reminderMinutes,
+        });
+        const smartMessage = verdict === 'send' ? buildReminderMessage({ dueCount, newLessons, minutes }) : null;
+        message = smartMessage && { ...smartMessage, url: `${baseUrl}/#/review?session=today`, tag: `nihongo-smart-${studyDay}` };
+      } else {
+        // active_stage_label holds the roadmap's name, not a stage
+        const roadmapName = shortText(row.active_stage_label, 30);
+        const task = `Học ${minutes} phút để xong bài hôm nay.`;
+        message = {
+          title: '⏰ Đến giờ học tiếng Nhật',
+          body: roadmapName && roadmapName !== 'Giáo trình chuẩn' ? `${roadmapName}\n${task}` : task,
+          url: `${baseUrl}/#/roadmap`,
+          tag: `nihongo-stage-${local.dateKey}`,
+        };
+      }
+      const result = message ? await sendPush(webpush, row, message) : null;
       if (result === 'gone') {
         subscriptionGone = true;
       } else if (result === 'sent') {
         notifiedThisRun = true;
         sentCount += 1;
+        if (smart) lastSentDay = studyDay;
+      }
+    }
+
+    // C) Nhắc buổi tối (người dùng bật): thêm 1 lần nếu tới tối vẫn chưa học.
+    const studyDaysToday =
+      Array.isArray(row.study_weekdays) && row.study_weekdays.length > 0 ? row.study_weekdays : ALL_WEEKDAYS;
+    if (smart && !subscriptionGone && !notifiedThisRun && studyDaysToday.includes(local.weekday)) {
+      const lastNotifiedMs = row.last_notified_at ? Date.parse(row.last_notified_at) : NaN;
+      const verdict = shouldSendEvening({
+        studyDay,
+        studiedToday,
+        dueCount,
+        newLessons,
+        eveningEnabled: reminders?.enabled !== false && reminders?.evening_reminder === true,
+        eveningSentStudyDay: eveningSentDay,
+        localMinutes: local.totalMinutes,
+        minutesSinceLastNotified: Number.isFinite(lastNotifiedMs) ? (nowMs - lastNotifiedMs) / 60_000 : null,
+      });
+      const evening = verdict === 'send' ? buildReminderMessage({ dueCount, newLessons, minutes, evening: true }) : null;
+      if (evening) {
+        const result = await sendPush(webpush, row, {
+          ...evening,
+          url: `${baseUrl}/#/review?session=today`,
+          tag: `nihongo-evening-${studyDay}`,
+        });
+        if (result === 'gone') {
+          subscriptionGone = true;
+        } else if (result === 'sent') {
+          notifiedThisRun = true;
+          sentCount += 1;
+          eveningSentDay = studyDay;
+        }
       }
     }
 
@@ -575,9 +697,18 @@ async function handleRequest(req: Request): Promise<Response> {
     if (notifiedThisRun || sendsChanged) {
       const patch: Record<string, unknown> = { slot_last_sent: sends };
       if (notifiedThisRun) patch.last_notified_at = now.toISOString();
-      await supabase.from('user_push_subscriptions').update(patch).eq('id', row.id);
+      if (smart) {
+        patch.last_sent_study_day = lastSentDay;
+        patch.evening_sent_study_day = eveningSentDay;
+      }
+      const { error: updateErr } = await supabase.from('user_push_subscriptions').update(patch).eq('id', row.id);
+      if (updateErr) console.error('save reminder state failed', row.id, updateErr.message);
     }
     if (!notifiedThisRun) skippedCount += 1;
+    } catch (rowErr: unknown) {
+      console.error('reminder row failed', row.id, rowErr);
+      skippedCount += 1;
+    }
   }
 
   return jsonResponse({ ok: true, sentCount, slotSentCount, prunedCount, skippedCount });

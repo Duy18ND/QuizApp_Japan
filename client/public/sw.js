@@ -125,7 +125,7 @@ self.addEventListener('push', (event) => {
   let payload = {
     title: '⏰ Đến giờ học tiếng Nhật',
     body: 'Chạm để vào bài hôm nay.',
-    url: './#/roadmap/stages',
+    url: './#/review?session=today',
     tag: 'nihongo-daily-stage-reminder',
   };
 
@@ -162,8 +162,18 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl =
-    (event.notification.data && event.notification.data.url) || './#/roadmap/stages';
+  const requestedUrl =
+    (event.notification.data && event.notification.data.url) || './#/review?session=today';
+  // Chỉ mở trang của chính app: URL khác nguồn hoặc nằm ngoài phạm vi thì dùng trang mặc định
+  let targetUrl = './#/review?session=today';
+  try {
+    const parsed = new URL(requestedUrl, self.registration.scope);
+    if (parsed.origin === self.location.origin && parsed.href.startsWith(self.registration.scope)) {
+      targetUrl = parsed.href;
+    }
+  } catch {
+    // Giữ trang mặc định
+  }
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
