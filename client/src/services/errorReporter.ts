@@ -8,8 +8,11 @@ import { supabase } from './supabaseClient';
 
 /** Mỗi phiên (một lần mở tab) gửi tối đa chừng này lỗi. */
 export const MAX_REPORTS_PER_SESSION = 5;
-const MAX_MESSAGE = 500;
-const MAX_STACK = 2000;
+/** Máy chủ giữ 500 và 2.000 ký tự. Gửi dư để email nằm ở chỗ cắt vẫn còn nguyên cho máy chủ xóa. */
+const SEND_MESSAGE = 2000;
+const SEND_STACK = 4000;
+/** Hai lỗi giống nhau ở ngần này ký tự đầu là một */
+const DEDUPE_LENGTH = 500;
 // Trình duyệt tự báo, vô hại và rất nhiều: không đáng ghi
 const IGNORED = [/ResizeObserver loop/i, /^Script error\.?$/i];
 
@@ -35,7 +38,7 @@ export function currentRoute(): string {
 
 export function shouldReport(message: string): boolean {
   if (!message.trim() || IGNORED.some((pattern) => pattern.test(message))) return false;
-  const key = message.slice(0, MAX_MESSAGE);
+  const key = message.slice(0, DEDUPE_LENGTH);
   return !sent.has(key) && sent.size < MAX_REPORTS_PER_SESSION;
 }
 
@@ -46,17 +49,19 @@ export function resetErrorReporterForTests() {
 }
 
 export async function reportError(error: unknown): Promise<void> {
+  // Đang gửi một lỗi thì bỏ qua lỗi mới. Kiểm tra ở ngoài try để `finally` của lời gọi bị bỏ không hạ cờ.
+  if (reporting) return;
   try {
     const userId = getActiveAuthenticatedUserId();
     // Dùng thử không phải UUID tài khoản: không gửi
-    if (!supabase || !userId || !isSupabaseAccountUuid(userId) || reporting) return;
+    if (!supabase || !userId || !isSupabaseAccountUuid(userId)) return;
     const { message, stack } = toErrorParts(error);
     if (!shouldReport(message)) return;
-    sent.add(message.slice(0, MAX_MESSAGE));
+    sent.add(message.slice(0, DEDUPE_LENGTH));
     reporting = true;
     await supabase.rpc('log_client_error', {
-      p_message: message.slice(0, MAX_MESSAGE),
-      p_stack: stack.slice(0, MAX_STACK),
+      p_message: message.slice(0, SEND_MESSAGE),
+      p_stack: stack.slice(0, SEND_STACK),
       p_route: currentRoute(),
       p_version: pkg.version,
     });

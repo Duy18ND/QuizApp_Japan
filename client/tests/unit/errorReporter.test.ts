@@ -72,14 +72,28 @@ describe('reportError', () => {
     await expect(reportError(new Error('b'))).resolves.toBeUndefined();
   });
 
-  it('cắt thông điệp và stack dài trước khi gửi', async () => {
+  it('đang gửi một lỗi thì các lỗi tới sau bị bỏ, kể cả lời gọi thứ ba', async () => {
     const { reportError } = await loadModule();
-    const error = new Error('m'.repeat(900));
-    error.stack = 's'.repeat(5000);
+    let finish = () => {};
+    rpc.mockImplementationOnce(() => new Promise((resolve) => (finish = () => resolve({ error: null }))));
+    const first = reportError(new Error('một'));
+    await reportError(new Error('hai'));
+    await reportError(new Error('ba'));
+    expect(rpc).toHaveBeenCalledTimes(1);
+    finish();
+    await first;
+    await reportError(new Error('bốn'));
+    expect(rpc).toHaveBeenCalledTimes(2);
+  });
+
+  it('gửi dư để máy chủ xóa email rồi mới cắt', async () => {
+    const { reportError } = await loadModule();
+    const error = new Error('m'.repeat(3000));
+    error.stack = 's'.repeat(9000);
     await reportError(error);
     const payload = rpc.mock.calls[0][1] as { p_message: string; p_stack: string };
-    expect(payload.p_message).toHaveLength(500);
-    expect(payload.p_stack).toHaveLength(2000);
+    expect(payload.p_message).toHaveLength(2000);
+    expect(payload.p_stack).toHaveLength(4000);
   });
 });
 

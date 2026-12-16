@@ -98,7 +98,7 @@ describe('client_errors (add_client_errors.sql)', async () => {
     await asOwner();
     const [row] = await stored();
     expect(row.message).toBe('Không gửi được tới [email] và [email]');
-    expect(row.stack).toBe('at send (https://x/y?email=[email])');
+    expect(row.stack).toBe('at send (https://x/y)');
     expect(row.route).toBe('/profile/[email]');
     expect(JSON.stringify(row)).not.toMatch(/@/);
   });
@@ -112,6 +112,38 @@ describe('client_errors (add_client_errors.sql)', async () => {
     const [row] = await stored();
     expect(row.message).not.toMatch(/@/);
     expect(row.message.length).toBeLessThanOrEqual(500);
+  });
+
+  it('xóa token, mật khẩu, email mã hóa và phần sau ? của URL, giữ số dòng', async () => {
+    await clear();
+    await as('authenticated', A);
+    await log(
+      'fetch failed eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc password=hunter2 & user a%40b.com',
+      'at f (https://x.io/a.js?apikey=SECRET123:10:5)\n at g (https://x.io/#access_token=SECRET456) refresh_token=SECRET789',
+    );
+    await asOwner();
+    const [row] = await stored();
+    expect(row.message).toBe('fetch failed [token] password=[token] & user [email]');
+    expect(row.stack).toBe('at f (https://x.io/a.js:10:5)\n at g (https://x.io/) refresh_token=[token]');
+    expect(JSON.stringify(row)).not.toMatch(/SECRET|hunter2|eyJ/);
+  });
+
+  it('người dùng không gọi thẳng được hàm làm sạch', async () => {
+    await as('authenticated', A);
+    expect(await error(`select public.scrub_client_text('x')`)).toMatch(/permission denied/);
+  });
+
+  it('toàn hệ thống tối đa 500 lỗi mỗi giờ; lỗi quá 30 ngày bị xóa', async () => {
+    await clear();
+    await db.exec(
+      `insert into public.client_errors (message, created_at) select 'cũ ' || n, now() - interval '31 days' from generate_series(1, 3) n;
+       insert into public.client_errors (message) select 'đầy ' || n from generate_series(1, 499) n;`,
+    );
+    await as('authenticated', A);
+    expect(await log('thứ 500')).toBeNull();
+    expect(await log('thứ 501')).toMatch(/error log is full/);
+    await asOwner();
+    expect(await rows('select count(*)::int as n from public.client_errors')).toEqual([{ n: 500 }]);
   });
 
   it('cắt độ dài và bỏ phần sau dấu ? của route', async () => {
