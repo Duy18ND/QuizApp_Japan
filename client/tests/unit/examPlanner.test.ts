@@ -106,9 +106,11 @@ describe('planRoadmapForExam', () => {
   const snapshot = getCurriculumSnapshotSync();
   const TODAY = '2027-03-01';
 
+  /** Lộ trình chuẩn đang học dở từ trước: nhiều phút hơn thì ít Màn hơn. */
   const fixedAt = (minutes: DailyMinutesTarget): UserStageRoadmapState => ({
     ...createDefaultStageRoadmapState(TODAY),
     fixedDailyMinutesTarget: minutes,
+    fixedPlanVersion: 1,
   });
   const planFor = (state: UserStageRoadmapState, examDate: string, examLevel = 'N5') =>
     planRoadmapForExam({
@@ -160,6 +162,17 @@ describe('planRoadmapForExam', () => {
     const slow = fixedAt(25);
     expect(planFor(slow, '2027-04-02')).toMatchObject({ feasible: false, suggestedMinutes: 45 });
     expect(planFor(withDailyMinutes(slow, 45), '2027-04-02')).toMatchObject({
+      feasible: true,
+      finishDate: '2027-03-20',
+    });
+  });
+
+  it('lộ trình mới: tới 30 phút vẫn là 60 ngày, muốn sớm hơn phải chia nhiều phiên', () => {
+    const fresh = { ...createDefaultStageRoadmapState(TODAY), fixedDailyMinutesTarget: 25 as const };
+
+    expect(planFor(fresh, IN_49_DAYS)).toMatchObject({ feasible: false, suggestedMinutes: 45 });
+    expect(planFor(withDailyMinutes(fresh, 30), IN_49_DAYS)).toMatchObject({ feasible: false });
+    expect(planFor(withDailyMinutes(fresh, 45), IN_49_DAYS)).toMatchObject({
       feasible: true,
       finishDate: '2027-03-20',
     });

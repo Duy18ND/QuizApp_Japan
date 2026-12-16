@@ -131,6 +131,7 @@ import {
   getEffectiveReminderSettings,
   getPaceWorkload,
   getRecommendedFixedStageCount,
+  getFixedStageCount,
   getStageCountForDailyMinutes,
   isDailyEnforcementPending,
   isStageUnlocked,
@@ -357,11 +358,7 @@ export const StageRoadmapPage: React.FC = () => {
       snapshot: cmsSnapshot,
       startDate: roadmapState.fixedStartDate,
       dailyMinutesTarget: roadmapState.fixedDailyMinutesTarget,
-      totalStages: getRecommendedFixedStageCount(
-        activeLevel,
-        activeBook.id,
-        roadmapState.fixedDailyMinutesTarget,
-      ),
+      totalStages: getFixedStageCount(activeLevel, activeBook.id, roadmapState),
       studyWeekdays: roadmapState.fixedStudyWeekdays,
       includeKanaStarter: roadmapState.fixedIncludeKanaStarter,
     });
@@ -1606,6 +1603,15 @@ export const StageRoadmapPage: React.FC = () => {
                 idPrefix="plan-settings"
                 minutes={customPlan ? customPlan.dailyMinutesTarget : roadmapState.fixedDailyMinutesTarget}
                 showStageCount={builtSessions === 0}
+                stagesFor={
+                  customPlan
+                    ? undefined
+                    : (minutes) =>
+                        getFixedStageCount(activeLevel, activeBook.id, {
+                          ...roadmapState,
+                          fixedDailyMinutesTarget: minutes,
+                        })
+                }
                 onMinutesChange={(minutes, recommendedStages) => {
                   if (customPlan) {
                     updateActiveCustomConfig((cfg) => ({
@@ -2552,9 +2558,6 @@ export const StageRoadmapPage: React.FC = () => {
               <span className="text-sm font-medium text-fg">
                 Chọn thời lượng học mỗi ngày (tự tính số buổi Timeline)
               </span>
-              <span className="text-xs text-muted">
-                VD: 10p → 60 buổi · 30p → 30 buổi
-              </span>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
               {DAILY_PACE_PRESETS.map((preset) => {
@@ -2601,10 +2604,10 @@ export const StageRoadmapPage: React.FC = () => {
                 }
               >
                 <option value={60}>60 buổi (6 Chặng)</option>
-                <option value={45}>45 buổi (5 Chặng — 15p/ngày đều đặn)</option>
-                <option value={40}>40 buổi (4 Chặng — 20p/ngày cân bằng)</option>
-                <option value={35}>35 buổi (4 Chặng — 25p/ngày chuẩn nhanh)</option>
-                <option value={30}>30 buổi (3 Chặng — 30p/ngày chuyên sâu)</option>
+                <option value={45}>45 buổi (5 Chặng)</option>
+                <option value={40}>40 buổi (4 Chặng)</option>
+                <option value={35}>35 buổi (4 Chặng)</option>
+                <option value={30}>30 buổi (3 Chặng)</option>
                 <option value={20}>20 buổi (2 Chặng — Gọn nhanh)</option>
                 <option value={10}>10 buổi (1 Chặng — Ôn cấp tốc)</option>
               </Select>

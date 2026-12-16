@@ -9,7 +9,8 @@ import {
   deriveAutoCompletedSkillsToday,
   generateStageMap,
   getDailySessions,
-  getRecommendedFixedStageCount,
+  getFixedStageCount,
+  mergeStageRoadmapStates,
   getTodaySessionStatus,
   hasCompletedStageToday,
   recordDailyStageSkillActivity,
@@ -33,7 +34,8 @@ function fixedN5(minutes: DailyMinutesTarget): RoadmapStage[] {
     snapshot,
     startDate: START,
     dailyMinutesTarget: minutes,
-    totalStages: getRecommendedFixedStageCount('N5', 'minna-n5', minutes),
+    // lộ trình chuẩn đang học dở: số buổi theo bảng cũ
+    totalStages: getFixedStageCount('N5', 'minna-n5', { fixedDailyMinutesTarget: minutes, fixedPlanVersion: 1 }),
   });
 }
 
@@ -254,5 +256,45 @@ describe('đang học phiên nào trong ngày', () => {
     vi.setSystemTime('2027-03-01T01:30:00.000Z');
     recordDailyStageSkillActivity('vocab', USER, START);
     expect(skills(startedAfter, [quiz, { ...quiz, createdAt: '2027-03-01T01:40:00.000Z' }])).toEqual(['vocab', 'quiz']);
+  });
+});
+
+describe('lộ trình chuẩn tạo mới: nhiều phút hơn không làm mất bài', () => {
+  const unitsOf = (stages: RoadmapStage[]) =>
+    new Set(stages.flatMap((s) => s.tasks.flatMap((t) => /minna-n5\/N5-U(\d+)$/.exec(t.to)?.[1] ?? []))).size;
+  const fresh = createDefaultStageRoadmapState(START);
+  const countFor = (state: typeof fresh, minutes: DailyMinutesTarget) =>
+    getFixedStageCount('N5', 'minna-n5', { ...state, fixedDailyMinutesTarget: minutes });
+  const record = { stageId: 'x', completedAt: '2027-03-01T00:00:00Z', completedDate: START, stars: 3 as const, onlineMinutesSpent: 25 };
+  const legacy = sanitizeStageRoadmapState({ completedStages: { 'fixed-n5-minna-n5-s1': record } });
+
+  it.each([10, 15, 20, 25, 30] as const)('%i phút: 60 buổi, đủ 25 bài', (minutes) => {
+    expect(countFor(fresh, minutes)).toBe(60);
+    const stages = generateStageMap({
+      mode: 'fixed', level: 'N5', textbookId: 'minna-n5', userId: USER, snapshot,
+      startDate: START, dailyMinutesTarget: minutes, totalStages: 60,
+    });
+    expect(unitsOf(stages)).toBe(25);
+  });
+
+  it('lộ trình đang học dở (chưa có phiên bản) giữ số buổi cũ, kể cả sau khi lưu lại', () => {
+    expect(legacy.fixedPlanVersion).toBe(1);
+    expect([10, 15, 20, 25, 30].map((m) => countFor(legacy, m as DailyMinutesTarget))).toEqual([60, 45, 40, 35, 30]);
+    expect(sanitizeStageRoadmapState(structuredClone(legacy)).fixedPlanVersion).toBe(1);
+  });
+
+  it('lộ trình mới học tiếp vẫn là mới', () => {
+    const studied = { ...fresh, completedStages: { 'fixed-n5-minna-n5-s1': record } };
+    expect(sanitizeStageRoadmapState(studied).fixedPlanVersion).toBe(2);
+  });
+
+  it('chưa học gì trên lộ trình chuẩn thì dùng kiểu mới', () => {
+    expect(sanitizeStageRoadmapState({ fixedPlanVersion: 1, completedStages: { 'custom-a-s1': record } }).fixedPlanVersion).toBe(2);
+    expect(sanitizeStageRoadmapState({}).fixedPlanVersion).toBe(2);
+  });
+
+  it('máy mới gộp với tài khoản đang học dở: giữ kiểu cũ, theo cả hai thứ tự', () => {
+    expect(mergeStageRoadmapStates(fresh, legacy).fixedPlanVersion).toBe(1);
+    expect(mergeStageRoadmapStates(legacy, fresh).fixedPlanVersion).toBe(1);
   });
 });

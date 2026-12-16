@@ -43,7 +43,7 @@ import { getPreferredVocabLevel, resolveActiveVocabTextbook } from '../data/voca
 import { recordQuizAttempt } from '../services/quizHistoryService';
 import {
   generateStageMap,
-  getRecommendedFixedStageCount,
+  getFixedStageCount,
   loadStageRoadmapState,
   recordDailyGrammarInteraction,
 } from '../services/stageRoadmapService';
@@ -164,11 +164,7 @@ export const StageStudySessionPage: React.FC = () => {
               snapshot: cmsSnapshot,
               startDate: roadmapState.fixedStartDate,
               dailyMinutesTarget: roadmapState.fixedDailyMinutesTarget,
-              totalStages: getRecommendedFixedStageCount(
-                level,
-                book.id,
-                roadmapState.fixedDailyMinutesTarget,
-              ),
+              totalStages: getFixedStageCount(level, book.id, roadmapState),
               studyWeekdays: roadmapState.fixedStudyWeekdays,
               includeKanaStarter: roadmapState.fixedIncludeKanaStarter,
             });

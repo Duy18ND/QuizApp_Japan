@@ -65,7 +65,7 @@ import {
   getDailySessions,
   getActiveStageForMap,
   getEffectiveReminderSettings,
-  getRecommendedFixedStageCount,
+  getFixedStageCount,
   hasCompletedStageToday,
   loadStageRoadmapState,
   STAGE_ROADMAP_SYNC_EVENT,
@@ -259,11 +259,7 @@ export const AuthenticatedHomePage: React.FC = () => {
           snapshot: cmsSnapshot,
           startDate: stageRoadmapState.fixedStartDate,
           dailyMinutesTarget: stageRoadmapState.fixedDailyMinutesTarget,
-          totalStages: getRecommendedFixedStageCount(
-            activeLevel,
-            targetBookId,
-            stageRoadmapState.fixedDailyMinutesTarget,
-          ),
+          totalStages: getFixedStageCount(activeLevel, targetBookId, stageRoadmapState),
           studyWeekdays: stageRoadmapState.fixedStudyWeekdays,
           includeKanaStarter: stageRoadmapState.fixedIncludeKanaStarter,
         });

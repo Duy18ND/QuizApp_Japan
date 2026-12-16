@@ -44,10 +44,10 @@ export const DAILY_PACE_PRESETS: ReadonlyArray<{
   hint: string;
 }> = [
   { minutes: 10, stages: 60, label: '10p / ngày', hint: '60 buổi · Học nhẹ' },
-  { minutes: 15, stages: 45, label: '15p / ngày', hint: '45 buổi · Đều đặn' },
-  { minutes: 20, stages: 40, label: '20p / ngày', hint: '40 buổi · Cân bằng' },
-  { minutes: 25, stages: 35, label: '25p / ngày', hint: '35 buổi · Chuẩn nhanh' },
-  { minutes: 30, stages: 30, label: '30p / ngày', hint: '30 buổi · Chuyên sâu' },
+  { minutes: 15, stages: 60, label: '15p / ngày', hint: '60 buổi · Đều đặn' },
+  { minutes: 20, stages: 60, label: '20p / ngày', hint: '60 buổi · Cân bằng' },
+  { minutes: 25, stages: 60, label: '25p / ngày', hint: '60 buổi · Chuẩn nhanh' },
+  { minutes: 30, stages: 60, label: '30p / ngày', hint: '60 buổi · Chuyên sâu' },
   { minutes: 45, stages: 60, label: '45p / ngày', hint: '60 buổi · 3 phiên × 15p' },
   { minutes: 60, stages: 60, label: '60p / ngày', hint: '60 buổi · 3 phiên × 20p' },
   { minutes: 90, stages: 60, label: '90p / ngày', hint: '60 buổi · 6 phiên × 15p' },
@@ -311,6 +311,8 @@ export interface UserStageRoadmapState {
   activeMode: RoadmapMode;
   fixedStartDate: string;
   fixedDailyMinutesTarget: DailyMinutesTarget;
+  /** 1: lộ trình chuẩn học dở từ trước, giữ số Màn cũ. 2 (hoặc trống): kiểu mới. */
+  fixedPlanVersion?: 1 | 2;
   fixedReminderTime: string;
   fixedRepeatIntervalMinutes: RepeatMinutesOption;
   fixedStudyWeekdays?: number[];
@@ -406,6 +408,7 @@ export function createDefaultStageRoadmapState(todayKey = getLocalDateKey()): Us
     activeMode: 'fixed',
     fixedStartDate: todayKey,
     fixedDailyMinutesTarget: 25,
+    fixedPlanVersion: 2,
     fixedReminderTime: '20:00',
     fixedRepeatIntervalMinutes: 10,
     fixedStudyWeekdays: [...ALL_WEEKDAYS],
@@ -435,6 +438,29 @@ export function getRecommendedFixedStageCount(
     return 30;
   }
   return 20;
+}
+
+/**
+ * Số Màn của lộ trình chuẩn đang học dở từ trước: nhiều phút hơn thì ít Màn hơn, nên không đi hết giáo trình.
+ * Giữ nguyên cho họ; lộ trình mới dùng DAILY_PACE_PRESETS.
+ */
+const LEGACY_FIXED_STAGE_COUNTS: Partial<Record<DailyMinutesTarget, TotalStagesOption>> = { 15: 45, 20: 40, 25: 35, 30: 30 };
+
+export function getFixedStageCount(
+  level: StudyLevel,
+  textbookId: string | null | undefined,
+  state: Pick<UserStageRoadmapState, 'fixedDailyMinutesTarget' | 'fixedPlanVersion'>,
+): TotalStagesOption {
+  const minutes = state.fixedDailyMinutesTarget;
+  return (
+    (state.fixedPlanVersion === 1 ? LEGACY_FIXED_STAGE_COUNTS[minutes] : undefined) ??
+    getRecommendedFixedStageCount(level, textbookId, minutes)
+  );
+}
+
+/** Đã học gì trên lộ trình chuẩn chưa (Màn đã xong hoặc việc đã tích). */
+function hasFixedProgress(completedStageIds: string[], completedTaskIds: string[]): boolean {
+  return [...completedStageIds, ...completedTaskIds].some((id) => id.startsWith('fixed-'));
 }
 
 export function createDefaultCustomConfig(
@@ -478,11 +504,7 @@ export function cloneFixedRoadmapToCustom(options: {
   preservedCount: number;
 } {
   const { state, level, textbookId, bookShortTitle } = options;
-  const totalStages = getRecommendedFixedStageCount(
-    level,
-    textbookId,
-    state.fixedDailyMinutesTarget,
-  );
+  const totalStages = getFixedStageCount(level, textbookId, state);
   const cloneId = `custom-clone-${Date.now().toString(36)}`;
   const levelLower = level.toLowerCase();
   const fixedPrefix = `fixed-${levelLower}-${textbookId}-`;
@@ -719,8 +741,13 @@ export function sanitizeStageRoadmapState(
     }
   }
 
+  // Chưa có tiến độ thì đổi sang kiểu mới không mất gì; đã học dở mà chưa ghi phiên bản là lộ trình cũ
+  const fixedPlanVersion =
+    hasFixedProgress(Object.keys(completedStages), completedTaskIds) && obj.fixedPlanVersion !== 2 ? 1 : 2;
+
   return {
     activeMode: obj.activeMode === 'custom' && activeCustom ? 'custom' : 'fixed',
+    fixedPlanVersion,
     fixedStartDate: sanitizeDateStr(obj.fixedStartDate, todayKey),
     fixedDailyMinutesTarget: sanitizeDailyTarget(obj.fixedDailyMinutesTarget),
     fixedReminderTime: sanitizeTimeStr(obj.fixedReminderTime, '20:00'),
@@ -825,8 +852,15 @@ export function mergeStageRoadmapStates(
   const activeId = newer.activeCustomRoadmapId ?? older.activeCustomRoadmapId;
   const active = customRoadmaps.find((c) => c.id === activeId) ?? customRoadmaps[0] ?? null;
 
+  // Một bên đang học dở kiểu cũ thì giữ kiểu cũ: bên kia có thể chỉ là máy mới chưa tải dữ liệu
+  const keepsLegacy = [older, newer].some(
+    (state) =>
+      state.fixedPlanVersion === 1 && hasFixedProgress(Object.keys(state.completedStages), state.completedTaskIds),
+  );
+
   return sanitizeStageRoadmapState({
     ...newer,
+    fixedPlanVersion: keepsLegacy ? 1 : newer.fixedPlanVersion,
     customRoadmaps,
     customConfig: active,
     activeCustomRoadmapId: active?.id ?? null,

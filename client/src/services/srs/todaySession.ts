@@ -19,7 +19,7 @@ import {
   generateStageMap,
   getDailySessions,
   getEffectiveReminderSettings,
-  getRecommendedFixedStageCount,
+  getFixedStageCount,
   loadStageRoadmapState,
   type RoadmapStage,
   type StageCompletionRecord,
@@ -196,11 +196,7 @@ export function loadTodayRoadmapInput(
           snapshot,
           startDate: roadmapState.fixedStartDate,
           dailyMinutesTarget: roadmapState.fixedDailyMinutesTarget,
-          totalStages: getRecommendedFixedStageCount(
-            activeLevel,
-            targetBookId,
-            roadmapState.fixedDailyMinutesTarget,
-          ),
+          totalStages: getFixedStageCount(activeLevel, targetBookId, roadmapState),
           studyWeekdays: roadmapState.fixedStudyWeekdays,
           includeKanaStarter: roadmapState.fixedIncludeKanaStarter,
         });

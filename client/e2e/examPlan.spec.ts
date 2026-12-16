@@ -16,12 +16,12 @@ test('an exam date that is too close offers more minutes, and one tap fixes the 
   const examDate = page.getByLabel('Ngày thi');
   await expect(page.getByText(/^(Kịp|Không kịp)/)).toHaveCount(0);
 
-  // 38 days left = 31 study days + 7 review days; the default 25 min/day plan has 35 sessions
+  // 38 days left = 31 study days + 7 review days; the default 25 min/day plan has 60 sessions, one a day
   await examDate.fill('2027-04-08');
-  await expect(page.getByText('Không kịp: cần ~30 phút/ngày')).toBeVisible();
+  await expect(page.getByText('Không kịp: cần ~60 phút/ngày')).toBeVisible();
   await test.info().attach('not-in-time', { body: await page.screenshot(), contentType: 'image/png' });
-  await page.getByRole('button', { name: 'Đặt 30 phút' }).click();
-  await expect(page.getByText(/^Kịp: xong lộ trình khoảng 30\/03\/2027, còn 8 ngày để ôn/)).toBeVisible();
+  await page.getByRole('button', { name: 'Đặt 60 phút' }).click();
+  await expect(page.getByText(/^Kịp: xong lộ trình khoảng 20\/03\/2027/)).toBeVisible();
 
   // more than the app offers: no button
   await examDate.fill('2027-03-16');
@@ -30,14 +30,14 @@ test('an exam date that is too close offers more minutes, and one tap fixes the 
 
   // above 30 minutes the day is split into sessions
   await examDate.fill('2027-03-20');
-  await page.getByRole('button', { name: 'Đặt 90 phút' }).click();
+  await page.getByRole('button', { name: 'Đặt 120 phút' }).click();
   await expect(page.getByText(/^Kịp: xong lộ trình/)).toBeVisible();
   await page.goto('#/');
   await expect(page.getByText('Phiên 1/6')).toBeVisible();
   await page.goto('#/roadmap');
   await expect(page.getByText('Phiên 1/6')).toBeVisible();
-  // the next stage opens after one 15-minute session, not after the whole 90 minutes
-  await expect(page.getByText(/^Học thêm 1[45]:\d\d để mở Màn tiếp theo/)).toBeVisible();
+  // the next stage opens after one 20-minute session, not after the whole 120 minutes
+  await expect(page.getByText(/^Học thêm (20:00|19:\d\d) để mở Màn tiếp theo/)).toBeVisible();
 
   expect(errors).toEqual([]);
 });

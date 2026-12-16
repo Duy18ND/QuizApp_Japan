@@ -19,6 +19,8 @@ interface SchedulePickerProps {
   onMinutesChange: (minutes: DailyMinutesTarget, recommendedStages: number) => void;
   /** Show "N buổi" under each pace; off for hand-built plans whose session count is fixed */
   showStageCount?: boolean;
+  /** Số buổi của từng mức, khi khác bảng mặc định (lộ trình chuẩn học dở từ trước) */
+  stagesFor?: (minutes: DailyMinutesTarget) => number;
   startDate: string;
   onStartDateChange: (date: string) => void;
   weekdays: number[];
@@ -42,6 +44,7 @@ export const SchedulePicker: React.FC<SchedulePickerProps> = ({
   minutes,
   onMinutesChange,
   showStageCount = true,
+  stagesFor,
   startDate,
   onStartDateChange,
   weekdays,
@@ -53,12 +56,13 @@ export const SchedulePicker: React.FC<SchedulePickerProps> = ({
       <div className="grid grid-cols-5 gap-1.5">
         {DAILY_PACE_PRESETS.map((preset) => {
           const selected = minutes === preset.minutes;
+          const stages = stagesFor?.(preset.minutes) ?? preset.stages;
           return (
             <button
               key={preset.minutes}
               type="button"
               aria-pressed={selected}
-              onClick={() => onMinutesChange(preset.minutes, preset.stages)}
+              onClick={() => onMinutesChange(preset.minutes, stages)}
               className={cn(
                 'flex cursor-pointer flex-col items-center rounded-lg border py-2 transition-colors',
                 selected
@@ -67,7 +71,7 @@ export const SchedulePicker: React.FC<SchedulePickerProps> = ({
               )}
             >
               <span className="text-sm font-bold tabular">{preset.minutes}p</span>
-              {showStageCount && <span className="text-[11px] text-muted tabular">{preset.stages} buổi</span>}
+              {showStageCount && <span className="text-[11px] text-muted tabular">{stages} buổi</span>}
             </button>
           );
         })}
