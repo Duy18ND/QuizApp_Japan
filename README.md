@@ -1,5 +1,7 @@
 # Nihongo 問 — ベトナム語話者向け JLPT（N5〜N3）学習Webアプリ
 
+[![CI](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml)
+
 [English](README.en.md) | [Tiếng Việt](README.vi.md)
 
 毎日の学習ロードマップ、漢字の書き順練習、文法問題、JLPT形式の模擬試験、ミニゲームを1つにまとめた学習アプリです。PCとスマートフォンで進捗を同期できます。講師が自作の教材を生徒に配り、生徒の同意を得たうえで学習状況を確認する機能もあります。
