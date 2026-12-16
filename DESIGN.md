@@ -28,6 +28,8 @@ Authoritative visual contract for the QuizzApp frontend (`client/`). Style: **mo
 | `on-primary` | `#FFFFFF` | `#071B2F` | Text on `bg-primary` |
 | `primary-soft` (+`-hover`) | `#E0F2FE` | `#0C4A6E` | Kanji icon badges, selected states, featured cards |
 | `primary-fg` | `#0369A1` | `#7DD3FC` | Primary-coloured **text/icons/wave motifs** on surfaces |
+| `glass` / `glass-hover` / `glass-soft` / `glass-header` | `rgba(255,255,255,.86)` | `rgba(10,30,58,.86)` | Frosted porcelain / midnight sapphire glass cards & header |
+| `glass-pill` / `glass-veil` | `rgba(255,255,255,.88)` / `rgba(242,249,255,.74)` | `rgba(9,27,54,.86)` / `rgba(7,27,47,.76)` | High-contrast frosted greeting/section pills & Focus Mode veil |
 | `sakura` / `sakura-soft` / `sun-disc` | `#F472B6` / `#FDF2F8` / `#FDA4AF` | `#FB7185` / `rgba(244,114,182,.14)` / `#FDE68A` | Sakura petals, Fuji sun/moon disc, accent badges |
 | `success` / `-fg` / `-soft` / `-line` | `#16A34A` / `#15803D` / `#F0FDF4` / `#BBF7D0` | `#22C55E` / `#4ADE80` / `#052E16` / `#166534` | Correct |
 | `warning` … | `#F59E0B` / `#B45309` … | `#FBBF24` … | Caution (use `-fg` for text) |
@@ -36,14 +38,19 @@ Authoritative visual contract for the QuizzApp frontend (`client/`). Style: **mo
 
 Use `*-fg` for status **text**, `*-soft` for status backgrounds, `*-line` for status borders; `success`/`danger`/`warning` themselves only for fills, bars and icons.
 
-## 3. Theme (light / dark) & Japanese Ocean Ambient
+## 3. Theme (light / dark) & Living Ukiyo-e Glass (Google Flow Backdrop)
 
 - Mechanism: `.dark` class + `color-scheme` on `<html>`; tokens in `:root` / `.dark`.
 - Toggle: `<ThemeToggle />` in the header.
-- **Japanese Wave & Cultural Background (`<JapaneseWaveBg />`)**:
-  - Rendered as a `fixed inset-0 pointer-events-none overflow-hidden -z-10` inline SVG layer.
-  - Uses `text-primary-fg` and `text-subtle` with `fill-current` / `stroke-current` at low opacity (`opacity-[0.07]` to `opacity-[0.15]`) so it adapts seamlessly between Light (ocean blue on crisp white-blue) and Dark (luminous indigo wave on deep navy) without `dark:` classes.
-  - Motifs: Seigaiha (青海波) layered ocean waves along the bottom, subtle Mount Fuji silhouette at top-centre, Torii gate silhouette on left, and 5-tier Pagoda silhouette on right.
+- **Living Japanese Landscape (`<JapaneseLandscapeBg mode="ambient" | "focus" />`)**:
+  - Rendered as a `fixed inset-0 pointer-events-none overflow-hidden -z-10` multi-layer backdrop backed by `client/src/config/flowSceneMedia.ts`.
+  - **Drop-in Google Flow Assets (`client/src/assets/flow/`)**: Auto-discovers `scene-day.{webp,mp4,webm}`, `scene-night.{webp,mp4,webm}`, and optional `auth-banner.{webp,mp4,webm}` via `import.meta.glob` (zero 404s when omitted; built-in `bK.webp` / `aK.webp` serve as instant posters and offline fallbacks).
+  - **Ambient vs. Focus Mode**:
+    - `mode="ambient"` (`/`, `/login`, `/register`): Full scenic depth, lazy-mounted seamless Google Flow video loop (loaded after `requestIdleCallback`, active theme only), subtle top readability scrim, and gentle atmospheric breathing when on static posters.
+    - `mode="focus"` (all study, quiz, SRS, JLPT, and admin pages): Automatically **pauses video playback & decorative CSS animations** (`.scene-paused`) and fades in a calm Focus Veil (`bg-glass-veil backdrop-blur-[3px]`) so reading/quiz contrast always stays hero.
+  - **Accessibility & Data Hygiene**: Never autoplays video when `prefers-reduced-motion: reduce`, `navigator.connection.saveData`, or `document.hidden`; gracefully falls back to `.webp` posters on iOS Low Power Mode.
+  - **Contrast Containers over Scenery**: Standalone greeting strips and section headers over the ambient backdrop use frosted pills (`bg-glass-pill border border-line backdrop-blur-md`) so text and badges never lose WCAG AA contrast against dark roofs or cliffs.
+  - **Touch-Safe Motion**: Interactive card lift (`.card-interactive`) is gated strictly behind `@media (hover: hover) and (pointer: fine)`; staggered entrances (`.animate-stage-enter`) stay within `≤ 200ms` using `transform`/`opacity` only.
 
 ## 4. Typography
 

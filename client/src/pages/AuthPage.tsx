@@ -13,7 +13,9 @@ import {
   PageHeader,
   Tabs,
 } from '../components/ui';
+import { FLOW_SCENE_MEDIA } from '../config/flowSceneMedia';
 import { useAuth } from '../context/auth-context';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   consumePostLoginRedirect,
   savePostLoginRedirect,
@@ -65,6 +67,7 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
     signUpWithEmail,
     startDemo,
   } = useAuth();
+  const reducedMotion = useReducedMotion();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectState = location.state as { from?: string; requireLogin?: boolean } | null;
@@ -163,14 +166,48 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
 
   return (
     <PageContainer size="sm" className="py-2">
-      <PageHeader
-        breadcrumbs={[
-          { label: 'Trang chủ', to: '/' },
-          { label: mode === 'login' ? 'Đăng nhập' : 'Đăng ký' },
-        ]}
-        title={mode === 'login' ? 'Đăng nhập tài khoản' : 'Đăng ký tài khoản mới'}
-        description="Lưu tiến độ học tập, lộ trình cá nhân và lịch sử làm bài của bạn."
-      />
+      <div className="animate-stage-enter mb-4 rounded-2xl border border-line bg-glass-pill px-4 py-3.5 shadow-card backdrop-blur-md">
+        <PageHeader
+          className="mb-0 md:mb-0"
+          breadcrumbs={[
+            { label: 'Trang chủ', to: '/' },
+            { label: mode === 'login' ? 'Đăng nhập' : 'Đăng ký' },
+          ]}
+          title={mode === 'login' ? 'Đăng nhập tài khoản' : 'Đăng ký tài khoản mới'}
+          description="Lưu tiến độ học tập, lộ trình cá nhân và lịch sử làm bài của bạn."
+        />
+      </div>
+
+      {FLOW_SCENE_MEDIA.authBanner.hasAsset && (
+        <div
+          aria-hidden
+          className="animate-stage-enter relative mb-3.5 h-24 overflow-hidden rounded-2xl border border-line bg-glass shadow-card sm:h-28"
+        >
+          {!reducedMotion && (FLOW_SCENE_MEDIA.authBanner.mp4Url || FLOW_SCENE_MEDIA.authBanner.webmUrl) ? (
+            <video
+              poster={FLOW_SCENE_MEDIA.authBanner.posterUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="h-full w-full object-cover object-[center_44%]"
+            >
+              {FLOW_SCENE_MEDIA.authBanner.webmUrl && (
+                <source src={FLOW_SCENE_MEDIA.authBanner.webmUrl} type="video/webm" />
+              )}
+              {FLOW_SCENE_MEDIA.authBanner.mp4Url && (
+                <source src={FLOW_SCENE_MEDIA.authBanner.mp4Url} type="video/mp4" />
+              )}
+            </video>
+          ) : FLOW_SCENE_MEDIA.authBanner.posterUrl ? (
+            <img
+              src={FLOW_SCENE_MEDIA.authBanner.posterUrl}
+              alt=""
+              className="h-full w-full object-cover object-[center_44%]"
+            />
+          ) : null}
+        </div>
+      )}
 
       <div className="grid gap-4">
         <CommunityStatsBar />

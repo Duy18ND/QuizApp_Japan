@@ -25,7 +25,7 @@ export function Card({ as: Tag = 'div', padding = 'md', tone = 'default', classN
   return (
     <Tag
       className={cn(
-        'animate-fade-up rounded-xl border border-line',
+        'animate-fade-up rounded-xl border border-line backdrop-blur-[6px]',
         tone === 'default' ? 'bg-glass shadow-card' : 'bg-glass-soft',
         paddingClasses[padding],
         className,
@@ -36,9 +36,7 @@ export function Card({ as: Tag = 'div', padding = 'md', tone = 'default', classN
 }
 
 const interactiveCard =
-  'animate-fade-up block rounded-xl border border-line bg-glass shadow-card ' +
-  'transition-[border-color,background-color,transform] duration-150 ease-out-soft ' +
-  'hover:-translate-y-0.5 hover:border-primary hover:bg-glass-hover active:scale-[0.99]';
+  'animate-fade-up card-interactive block rounded-xl border border-line bg-glass shadow-card backdrop-blur-[6px]';
 
 /** A whole card that navigates. Use instead of onClick on a div. */
 export function CardLink({ className, padding = 'md', ...rest }: LinkProps & { padding?: CardPadding }) {

@@ -57,7 +57,7 @@ const NAV_ITEMS = [
 
 export const AppLayout: React.FC = () => {
   const { pathname } = useLocation();
-  const isHome = pathname === '/';
+  const isAmbientRoute = pathname === '/' || pathname === '/login' || pathname === '/register';
   const mainRef = useRef<HTMLElement>(null);
   const { user, status, studyLevel, signOut, isDemo } = useAuth();
   const userIdRef = useRef<string | undefined>(user?.id);
@@ -175,7 +175,7 @@ export const AppLayout: React.FC = () => {
 
   return (
     <div className="relative isolate flex h-dvh flex-col overflow-hidden bg-transparent text-fg">
-      <JapaneseLandscapeBg subdued={!isHome} />
+      <JapaneseLandscapeBg mode={isAmbientRoute ? 'ambient' : 'focus'} />
       <CloudSaveNotice />
       <ClickEffect />
 
@@ -186,7 +186,7 @@ export const AppLayout: React.FC = () => {
         Bỏ qua điều hướng
       </a>
 
-      <header className="relative z-40 flex-none border-b border-line bg-glass-header print:hidden">
+      <header className="relative z-40 flex-none border-b border-line bg-glass-header backdrop-blur-md print:hidden">
         <div
           aria-hidden
           className="seigaiha-mask pointer-events-none absolute inset-0 overflow-hidden bg-wave opacity-[0.035]"
