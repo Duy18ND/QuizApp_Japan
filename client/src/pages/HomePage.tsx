@@ -128,10 +128,10 @@ function SkillTile({ to, glyph, title, meta, progress, staggerIndex = 0 }: Skill
           >
             {glyph}
           </span>
-          <span className="min-w-0 truncate font-semibold text-fg">{title}</span>
+          <span className="min-w-0 font-semibold text-fg">{title}</span>
         </span>
         <ArrowRight
-          className="card-arrow-cue size-3.5 shrink-0 text-primary-fg opacity-0"
+          className="card-arrow-cue hidden size-3.5 shrink-0 text-primary-fg opacity-0 sm:block"
           aria-hidden
         />
       </span>
