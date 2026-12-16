@@ -9,6 +9,16 @@ export type SessionCheck =
   | { status: 'invalid' }
   | { status: 'unavailable' };
 
+/** Phân loại lỗi của `auth.getUser(jwt)`. */
+export function classifySessionError(
+  error: { code?: string; name?: string; status?: number } | null | undefined,
+): SessionCheck {
+  if (error?.code === 'user_not_found') return { status: 'user-gone' };
+  // auth-js đổi `session_not_found` thành AuthSessionMissingError (400, không có code)
+  if (error?.name === 'AuthSessionMissingError') return { status: 'invalid' };
+  return { status: error?.status === 401 || error?.status === 403 ? 'invalid' : 'unavailable' };
+}
+
 export interface DeleteAccountDeps {
   checkSession(jwt: string): Promise<SessionCheck>;
   /** Trigger protect_profiles_rbac cũng chặn việc này; hỏi trước để trả lời được lý do. */

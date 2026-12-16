@@ -51,15 +51,21 @@ function dropSharedEntries(storage: Storage, key: string, userId: string): void 
  */
 export async function wipeLocalAccountData(userId: string): Promise<void> {
   for (const storage of [window.localStorage, window.sessionStorage]) {
+    let keys: string[] = [];
     try {
-      const keys = Array.from({ length: storage.length }, (_, i) => storage.key(i) ?? '');
-      for (const key of keys) {
+      keys = Array.from({ length: storage.length }, (_, i) => storage.key(i) ?? '');
+    } catch {
+      // Trình duyệt chặn bộ nhớ: không có gì để xóa
+    }
+    for (const key of keys) {
+      try {
         if (!key.includes(userId) && !storage.getItem(key)?.includes(userId)) continue;
         if (key === VOCAB_TEXTBOOK_PREFERENCES_KEY) dropSharedEntries(storage, key, userId);
         else storage.removeItem(key);
+      } catch {
+        // Giá trị hỏng thì bỏ cả khóa, không để chặn các khóa sau
+        storage.removeItem(key);
       }
-    } catch {
-      // Trình duyệt chặn bộ nhớ: không có gì để xóa
     }
   }
   await deleteSrsStore(userId);

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  classifySessionError,
   handleDeleteAccount,
   type DeleteAccountDeps,
   type SessionCheck,
@@ -99,5 +100,18 @@ describe('Edge Function delete-account', () => {
     expect(get.status).toBe(405);
     expect(get.headers.get('Access-Control-Allow-Origin')).toBe('*');
     expect(deleted).toEqual([]);
+  });
+});
+
+describe('lỗi khi kiểm tra phiên', () => {
+  it.each([
+    ['tài khoản đã xóa', { code: 'user_not_found', status: 404 }, 'user-gone'],
+    ['phiên đã bị thu hồi (đăng xuất ở máy khác)', { name: 'AuthSessionMissingError', status: 400 }, 'invalid'],
+    ['token hết hạn', { status: 401 }, 'invalid'],
+    ['token sai chữ ký', { status: 403 }, 'invalid'],
+    ['máy chủ Auth lỗi', { status: 500 }, 'unavailable'],
+    ['mất mạng', null, 'unavailable'],
+  ])('%s', (_name, error, status) => {
+    expect(classifySessionError(error)).toEqual({ status });
   });
 });

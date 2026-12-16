@@ -2,7 +2,7 @@
 // Người dùng tự xóa tài khoản của mình. Dữ liệu ở các bảng public bị xóa theo nhờ ON DELETE CASCADE.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { handleDeleteAccount, jsonResponse, type SessionCheck } from './handler.ts';
+import { classifySessionError, handleDeleteAccount, jsonResponse, type SessionCheck } from './handler.ts';
 
 Deno.serve(async (req) => {
   const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
@@ -20,9 +20,7 @@ Deno.serve(async (req) => {
     async checkSession(jwt): Promise<SessionCheck> {
       const { data, error } = await admin.auth.getUser(jwt);
       if (data?.user) return { status: 'valid', uid: data.user.id };
-      if (error?.code === 'user_not_found') return { status: 'user-gone' };
-      const httpStatus = error?.status ?? 0;
-      return { status: httpStatus === 401 || httpStatus === 403 ? 'invalid' : 'unavailable' };
+      return classifySessionError(error);
     },
 
     async isLastSuperAdmin(uid) {

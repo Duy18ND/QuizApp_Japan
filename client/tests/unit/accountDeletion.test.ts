@@ -93,4 +93,17 @@ describe('dọn dữ liệu trên máy', () => {
     expect(sessionStorage.dump()).toEqual({ other: '1' });
     expect(deleteDatabase).toHaveBeenCalledWith(`nihongo_srs_v1:${ME}`);
   });
+
+  it('một giá trị hỏng không làm sót các khóa còn lại', async () => {
+    const localStorage = fakeStorage({
+      nihonmaster_vocab_textbook_preferences_v1: `{hỏng ${ME}`,
+      [`nihonmaster_stage_roadmap_v1:${ME}`]: '{}',
+    });
+    vi.stubGlobal('window', { localStorage, sessionStorage: fakeStorage({}) });
+    vi.stubGlobal('indexedDB', undefined);
+
+    await wipeLocalAccountData(ME);
+
+    expect(localStorage.dump()).toEqual({});
+  });
 });
