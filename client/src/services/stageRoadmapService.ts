@@ -2606,7 +2606,8 @@ export async function completeStageAndUnlockNext(options: {
 
   const saved = saveStageRoadmapState(nextState, userId);
   if (userId) {
-    await recordStudyCompletion(todayKey, userId);
+    // Chuỗi tính theo ngày học (đổi lúc 04:00), khác `completedDate` theo lịch của lộ trình
+    await recordStudyCompletion(undefined, userId);
   }
   return saved;
 }

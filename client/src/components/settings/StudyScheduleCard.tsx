@@ -129,7 +129,7 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     loadStudySchedule(getLocalDateKey(), user?.id),
   );
   const [todayOnlineSeconds, setTodayOnlineSeconds] = useState(() =>
-    getTodayOnlineSeconds(getLocalDateKey(), user?.id),
+    getTodayOnlineSeconds(undefined, user?.id),
   );
   const [totalOnlineSeconds, setTotalOnlineSeconds] = useState(() =>
     getTotalOnlineSeconds(loadOnlineTimeMap(user?.id)),
@@ -179,7 +179,7 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     setSyncedUserId(user?.id);
     const latestDate = getLocalDateKey();
     setSchedule(loadStudySchedule(latestDate, user?.id));
-    setTodayOnlineSeconds(getTodayOnlineSeconds(latestDate, user?.id));
+    setTodayOnlineSeconds(getTodayOnlineSeconds(undefined, user?.id));
     setTotalOnlineSeconds(getTotalOnlineSeconds(loadOnlineTimeMap(user?.id)));
     setTimezoneChoice(getSavedTimezone(user?.id) ?? '');
   }
@@ -213,7 +213,7 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     const unsubSession = onActiveSessionUserChange((uid) => {
       const latestDate = getLocalDateKey();
       setSchedule(loadStudySchedule(latestDate, uid));
-      setTodayOnlineSeconds(getTodayOnlineSeconds(latestDate, uid));
+      setTodayOnlineSeconds(getTodayOnlineSeconds(undefined, uid));
       setTotalOnlineSeconds(getTotalOnlineSeconds(loadOnlineTimeMap(uid)));
     });
 
@@ -223,11 +223,11 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     const rolloverTimer = window.setInterval(() => {
       const latestDateKey = getLocalDateKey();
       const latestStudyDay = getStudyDay(new Date(), getUserTimezone());
-      setStudyDayKey((prev) => (prev !== latestStudyDay ? latestStudyDay : prev));
+      setStudyDayKey(latestStudyDay);
+      setTodayOnlineSeconds(getTodayOnlineSeconds(latestStudyDay));
       setTodayKey((prev) => {
         if (prev !== latestDateKey) {
           setSchedule(loadStudySchedule(latestDateKey));
-          setTodayOnlineSeconds(getTodayOnlineSeconds(latestDateKey));
         }
         return latestDateKey;
       });
@@ -327,7 +327,9 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     setTodayKey(today);
     setStudyDayKey(getStudyDay(new Date(), value || browserTimezone));
     setFormDate((date) => (date < today ? today : date));
-    setTodayOnlineSeconds(getTodayOnlineSeconds(today, user?.id));
+    setTodayOnlineSeconds(
+      getTodayOnlineSeconds(getStudyDay(new Date(), value || browserTimezone), user?.id),
+    );
     await applyUpdate({ timezone: value || browserTimezone }, 'Đã đổi múi giờ');
   };
 

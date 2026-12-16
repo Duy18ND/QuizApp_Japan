@@ -175,6 +175,11 @@ export function getLocalDateKey(date = new Date(), timeZone = getUserTimezone())
   return getNowInTimezone(date, timeZone).dateKey;
 }
 
+/** "Hôm nay" của thời gian online và chuỗi học: ngày học đổi lúc 04:00, không phải 00:00. */
+function currentStudyDay(): string {
+  return getStudyDay(new Date(), getUserTimezone());
+}
+
 export function getWeekdayForDateKey(dateKey: string): number {
   if (!VALID_DATE_REGEX.test(dateKey)) return 1;
   const [y, m, d] = dateKey.split('-').map(Number);
@@ -802,7 +807,7 @@ export async function saveStudySchedule(
  * Deduplicates automatically so completing multiple quizzes on the same day never creates duplicate entries.
  */
 export async function recordStudyCompletion(
-  dateKey = getStudyDay(new Date(), getUserTimezone()),
+  dateKey = currentStudyDay(),
   userId?: string | null,
 ): Promise<StudyScheduleConfig> {
   const effectiveUid = userId === undefined ? getActiveAuthenticatedUserId() : userId;
@@ -822,8 +827,7 @@ export async function recordStudyCompletion(
 }
 
 export async function markTodayStudyStarted(userId?: string | null): Promise<StudyScheduleConfig> {
-  const today = getStudyDay(new Date(), getUserTimezone());
-  return recordStudyCompletion(today, userId);
+  return recordStudyCompletion(currentStudyDay(), userId);
 }
 
 /* ============================================================================
@@ -895,7 +899,7 @@ export function loadOnlineTimeMap(explicitUserId?: string | null): Record<string
 }
 
 export function getTodayOnlineSeconds(
-  dateKey = getLocalDateKey(),
+  dateKey = currentStudyDay(),
   explicitUserId?: string | null,
 ): number {
   const map = loadOnlineTimeMap(explicitUserId);
@@ -950,7 +954,7 @@ export function hydrateOnlineTimeFromCloud(
   setInMemoryOnlineTime(effectiveUid, trimmed);
   writePersistedOnlineTime(effectiveUid, trimmed);
 
-  const todayKey = getLocalDateKey();
+  const todayKey = currentStudyDay();
   const detail: OnlineTimeSyncDetail = {
     dateKey: todayKey,
     todaySeconds: trimmed[todayKey] ?? 0,
@@ -979,7 +983,7 @@ export function hydrateOnlineTimeFromCloud(
 
 export async function addOnlineStudySeconds(
   secondsToAdd: number,
-  dateKey = getLocalDateKey(),
+  dateKey = currentStudyDay(),
   userId?: string | null,
 ): Promise<OnlineTimeSyncDetail> {
   const effectiveUid = userId === undefined ? getActiveAuthenticatedUserId() : userId;
@@ -1054,7 +1058,7 @@ export function startWebOnlineTimeTracker(getUserId?: () => string | null | unde
       unsyncedCloudSeconds = 0;
       return;
     }
-    const today = getLocalDateKey(new Date());
+    const today = currentStudyDay();
     unsyncedCloudSeconds += 1;
     void addOnlineStudySeconds(1, today, uid).then((detail) => {
       if (
@@ -1077,7 +1081,7 @@ export function startWebOnlineTimeTracker(getUserId?: () => string | null | unde
     if (!uid || !e.key || e.key !== `${ONLINE_TIME_PERSIST_PREFIX}${uid}`) return;
     const merged = loadOnlineTimeMap(uid);
     setInMemoryOnlineTime(uid, merged);
-    const todayKey = getLocalDateKey();
+    const todayKey = currentStudyDay();
     window.dispatchEvent(
       new CustomEvent<OnlineTimeSyncDetail>(ONLINE_TIME_SYNC_EVENT, {
         detail: {

@@ -108,7 +108,7 @@ export const AppLayout: React.FC = () => {
         const todayKey = getLocalDateKey();
         const enforcement = isDailyEnforcementPending(
           rmState,
-          getTodayOnlineSeconds(todayKey, userId),
+          getTodayOnlineSeconds(undefined, userId),
         );
         void subscribeAndSyncWebPush({
           userId,
