@@ -42,6 +42,8 @@ supabase/.temp/
 # Local report screenshots (kept on this machine only)
 docs/reports/img/
 
-# Local AI planning files (kept on this machine only)
+# Local AI planning & agent config (kept on this machine only)
+.claude/
+.gemini/
 docs/Nihongo_AI_Agent_Task_Tracker.xlsx
 docs/Nihongo_AI_Prompts_v2.md
