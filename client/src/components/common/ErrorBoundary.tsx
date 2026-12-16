@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { CircleAlert, Home, RotateCw } from 'lucide-react';
+import { reportError } from '../../services/errorReporter';
 import { Button, buttonStyles } from '../ui';
 
 interface ErrorBoundaryProps {
@@ -27,6 +28,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('Uncaught application error:', error, errorInfo);
+    void reportError(error);
   }
 
   private handleReload = () => {
