@@ -20,6 +20,7 @@ import {
   loadStageRoadmapState,
   type RoadmapStage,
   type StageCompletionRecord,
+  type UserStageRoadmapState,
 } from '../stageRoadmapService';
 import type { StudyLevel } from '../userLevelService';
 
@@ -128,6 +129,8 @@ export interface LoadTodayRoadmapOptions {
   studyLevel: StudyLevel | null;
   studyTextbookId?: string | null;
   snapshot: CmsSnapshot;
+  /** Dựng từ trạng thái này thay vì trạng thái đã lưu (để thử trước một thay đổi). */
+  state?: UserStageRoadmapState;
 }
 
 /**
@@ -138,7 +141,7 @@ export function loadTodayRoadmapInput(
   options: LoadTodayRoadmapOptions,
 ): TodayRoadmapInput | null {
   const { userId, studyLevel, studyTextbookId, snapshot } = options;
-  const roadmapState = loadStageRoadmapState(userId);
+  const roadmapState = options.state ?? loadStageRoadmapState(userId);
   const isCustom = roadmapState.activeMode === 'custom' && Boolean(roadmapState.customConfig);
   const cfg = roadmapState.customConfig;
 

@@ -63,10 +63,15 @@ import {
   type BrowserNotificationState,
 } from '../../services/pwaReminderService';
 import {
+  formatFullDayMonthYear,
   loadStageRoadmapState,
   saveStageRoadmapState,
+  STAGE_ROADMAP_SYNC_EVENT,
+  type DailyMinutesTarget,
   type RepeatMinutesOption,
 } from '../../services/stageRoadmapService';
+import { planRoadmapForExam, withDailyMinutes } from '../../services/examPlanner';
+import { useCurriculumSnapshot } from '../../hooks/useCurriculumData';
 import { ensureUnifiedStudySchedule } from '../../services/unifiedScheduleService';
 import {
   Badge,
@@ -120,7 +125,8 @@ function getUpcomingJlptPresets(todayKey: string): Array<{ label: string; dateKe
 }
 
 export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
-  const { user, studyLevel } = useAuth();
+  const { user, studyLevel, studyTextbookId } = useAuth();
+  const curriculumSnapshot = useCurriculumSnapshot();
   const { toast } = useToast();
 
   const [todayKey, setTodayKey] = useState(() => getLocalDateKey());
@@ -171,6 +177,33 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     schedule.targetExamDate || schedule.updatedAt !== new Date(0).toISOString()
       ? schedule.targetExamLevel
       : ((studyLevel as JLPTExamLevelGoal | null) ?? schedule.targetExamLevel);
+  const [roadmapState, setRoadmapState] = useState(() => loadStageRoadmapState(user?.id));
+  const examPlan = useMemo(
+    () =>
+      // todayKey, studyDayKey: tính lại khi sang ngày mới
+      user && todayKey && studyDayKey
+        ? planRoadmapForExam({
+            state: roadmapState,
+            examDate: schedule.targetExamDate,
+            examLevel: displayedExamLevel,
+            studyLevel,
+            studyTextbookId,
+            userId: user.id,
+            snapshot: curriculumSnapshot,
+          })
+        : null,
+    [
+      curriculumSnapshot,
+      displayedExamLevel,
+      roadmapState,
+      schedule.targetExamDate,
+      studyDayKey,
+      studyLevel,
+      studyTextbookId,
+      todayKey,
+      user,
+    ],
+  );
   const onlineRemainingSeconds = Math.max(0, ONLINE_STREAK_THRESHOLD_SECONDS - todayOnlineSeconds);
   const needsHomeScreenInstall = isIosDevice() && !isRunningStandalone();
 
@@ -182,6 +215,7 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     setTodayOnlineSeconds(getTodayOnlineSeconds(undefined, user?.id));
     setTotalOnlineSeconds(getTotalOnlineSeconds(loadOnlineTimeMap(user?.id)));
     setTimezoneChoice(getSavedTimezone(user?.id) ?? '');
+    setRoadmapState(loadStageRoadmapState(user?.id));
   }
 
   useEffect(() => {
@@ -192,6 +226,12 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     return () => {
       cancelled = true;
     };
+  }, [user?.id]);
+
+  useEffect(() => {
+    const onRoadmapSync = () => setRoadmapState(loadStageRoadmapState(user?.id));
+    window.addEventListener(STAGE_ROADMAP_SYNC_EVENT, onRoadmapSync);
+    return () => window.removeEventListener(STAGE_ROADMAP_SYNC_EVENT, onRoadmapSync);
   }, [user?.id]);
 
   // Session / sync / online-time events + midnight rollover
@@ -446,6 +486,11 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     const updated = await recordStudyCompletion(studyDayKey, user?.id);
     setSchedule(updated);
     toast({ title: 'Đã ghi nhận hôm nay bạn đã học. Giữ chuỗi tốt lắm!', tone: 'success' });
+  };
+
+  const handleSetDailyMinutes = (minutes: DailyMinutesTarget) => {
+    saveStageRoadmapState(withDailyMinutes(loadStageRoadmapState(user?.id), minutes), user?.id);
+    toast({ title: `Đã đặt ${minutes} phút mỗi ngày`, tone: 'success' });
   };
 
   const handleSelectStreakMode = async (nextMode: StreakGoalMode) => {
@@ -1024,6 +1069,34 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
                       ? ' — chúc bạn thi thật tốt hôm nay!'
                       : ` — kỳ thi này đã qua ${Math.abs(examDaysLeft)} ngày.`}
                 </p>
+              )}
+
+              {examPlan && examDaysLeft !== null && examDaysLeft > 0 && (
+                examPlan.feasible ? (
+                  <p className="text-xs text-success-fg">
+                    Kịp: xong lộ trình khoảng {formatFullDayMonthYear(examPlan.finishDate)}, còn{' '}
+                    {examPlan.bufferDays} ngày để ôn.
+                  </p>
+                ) : (
+                  <Notice tone="warning">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span>
+                        {examPlan.requiredMinutesPerDay === null
+                          ? 'Không kịp học hết lộ trình trước ngày thi.'
+                          : `Không kịp: cần ~${examPlan.requiredMinutesPerDay} phút/ngày`}
+                      </span>
+                      {examPlan.suggestedMinutes !== null && (
+                        <Button
+                          size="sm"
+                          variant="primary"
+                          onClick={() => handleSetDailyMinutes(examPlan.suggestedMinutes!)}
+                        >
+                          Đặt {examPlan.suggestedMinutes} phút
+                        </Button>
+                      )}
+                    </div>
+                  </Notice>
+                )
               )}
             </div>
           </>
