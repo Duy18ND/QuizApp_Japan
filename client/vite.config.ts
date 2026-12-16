@@ -27,6 +27,7 @@ export default defineConfig({
   plugins: [woff2OnlyFontsource(), react(), tailwindcss()],
   base: '/QuizApp_Japan/',
   build: {
+    manifest: 'asset-manifest.json',
     chunkSizeWarningLimit: 700,
     rolldownOptions: {
       output: {
