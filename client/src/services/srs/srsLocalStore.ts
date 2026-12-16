@@ -1,6 +1,6 @@
 /**
  * Kho thẻ ôn trên máy này (FR-66). Mỗi tài khoản một cơ sở dữ liệu IndexedDB riêng.
- * Dùng thử chỉ nằm trong bộ nhớ của tab và mất khi thoát dùng thử. Chưa đồng bộ cloud (T59, T60).
+ * Dùng thử chỉ nằm trong bộ nhớ của tab và mất khi thoát dùng thử. Đồng bộ cloud ở srsSyncService.ts.
  */
 import type {
   LogFilter,
@@ -15,15 +15,30 @@ import { isDemoUserId, onActiveSessionUserChange } from '../sessionScope';
 import { cardKeyToString, srsEngine } from './srsEngine';
 import { DAY_START_HOUR, getUserTimezone } from './studyDay';
 
+/** Vị trí log cuối cùng đã kéo về. `createdAt` giữ nguyên chuỗi máy chủ trả (chính xác tới micro giây). */
+export interface SyncCursor {
+  createdAt: string;
+  id: string;
+}
+
+/** Con trỏ nằm chung kho với log: trình duyệt xóa kho thì con trỏ mất theo, và lịch sử được kéo lại từ đầu. */
+export interface SrsSyncStore extends SrsStore {
+  getCursor(): Promise<SyncCursor | null>;
+  setCursor(cursor: SyncCursor): Promise<void>;
+}
+
 // ---------------------------------------------------------------- Quy tắc chung của mọi kho
 
 /**
- * Ghi đè an toàn: bản thẻ ôn gần hơn thắng, nguồn nạp thì gộp lại. Nhờ vậy việc nạp thẻ chạy nền,
+ * Ghi đè an toàn: bản thẻ ôn gần hơn thắng (bằng nhau thì bản tính nhiều lần ôn hơn), nguồn nạp thì gộp lại. Nhờ vậy việc nạp thẻ chạy nền,
  * hay một tab khác đang giữ bản cũ, không xóa mất lần ôn vừa chấm.
  */
 function mergeCard(stored: SrsCardState | undefined, incoming: SrsCardState): SrsCardState {
   if (!stored) return incoming;
-  const latest = (stored.lastReview ?? '') > (incoming.lastReview ?? '') ? stored : incoming;
+  const storedAt = stored.lastReview ?? '';
+  const incomingAt = incoming.lastReview ?? '';
+  const keepStored = storedAt > incomingAt || (storedAt === incomingAt && stored.reps > incoming.reps);
+  const latest = keepStored ? stored : incoming;
   return {
     ...latest,
     sources: [...new Set([...stored.sources, ...incoming.sources])],
@@ -43,9 +58,10 @@ const byReviewedAt = (a: SrsReviewLog, b: SrsReviewLog) =>
 
 // ---------------------------------------------------------------- Trong bộ nhớ
 
-export function createMemoryStore(): SrsStore {
+export function createMemoryStore(): SrsSyncStore {
   const cards = new Map<string, SrsCardState>();
   const logs = new Map<string, SrsReviewLog>();
+  let cursor: SyncCursor | null = null;
   const sortedLogs = () => [...logs.values()].sort(byReviewedAt);
 
   // structuredClone: như IndexedDB, sửa vật đã đọc ra không làm đổi kho
@@ -83,13 +99,21 @@ export function createMemoryStore(): SrsStore {
         if (log) log.syncedAt = syncedAt;
       }
     },
+    async getCursor() {
+      return cursor;
+    },
+    async setCursor(next) {
+      cursor = next;
+    },
   };
 }
 
 // ---------------------------------------------------------------- IndexedDB
 
 const DB_PREFIX = 'nihongo_srs_v1:';
-const DB_VERSION = 1;
+/** 2: thêm kho 'meta' giữ con trỏ đồng bộ */
+const DB_VERSION = 2;
+const CURSOR_KEY = 'cursor';
 
 /** IndexedDB không lập chỉ mục được giá trị null, nên log chưa gửi mang thêm cờ này. */
 type StoredLog = SrsReviewLog & { unsynced?: 1 };
@@ -109,19 +133,22 @@ const finished = (tx: IDBTransaction) =>
     tx.onabort = () => reject(tx.error ?? new Error('IndexedDB: giao dịch bị hủy'));
   });
 
-async function openIndexedDbStore(userId: string): Promise<SrsStore> {
+async function openIndexedDbStore(userId: string): Promise<SrsSyncStore> {
   let connection: Promise<IDBDatabase> | null = null;
 
   const connect = () => {
     connection ??= new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open(`${DB_PREFIX}${userId}`, DB_VERSION);
-      request.onupgradeneeded = () => {
+      request.onupgradeneeded = (event) => {
         const db = request.result;
-        db.createObjectStore('cards');
-        const logs = db.createObjectStore('logs', { keyPath: 'id' });
-        logs.createIndex('reviewedAt', 'reviewedAt');
-        logs.createIndex('card', ['cardType', 'itemId']);
-        logs.createIndex('unsynced', ['unsynced', 'reviewedAt']);
+        if (event.oldVersion < 1) {
+          db.createObjectStore('cards');
+          const logs = db.createObjectStore('logs', { keyPath: 'id' });
+          logs.createIndex('reviewedAt', 'reviewedAt');
+          logs.createIndex('card', ['cardType', 'itemId']);
+          logs.createIndex('unsynced', ['unsynced', 'reviewedAt']);
+        }
+        db.createObjectStore('meta');
       };
       request.onerror = () => reject(request.error);
       request.onsuccess = () => {
@@ -144,7 +171,11 @@ async function openIndexedDbStore(userId: string): Promise<SrsStore> {
   };
 
   /** Chỉ trả kết quả khi giao dịch đã ghi xong. `work` chỉ được chờ các yêu cầu của chính giao dịch này. */
-  async function run<T>(store: 'cards' | 'logs', mode: IDBTransactionMode, work: (s: IDBObjectStore) => Promise<T>) {
+  async function run<T>(
+    store: 'cards' | 'logs' | 'meta',
+    mode: IDBTransactionMode,
+    work: (s: IDBObjectStore) => Promise<T>,
+  ) {
     const tx = (await connect()).transaction(store, mode);
     const [value] = await Promise.all([work(tx.objectStore(store)), finished(tx)]);
     return value;
@@ -215,12 +246,18 @@ async function openIndexedDbStore(userId: string): Promise<SrsStore> {
         ),
       );
     },
+    async getCursor() {
+      return (await run('meta', 'readonly', (s) => result<SyncCursor | undefined>(s.get(CURSOR_KEY)))) ?? null;
+    },
+    async setCursor(cursor) {
+      await run('meta', 'readwrite', (s) => result(s.put(cursor, CURSOR_KEY)));
+    },
   };
 }
 
 // ---------------------------------------------------------------- Mở kho
 
-const openStores = new Map<string, Promise<SrsStore>>();
+const openStores = new Map<string, Promise<SrsSyncStore>>();
 
 onActiveSessionUserChange((userId) => {
   // Thoát dùng thử: bỏ dữ liệu dùng thử. Kho của tài khoản thật vẫn nằm trong IndexedDB.
@@ -228,7 +265,7 @@ onActiveSessionUserChange((userId) => {
 });
 
 /** Cùng một người dùng luôn nhận cùng một kho. Trình duyệt chặn IndexedDB thì dùng tạm bộ nhớ của tab. */
-export function openSrsStore(userId: string): Promise<SrsStore> {
+export function openSrsStore(userId: string): Promise<SrsSyncStore> {
   let store = openStores.get(userId);
   if (!store) {
     store = isDemoUserId(userId)

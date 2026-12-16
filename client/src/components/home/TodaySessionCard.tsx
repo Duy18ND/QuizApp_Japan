@@ -6,6 +6,7 @@ import { getLocalDateKey } from '../../services/notificationService';
 import { buildDailyQueue } from '../../services/srs/dailyQueue';
 import { reconcileEnrollment } from '../../services/srs/srsEnrollment';
 import { loadSrsSettings, openSrsStore } from '../../services/srs/srsLocalStore';
+import { SRS_PULLED_EVENT } from '../../services/srs/srsSyncService';
 import {
   buildTodaySessionPlan,
   formatTodaySessionSummary,
@@ -71,8 +72,11 @@ export const TodaySessionCard: React.FC<TodaySessionCardProps> = ({
     };
 
     void load();
+    const reload = () => void load();
+    window.addEventListener(SRS_PULLED_EVENT, reload);
     return () => {
       cancelled = true;
+      window.removeEventListener(SRS_PULLED_EVENT, reload);
     };
   }, [userId]);
 

@@ -21,6 +21,7 @@ import { buildDailyQueue } from '../services/srs/dailyQueue';
 import { srsEngine } from '../services/srs/srsEngine';
 import { reconcileEnrollment } from '../services/srs/srsEnrollment';
 import { loadSrsSettings, openSrsStore, reviewCard } from '../services/srs/srsLocalStore';
+import { requestSrsSync } from '../services/srs/srsSyncService';
 import {
   buildTodaySessionPlan,
   formatSessionDurationLabel,
@@ -209,6 +210,7 @@ export function ReviewPage() {
       return;
     }
     completedRecordedRef.current = true;
+    void requestSrsSync();
     const todayKey = getLocalDateKey();
     const localSchedule = loadStudySchedule(todayKey, userId);
     const optimisticDates = localSchedule.completedDates.includes(todayKey)
