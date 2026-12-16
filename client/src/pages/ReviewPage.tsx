@@ -12,11 +12,11 @@ import { useAuth } from '../context/auth-context';
 import { useCurriculumSnapshot } from '../hooks/useCurriculumData';
 import { getCurriculumSnapshotSync } from '../services/curriculumStore';
 import {
-  calculateStudyStreakStats,
-  getLocalDateKey,
   loadStudySchedule,
   recordStudyCompletion,
 } from '../services/notificationService';
+import { getStudyDay, getUserTimezone } from '../services/srs/studyDay';
+import { computeStreak } from '../utils/streak';
 import { buildDailyQueue } from '../services/srs/dailyQueue';
 import { srsEngine } from '../services/srs/srsEngine';
 import { reconcileEnrollment } from '../services/srs/srsEnrollment';
@@ -211,31 +211,27 @@ export function ReviewPage() {
     }
     completedRecordedRef.current = true;
     void requestSrsSync();
-    const todayKey = getLocalDateKey();
+    const todayKey = getStudyDay(new Date(), getUserTimezone());
     const localSchedule = loadStudySchedule(todayKey, userId);
     const optimisticDates = localSchedule.completedDates.includes(todayKey)
       ? localSchedule.completedDates
       : [...localSchedule.completedDates, todayKey];
-    // Cùng chế độ chuỗi với Trang chủ (mỗi ngày hoặc các ngày tự chọn)
+    // Dùng cùng một hàm computeStreak (mốc 4:00 sáng) trên toàn ứng dụng
     setSummaryStreak(
-      calculateStudyStreakStats(
-        {
-          streakMode: localSchedule.streakMode,
-          streakDaysOfWeek: localSchedule.streakDaysOfWeek,
-          completedDates: optimisticDates,
-        },
+      computeStreak(
+        optimisticDates,
         todayKey,
+        localSchedule.streakMode,
+        localSchedule.streakDaysOfWeek,
       ).currentStreak,
     );
     void recordStudyCompletion(todayKey, userId)
       .then((schedule) => {
-        const stats = calculateStudyStreakStats(
-          {
-            streakMode: schedule.streakMode,
-            streakDaysOfWeek: schedule.streakDaysOfWeek,
-            completedDates: schedule.completedDates,
-          },
+        const stats = computeStreak(
+          schedule.completedDates,
           todayKey,
+          schedule.streakMode,
+          schedule.streakDaysOfWeek,
         );
         setSummaryStreak(stats.currentStreak);
       })

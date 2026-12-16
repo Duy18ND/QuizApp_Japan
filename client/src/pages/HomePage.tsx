@@ -55,14 +55,13 @@ import {
 } from '../services/curriculumStore';
 import { useQuizHistory } from '../services/quizHistoryService';
 import {
-  calculateStudyStreakStats,
-  getLocalDateKey,
   getTodayOnlineSeconds,
   loadStudySchedule,
   ONLINE_TIME_SYNC_EVENT,
   STUDY_SCHEDULE_SYNC_EVENT,
   type StudyScheduleConfig,
 } from '../services/notificationService';
+import { computeStreak } from '../utils/streak';
 import {
   calculateRoadmapForecast,
   formatMmSs,
@@ -108,21 +107,33 @@ interface SkillTileProps {
   title: string;
   meta: string;
   progress?: { value: number; max: number };
+  staggerIndex?: number;
 }
 
 /** One whole-card link per skill, with optional progress. */
-function SkillTile({ to, glyph, title, meta, progress }: SkillTileProps) {
+function SkillTile({ to, glyph, title, meta, progress, staggerIndex = 0 }: SkillTileProps) {
   return (
-    <CardLink to={to} padding="sm" className="flex h-full flex-col gap-2">
-      <span className="flex items-center gap-2.5">
-        <span
-          lang="ja"
-          aria-hidden
-          className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-soft text-base font-bold text-primary-fg"
-        >
-          {glyph}
+    <CardLink
+      to={to}
+      padding="sm"
+      style={{ '--stagger-i': staggerIndex } as React.CSSProperties}
+      className="animate-stage-enter group flex h-full flex-col gap-2"
+    >
+      <span className="flex items-center justify-between gap-2">
+        <span className="flex min-w-0 items-center gap-2.5">
+          <span
+            lang="ja"
+            aria-hidden
+            className="card-glyph-badge grid size-9 shrink-0 place-items-center rounded-lg bg-primary-soft text-base font-bold text-primary-fg"
+          >
+            {glyph}
+          </span>
+          <span className="min-w-0 truncate font-semibold text-fg">{title}</span>
         </span>
-        <span className="min-w-0 font-semibold text-fg">{title}</span>
+        <ArrowRight
+          className="card-arrow-cue size-3.5 shrink-0 text-primary-fg opacity-0"
+          aria-hidden
+        />
       </span>
       <span className="line-clamp-2 text-xs text-muted">{meta}</span>
       {progress && progress.max > 0 && (
@@ -210,13 +221,11 @@ export const HomePage: React.FC = () => {
     [attemptMistakeGroups],
   );
 
-  const streakStats = calculateStudyStreakStats(
-    {
-      streakMode: 'every_day',
-      streakDaysOfWeek: [1, 2, 3, 4, 5, 6, 0],
-      completedDates: schedule.completedDates,
-    },
-    getLocalDateKey(),
+  const streakStats = computeStreak(
+    schedule.completedDates,
+    new Date(),
+    schedule.streakMode,
+    schedule.streakDaysOfWeek,
   );
 
   const kanjiLearned = Object.values(kanjiProgress).filter((item) => item.learned).length;
@@ -629,23 +638,44 @@ export const HomePage: React.FC = () => {
 
   return (
     <PageContainer className="space-y-5">
-      {/* Greeting */}
-      <section aria-label="Lời chào" className="flex flex-wrap items-end justify-between gap-2">
+      {/* Greeting — frosted atmospheric banner so text & Streak badge stay WCAG AA crisp over moving scenery */}
+      <section
+        aria-label="Lời chào"
+        className="animate-stage-enter flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-glass-pill px-4 py-3 shadow-card backdrop-blur-md"
+      >
         <div className="min-w-0">
           <h1 className="text-xl font-bold tracking-tight text-fg sm:text-2xl">
             {user ? `Chào ${user.displayName || 'bạn'}!` : 'Học tiếng Nhật mỗi ngày'}
           </h1>
           <p className="text-sm text-muted">
             {user
-              ? 'Hôm nay học tiếp nhé — mỗi ngày một chút.'
+              ? streakStats.isRestDayToday && !streakStats.completedToday
+                ? 'Hôm nay là ngày nghỉ theo lịch — nghỉ ngơi hoặc ôn nhẹ tùy bạn.'
+                : 'Hôm nay học tiếp nhé — mỗi ngày một chút.'
               : 'Đăng nhập để bắt đầu học, luyện bài và lưu tiến độ.'}
           </p>
         </div>
         {user ? (
-          <Badge tone={streakStats.completedToday ? 'success' : 'sakura'}>
-            <Flame className="size-3.5 shrink-0" aria-hidden />
-            <span className="tabular-nums">Chuỗi {streakStats.currentStreak} ngày</span>
-          </Badge>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {streakStats.isRestDayToday && !streakStats.completedToday && (
+              <Badge tone="primary" className="px-2.5 py-1 shadow-card">
+                Hôm nay nghỉ
+              </Badge>
+            )}
+            <Badge
+              tone={
+                streakStats.completedToday
+                  ? 'success'
+                  : streakStats.isRestDayToday
+                    ? 'neutral'
+                    : 'sakura'
+              }
+              className="px-2.5 py-1 shadow-card"
+            >
+              <Flame className="size-3.5 shrink-0" aria-hidden />
+              <span className="tabular-nums">Chuỗi {streakStats.currentStreak} ngày</span>
+            </Badge>
+          </div>
         ) : (
           <div className="flex flex-wrap gap-2">
             <button type="button" onClick={startDemo} className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
@@ -851,13 +881,19 @@ export const HomePage: React.FC = () => {
 
       {/* Skills */}
       <section aria-labelledby="skills-heading" className="space-y-3">
-        <h2 id="skills-heading" className="text-base font-bold text-fg">
-          Học theo kỹ năng
-        </h2>
+        <div className="flex items-center justify-between gap-2">
+          <h2
+            id="skills-heading"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-glass-pill px-3.5 py-1 text-sm font-bold text-fg shadow-card backdrop-blur-sm"
+          >
+            <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+            Học theo kỹ năng
+          </h2>
+        </div>
         <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:gap-3">
-          {skillTiles.map((tile) => (
+          {skillTiles.map((tile, idx) => (
             <li key={tile.title} className="h-full">
-              <SkillTile {...tile} />
+              <SkillTile {...tile} staggerIndex={idx} />
             </li>
           ))}
         </ul>
@@ -872,10 +908,10 @@ export const HomePage: React.FC = () => {
           <ul className="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
             {toolLinks.map(({ label, to, icon: Icon }) => {
               const tileClass =
-                'flex h-full w-full cursor-pointer flex-col items-center gap-1.5 rounded-xl px-1 py-2.5 text-center transition-colors hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-primary';
+                'group flex h-full w-full cursor-pointer flex-col items-center gap-1.5 rounded-xl px-1 py-2.5 text-center transition-[background-color,transform] duration-150 ease-out-soft hover:bg-primary-soft active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-primary';
               const content = (
                 <>
-                  <span className="grid size-10 place-items-center rounded-xl bg-primary-soft text-primary-fg">
+                  <span className="card-glyph-badge grid size-10 place-items-center rounded-xl bg-primary-soft text-primary-fg">
                     <Icon className="size-5" aria-hidden />
                   </span>
                   <span className="text-xs font-semibold leading-tight text-fg sm:text-sm">{label}</span>
