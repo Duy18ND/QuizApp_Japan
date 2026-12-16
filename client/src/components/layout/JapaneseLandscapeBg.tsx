@@ -226,6 +226,9 @@ export const JapaneseLandscapeBg: React.FC<JapaneseLandscapeBgProps> = ({
   const [saveData] = useState(prefersSaveData);
   const [dayVideoPlaying, setDayVideoPlaying] = useState(false);
   const [nightVideoPlaying, setNightVideoPlaying] = useState(false);
+  // Chỉ tải ảnh của giao diện đang dùng; đã tải rồi thì giữ lại để chuyển sáng/tối mượt
+  const [used, setUsed] = useState({ day: !isDark, night: isDark });
+  if (!used[isDark ? 'night' : 'day']) setUsed({ day: true, night: true });
 
   const hasAnyVideo = FLOW_SCENE_MEDIA.day.hasVideo || FLOW_SCENE_MEDIA.night.hasVideo;
   const videoAllowed = !isFocus && !reducedMotion && !saveData && hasAnyVideo;
@@ -246,22 +249,26 @@ export const JapaneseLandscapeBg: React.FC<JapaneseLandscapeBgProps> = ({
     >
       {/* 1. Primary Dual Japanese Landscape Posters (instant FCP & offline fallback) */}
       <div className={`absolute inset-0 ${usePosterDrift ? 'animate-scene-breathe' : ''}`}>
-        <img
-          src={FLOW_SCENE_MEDIA.day.posterUrl}
-          alt=""
-          decoding="async"
-          loading="eager"
-          style={BG_IMAGE_STYLE}
-          className="bg-day-layer bg-landscape-responsive absolute inset-0 h-full w-full opacity-100 select-none transition-opacity duration-700 ease-in-out"
-        />
-        <img
-          src={FLOW_SCENE_MEDIA.night.posterUrl}
-          alt=""
-          decoding="async"
-          loading="eager"
-          style={BG_IMAGE_STYLE}
-          className="bg-night-layer bg-landscape-responsive absolute inset-0 h-full w-full opacity-0 select-none transition-opacity duration-700 ease-in-out"
-        />
+        {used.day && (
+          <img
+            src={FLOW_SCENE_MEDIA.day.posterUrl}
+            alt=""
+            decoding="async"
+            loading="eager"
+            style={BG_IMAGE_STYLE}
+            className="bg-day-layer bg-landscape-responsive absolute inset-0 h-full w-full opacity-100 select-none transition-opacity duration-700 ease-in-out"
+          />
+        )}
+        {used.night && (
+          <img
+            src={FLOW_SCENE_MEDIA.night.posterUrl}
+            alt=""
+            decoding="async"
+            loading="eager"
+            style={BG_IMAGE_STYLE}
+            className="bg-night-layer bg-landscape-responsive absolute inset-0 h-full w-full opacity-0 select-none transition-opacity duration-700 ease-in-out"
+          />
+        )}
       </div>
 
       {/* 2. Optional Google Flow (Veo) Seamless Video Loops (lazy-mounted after idle, active theme only) */}
