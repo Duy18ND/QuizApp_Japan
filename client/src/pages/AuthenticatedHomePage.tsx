@@ -16,6 +16,7 @@ import { CommunityReviewsSection } from '../components/home/CommunityReviewsSect
 import { CommunityStatsBar } from '../components/home/CommunityStatsBar';
 import { SkillTile, type SkillTileProps } from '../components/home/SkillTile';
 import { TodaySessionCard } from '../components/home/TodaySessionCard';
+import { WeeklyRecapCard } from '../components/home/WeeklyRecapCard';
 import {
   ensureUnifiedStudySchedule,
   formatUnifiedReminderButtonLabel,
@@ -640,6 +641,13 @@ export const AuthenticatedHomePage: React.FC = () => {
         snapshot={cmsSnapshot}
         streakDays={streakStats.currentStreak}
         completedStreakToday={streakStats.completedToday}
+      />
+      <WeeklyRecapCard
+        key={user.id}
+        userId={user.id}
+        completedDates={schedule.completedDates}
+        streakMode={schedule.streakMode}
+        streakDaysOfWeek={schedule.streakDaysOfWeek}
       />
       {grammarQuizOpen && (
         <Suspense fallback={null}>
