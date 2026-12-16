@@ -62,6 +62,7 @@ import {
   calculateRoadmapForecast,
   formatMmSs,
   generateStageMap,
+  getDailySessions,
   getActiveStageForMap,
   getEffectiveReminderSettings,
   getRecommendedFixedStageCount,
@@ -279,6 +280,7 @@ export const AuthenticatedHomePage: React.FC = () => {
       startDate: isCustom && cfg ? cfg.startDate : stageRoadmapState.fixedStartDate,
       studyWeekdays: effective.studyWeekdays,
       completedToday,
+      sessionsPerDay: getDailySessions(effective.dailyMinutesTarget).count,
     });
 
     return {
@@ -300,6 +302,7 @@ export const AuthenticatedHomePage: React.FC = () => {
       stages: stageMapSummary.stages,
       completedStages: stageRoadmapState.completedStages,
       completedTaskIds: stageRoadmapState.completedTaskIds,
+      sessionsPerDay: getDailySessions(stageMapSummary.dailyTargetMinutes).count,
     };
   }, [stageMapSummary, stageRoadmapState.completedStages, stageRoadmapState.completedTaskIds]);
 

@@ -147,11 +147,21 @@ describe('planRoadmapForExam', () => {
   });
 
   it('cần hơn mức cao nhất: chỉ báo số phút, không gợi ý mức', () => {
-    // Còn 32 ngày = 25 ngày học; mức 30 phút có 30 Màn = 900 phút
-    expect(planFor(fixedAt(25), '2027-04-02')).toMatchObject({
+    // Còn 15 ngày = 8 ngày học; mức 120 phút có 60 Màn × 20 phút = 1200 phút
+    expect(planFor(fixedAt(25), '2027-03-16')).toMatchObject({
       feasible: false,
-      requiredMinutesPerDay: 36,
+      requiredMinutesPerDay: 150,
       suggestedMinutes: null,
+    });
+  });
+
+  it('30 phút không đủ thì gợi ý mức chia nhiều phiên', () => {
+    // 25 ngày học: 30 phút cần 30 ngày; 45 phút có 60 Màn × 15 phút = 20 ngày
+    const slow = fixedAt(25);
+    expect(planFor(slow, '2027-04-02')).toMatchObject({ feasible: false, suggestedMinutes: 45 });
+    expect(planFor(withDailyMinutes(slow, 45), '2027-04-02')).toMatchObject({
+      feasible: true,
+      finishDate: '2027-03-20',
     });
   });
 

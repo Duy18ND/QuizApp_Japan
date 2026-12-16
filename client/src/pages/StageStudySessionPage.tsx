@@ -254,7 +254,7 @@ export const StageStudySessionPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-1.5">
           <Badge tone="primary">{resolvedSession.level}</Badge>
           <Badge tone="neutral">Màn {resolvedSession.stage.stageNumber}</Badge>
-          <Badge tone="neutral">{resolvedSession.stage.minOnlineMinutes}p/ngày</Badge>
+          <Badge tone="neutral">{resolvedSession.stage.minOnlineMinutes} phút</Badge>
           <Badge tone={sessionMode === 'mastery' ? 'sakura' : 'success'}>
             {modeLabelMap[sessionMode]}
           </Badge>

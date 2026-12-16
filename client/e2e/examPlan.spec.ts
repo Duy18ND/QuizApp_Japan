@@ -24,9 +24,20 @@ test('an exam date that is too close offers more minutes, and one tap fixes the 
   await expect(page.getByText(/^Kịp: xong lộ trình khoảng 30\/03\/2027, còn 8 ngày để ôn/)).toBeVisible();
 
   // more than the app offers: no button
-  await examDate.fill('2027-03-20');
+  await examDate.fill('2027-03-16');
   await expect(page.getByText(/^Không kịp: cần ~\d+ phút\/ngày$/)).toBeVisible();
   await expect(page.getByRole('button', { name: /^Đặt \d+ phút$/ })).toHaveCount(0);
+
+  // above 30 minutes the day is split into sessions
+  await examDate.fill('2027-03-20');
+  await page.getByRole('button', { name: 'Đặt 90 phút' }).click();
+  await expect(page.getByText(/^Kịp: xong lộ trình/)).toBeVisible();
+  await page.goto('#/');
+  await expect(page.getByText('Phiên 1/6')).toBeVisible();
+  await page.goto('#/roadmap');
+  await expect(page.getByText('Phiên 1/6')).toBeVisible();
+  // the next stage opens after one 15-minute session, not after the whole 90 minutes
+  await expect(page.getByText(/^Học thêm 1[45]:\d\d để mở Màn tiếp theo/)).toBeVisible();
 
   expect(errors).toEqual([]);
 });

@@ -125,6 +125,8 @@ import {
   formatMmSs,
   formatShortDayMonth,
   generateStageMap,
+  getDailySessions,
+  getTodaySessionStatus,
   getActiveStageForMap,
   getEffectiveReminderSettings,
   getPaceWorkload,
@@ -289,6 +291,7 @@ export const StageRoadmapPage: React.FC = () => {
         : getTodayOnlineSeconds(undefined, user?.id),
     [syncVersion, user?.id],
   );
+  const todaySession = getTodaySessionStatus(roadmapState);
   const todayAutoSkills = useMemo(
     () =>
       syncVersion >= 0
@@ -296,9 +299,10 @@ export const StageRoadmapPage: React.FC = () => {
             userId: user?.id,
             quizHistory,
             kanjiProgress,
+            since: todaySession.startedAfter,
           })
         : new Set<StageSkill>(),
-    [kanjiProgress, quizHistory, syncVersion, user?.id],
+    [kanjiProgress, quizHistory, syncVersion, todaySession.startedAfter, user?.id],
   );
 
   const guestPreferredLevel = useMemo(
@@ -407,6 +411,10 @@ export const StageRoadmapPage: React.FC = () => {
   const targetSeconds = effectiveSettings.dailyMinutesTarget * 60;
   const remainingSeconds = Math.max(0, targetSeconds - todayOnlineSeconds);
   const onlineMet = remainingSeconds === 0;
+  // Mở Màn kế chỉ cần đủ phút của phiên đang học, không phải cả ngày
+  const gateSeconds = todaySession.requiredMinutes * 60;
+  const gateRemainingSeconds = Math.max(0, gateSeconds - todayOnlineSeconds);
+  const gateMet = gateRemainingSeconds === 0;
 
   const roadmapForecast = useMemo(
     () =>
@@ -420,9 +428,11 @@ export const StageRoadmapPage: React.FC = () => {
         studyWeekdays: effectiveSettings.studyWeekdays,
         completedToday: enforcement.isCompletedToday,
         todayKey,
+        sessionsPerDay: getDailySessions(effectiveSettings.dailyMinutesTarget).count,
       }),
     [
       completedCount,
+      effectiveSettings.dailyMinutesTarget,
       effectiveSettings.studyWeekdays,
       enforcement.isCompletedToday,
       roadmapState.activeMode,
@@ -445,8 +455,9 @@ export const StageRoadmapPage: React.FC = () => {
         startDate: draftConfig.startDate,
         studyWeekdays: draftConfig.studyWeekdays,
         todayKey,
+        sessionsPerDay: getDailySessions(draftConfig.dailyMinutesTarget).count,
       }),
-    [draftConfig.startDate, draftConfig.studyWeekdays, draftEffectiveTotalStages, todayKey],
+    [draftConfig.dailyMinutesTarget, draftConfig.startDate, draftConfig.studyWeekdays, draftEffectiveTotalStages, todayKey],
   );
 
   const updateState = (next: UserStageRoadmapState) => {
@@ -852,6 +863,7 @@ export const StageRoadmapPage: React.FC = () => {
       activeIdx,
       effectiveSettings.studyWeekdays,
       todayKey,
+      getDailySessions(effectiveSettings.dailyMinutesTarget).count,
     );
     if (roadmapState.activeMode === 'custom' && roadmapState.customConfig) {
       updateActiveCustomConfig((cfg) => ({
@@ -931,7 +943,10 @@ export const StageRoadmapPage: React.FC = () => {
     setSyncVersion((v) => v + 1);
     setSelectedStageId(null);
     toast({
-      title: `Hoàn thành Màn ${stage.stageNumber}! Đã mở khóa Màn ${stage.stageNumber + 1} & tắt nhắc hôm nay.`,
+      title:
+        todaySession.current < todaySession.total
+          ? `Hoàn thành Màn ${stage.stageNumber}! Tiếp theo: phiên ${todaySession.current + 1}/${todaySession.total}.`
+          : `Hoàn thành Màn ${stage.stageNumber}! Đã mở khóa Màn ${stage.stageNumber + 1} & tắt nhắc hôm nay.`,
       tone: 'success',
     });
   };
@@ -1007,7 +1022,9 @@ export const StageRoadmapPage: React.FC = () => {
               <Badge tone={enforcement.isCompletedToday ? 'success' : 'primary'}>
                 {enforcement.isCompletedToday
                   ? '✓ Xong mục tiêu hôm nay'
-                  : 'Hôm nay'}
+                  : todaySession.total > 1
+                    ? `Phiên ${todaySession.current}/${todaySession.total}`
+                    : 'Hôm nay'}
               </Badge>
             </div>
             <h2 className="text-base font-bold text-fg">
@@ -1015,8 +1032,8 @@ export const StageRoadmapPage: React.FC = () => {
                 ? `Màn ${activeStage.stageNumber}: ${activeStage.title}`
                 : 'Bạn đã chinh phục toàn bộ bản đồ lộ trình!'}
             </h2>
-            {!enforcement.isCompletedToday && !onlineMet && (
-              <p className="text-xs text-muted">Học thêm {formatMmSs(remainingSeconds)} để mở Màn tiếp theo.</p>
+            {!enforcement.isCompletedToday && !gateMet && (
+              <p className="text-xs text-muted">Học thêm {formatMmSs(gateRemainingSeconds)} để mở Màn tiếp theo.</p>
             )}
           </div>
 
@@ -1676,7 +1693,7 @@ export const StageRoadmapPage: React.FC = () => {
                     Boolean(bossRecord?.isJumpPass) ||
                     (isCustomAuthoredStage
                       ? allTasksChecked
-                      : onlineMet && allTasksChecked && bossSatisfied);
+                      : gateMet && allTasksChecked && bossSatisfied);
                   const hasNextStage = selectedStage.stageNumber < stages.length;
                   return (
                     <Button
@@ -1696,7 +1713,7 @@ export const StageRoadmapPage: React.FC = () => {
                             : 'Hoàn thành Chặng 1 → 3 trước'
                           : !bossSatisfied
                             ? 'Vượt Chốt Màn Chặng 4 (100%)'
-                            : `Còn thiếu ${formatMmSs(remainingSeconds)} online`}
+                            : `Còn thiếu ${formatMmSs(gateRemainingSeconds)} online`}
                     </Button>
                   );
                 })()
@@ -1712,18 +1729,18 @@ export const StageRoadmapPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
                 <span className="flex items-center gap-1.5 font-semibold text-fg">
                   <Clock className="size-4 text-primary-fg" aria-hidden />
-                  Online hôm nay ({selectedStage.minOnlineMinutes}p)
+                  Online hôm nay ({todaySession.requiredMinutes}p)
                 </span>
-                <Badge tone={onlineMet ? 'success' : 'warning'} className="tabular">
-                  {onlineMet
+                <Badge tone={gateMet ? 'success' : 'warning'} className="tabular">
+                  {gateMet
                     ? `Đạt (${formatMmSs(todayOnlineSeconds)})`
-                    : `${formatMmSs(todayOnlineSeconds)} / ${selectedStage.minOnlineMinutes}:00`}
+                    : `${formatMmSs(todayOnlineSeconds)} / ${todaySession.requiredMinutes}:00`}
                 </Badge>
               </div>
               <ProgressBar
-                value={Math.min(todayOnlineSeconds, selectedStage.minOnlineMinutes * 60)}
-                max={selectedStage.minOnlineMinutes * 60}
-                tone={onlineMet ? 'success' : 'primary'}
+                value={Math.min(todayOnlineSeconds, gateSeconds)}
+                max={gateSeconds}
+                tone={gateMet ? 'success' : 'primary'}
                 size="sm"
                 label="Thời gian online để mở khóa màn"
               />
@@ -2583,7 +2600,7 @@ export const StageRoadmapPage: React.FC = () => {
                   })
                 }
               >
-                <option value={60}>60 buổi (6 Chặng — 10p/ngày nhẹ nhàng)</option>
+                <option value={60}>60 buổi (6 Chặng)</option>
                 <option value={45}>45 buổi (5 Chặng — 15p/ngày đều đặn)</option>
                 <option value={40}>40 buổi (4 Chặng — 20p/ngày cân bằng)</option>
                 <option value={35}>35 buổi (4 Chặng — 25p/ngày chuẩn nhanh)</option>

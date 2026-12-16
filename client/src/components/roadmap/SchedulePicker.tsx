@@ -2,7 +2,7 @@ import React from 'react';
 import { Chip, Field, Input } from '../ui';
 import { cn } from '../../lib/cn';
 import { ALL_DAYS_ORDERED } from '../../services/notificationService';
-import { DAILY_PACE_PRESETS, type DailyMinutesTarget } from '../../services/stageRoadmapService';
+import { DAILY_PACE_PRESETS, getDailySessions, type DailyMinutesTarget } from '../../services/stageRoadmapService';
 
 const DAY_PRESETS = [
   { label: 'Cả tuần', days: [1, 2, 3, 4, 5, 6, 0] },
@@ -24,6 +24,17 @@ interface SchedulePickerProps {
   weekdays: number[];
   onWeekdaysChange: (days: number[]) => void;
 }
+
+/** Above 30 minutes a day is split into short sessions. */
+const SessionsHint: React.FC<{ minutes: DailyMinutesTarget }> = ({ minutes }) => {
+  const sessions = getDailySessions(minutes);
+  if (sessions.count === 1) return null;
+  return (
+    <p className="text-xs text-muted tabular">
+      Mỗi ngày {sessions.count} phiên × {sessions.minutes} phút
+    </p>
+  );
+};
 
 /** Minutes per day, start date and study days — shared by roadmap creation and settings. */
 export const SchedulePicker: React.FC<SchedulePickerProps> = ({
@@ -61,6 +72,7 @@ export const SchedulePicker: React.FC<SchedulePickerProps> = ({
           );
         })}
       </div>
+      <SessionsHint minutes={minutes} />
     </div>
 
     <Field label="Ngày bắt đầu" htmlFor={`${idPrefix}-start`}>

@@ -50,7 +50,7 @@ export const MasteryLengthPicker: React.FC<MasteryLengthPickerProps> = ({
           <p className="text-sm font-medium text-fg">
             Chọn số câu{' '}
             <span className="font-normal text-muted">
-              (gợi ý {paceWorkload.minutes}p/ngày: {defaultCount} câu)
+              (gợi ý {paceWorkload.minutes} phút: {defaultCount} câu)
             </span>
           </p>
           <div className="flex justify-center gap-2" role="group" aria-label="Số câu hỏi">
