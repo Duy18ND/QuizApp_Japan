@@ -86,7 +86,7 @@ On the login screen, press "**Dùng thử, không cần tài khoản**" (try wit
 | Area | Technology |
 | :--- | :--- |
 | Frontend | React 19, TypeScript 6, Vite 8, Tailwind CSS v4, Redux Toolkit (6 slices), React Router v7 (HashRouter, 29 lazy-loaded pages), `ts-fsrs` |
-| Backend | Supabase (PostgreSQL with 19 tables, 21 SQL/RPC functions, RLS, Auth: email / Google, 2 Deno Edge Functions: `send-study-reminders`, `delete-account`) |
+| Backend | Supabase (PostgreSQL with 20 tables, 23 SQL/RPC functions, RLS, Auth: email / Google, 2 Deno Edge Functions: `send-study-reminders`, `delete-account`) |
 | Browser APIs | IndexedDB (local SRS store), hanzi-writer (strokes), Web Speech API (read aloud), Intl.Segmenter (word split), Service Worker (offline cache and Web Push) |
 | Testing | Vitest, PGlite, Playwright, Lighthouse CI |
 | CI/CD | GitHub Actions → GitHub Pages |
@@ -96,7 +96,7 @@ On the login screen, press "**Dùng thử, không cần tài khoản**" (try wit
 ```mermaid
 flowchart LR
     Client["React SPA + Offline PWA<br/>(GitHub Pages)"] -->|"Email / Google OAuth"| Auth["Supabase Auth"]
-    Client -->|"REST + JWT (RLS)"| DB["PostgreSQL<br/>19 tables"]
+    Client -->|"REST + JWT (RLS)"| DB["PostgreSQL<br/>20 tables"]
     Client -->|"RPC: SRS sync, share codes, learner reports, error logs"| DB
     Client -->|"Self-service deletion"| DelEdge["Edge Function<br/>delete-account"]
     DelEdge -->|"Delete all user data"| Auth
@@ -108,8 +108,8 @@ flowchart LR
 
 | Kind | Tool | What it covers |
 | :--- | :--- | :--- |
-| Unit | Vitest | FSRS scheduling (1,000 seeded sequences), daily queue, exam-date planner, flexible streaks, multi-device merge, JLPT 180 scoring, grammar generator, share codes, Excel output, roadmap helpers (30 files) |
-| Database | Vitest + PGlite | RLS and RPC permissions, batch SRS sync, PII-scrubbed/rate-limited `client_errors`, full account deletion with last `SUPER_ADMIN` protection, 4:00 AM study-day SQL parity across 4 timezones (9 files) |
+| Unit | Vitest | FSRS scheduling (1,000 seeded sequences), daily queue, exam-date planner, flexible streaks, tutor regularity metrics, multi-device merge, JLPT 180 scoring, grammar generator, share codes, Excel output, roadmap helpers (31 files) |
+| Database | Vitest + PGlite | RLS and RPC permissions, batch SRS sync, tutor nudges (once/day limit and opt-out), PII-scrubbed/rate-limited `client_errors`, full account deletion with last `SUPER_ADMIN` protection, 4:00 AM study-day SQL parity across 4 timezones (10 files) |
 | E2E | Playwright | 10 scenarios covering trial, review, offline, exam plan and roadmap on desktop and mobile (20 runs), plus a 2-browser tutor ↔ learner flow with a mocked Supabase backend |
 | CI | GitHub Actions | On push to `develop` and on PRs to `main`: lint, type check, all Vitest, all Playwright suites and Lighthouse CI. On push to `main`: tests, then deploy |
 
@@ -117,7 +117,7 @@ flowchart LR
 cd client
 npm run lint        # oxlint (0 errors)
 npx tsc -b          # type check, including tests
-npm test            # Vitest: unit + database (39 files, 645 passed)
+npm test            # Vitest: unit + database (41 files, 663 passed)
 npm run test:e2e    # Playwright (first time: npx playwright install chromium)
 npx playwright test -c playwright.tutor.config.ts  # 2-browser tutor ↔ learner E2E
 ```
@@ -146,13 +146,12 @@ npm run dev   # http://localhost:5173/QuizApp_Japan/
 
 - Without any Supabase setup, the study features work in trial mode.
 - For sign-in and sync, copy `client/.env.example` to `client/.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-- For a new Supabase project, run `supabase/schema.sql`, then apply the incremental migrations in `supabase/migrations_manual/` (`add_community_counters.sql`, `add_srs_tables.sql`, `add_smart_reminder_columns.sql`, `add_client_errors.sql`), and deploy both Edge Functions (`send-study-reminders`, `delete-account`).
+- For a new Supabase project, run `supabase/schema.sql`, then apply the incremental migrations in `supabase/migrations_manual/` (`add_community_counters.sql`, `add_srs_tables.sql`, `add_smart_reminder_columns.sql`, `add_client_errors.sql`, `add_tutor_nudges.sql`), and deploy both Edge Functions (`send-study-reminders`, `delete-account`).
 
 ## Known limits and next steps
 
 - N2 and N1 material is only a skeleton so far.
 - Listening audio uses the Web Speech API, so the voice depends on the device.
-- Tutor regularity table and learner nudge notifications (FR-75, FR-76) are deferred pending tutor validation interviews.
 
 ## License
 

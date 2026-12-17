@@ -1,5 +1,11 @@
 # 変更履歴
 
+## [Unreleased]
+
+### 追加
+- 講師向け「学習継続テーブル」（`TutorRegularityTable`・`regularity.ts`）：生徒ごとの直近7日／14日の学習日数、最終学習日、7日間の学習分数、完了率を表示し、「3日以上未学習」フィルタと並び替えに対応。共有レポートに直近30日分の `studyDays`（64KB制限内）を追加（T68、FR-75）
+- 講師からの学習リマインド送信機能（`tutor_nudges` テーブル・`add_tutor_nudges.sql`・`TutorNudgeButton`・`TutorNudgeBanner`）：講師が「Nhắc」を押すと生徒のホーム画面に当日バナーを表示し、`send-study-reminders`（v11）経由でWeb Pushを送信。生徒のタイムゾーン基準（4:00切り替え）で1日1回まで、生徒側から「Nhắc từ gia sư」のオン／オフ切り替え可能。PGlite DBテスト（`tutorNudges.test.ts`・`deleteAccount.test.ts`）と講師↔生徒2ブラウザE2Eで検証（T69、FR-76）
+
 ## [2.0.0] - 2026-12-17
 
 試験日からの逆算計画、長時間学習モード、週次ふりかえり、アカウント完全削除を追加し、ロードマップ画面の大幅な分割と講師フローの自動E2Eテストを完了しました。

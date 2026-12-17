@@ -84,7 +84,7 @@
 | Nhóm | Công nghệ |
 | :--- | :--- |
 | Frontend | React 19, TypeScript 6, Vite 8, Tailwind CSS v4, Redux Toolkit (6 slice), React Router v7 (HashRouter, 29 trang tải lười), `ts-fsrs` |
-| Backend | Supabase (PostgreSQL 19 bảng, 21 hàm SQL/RPC, RLS, Auth: email / Google, 2 Deno Edge Function: `send-study-reminders`, `delete-account`) |
+| Backend | Supabase (PostgreSQL 20 bảng, 23 hàm SQL/RPC, RLS, Auth: email / Google, 2 Deno Edge Function: `send-study-reminders`, `delete-account`) |
 | API trình duyệt | IndexedDB (kho thẻ SRS), hanzi-writer (viết nét), Web Speech API (đọc), Intl.Segmenter (tách từ), Service Worker (cache offline và Web Push) |
 | Kiểm thử | Vitest, PGlite, Playwright, Lighthouse CI |
 | CI/CD | GitHub Actions → GitHub Pages |
@@ -94,7 +94,7 @@
 ```mermaid
 flowchart LR
     Client["React SPA + Offline PWA<br/>(GitHub Pages)"] -->|"Email / Google OAuth"| Auth["Supabase Auth"]
-    Client -->|"REST + JWT (RLS)"| DB["PostgreSQL<br/>19 bảng"]
+    Client -->|"REST + JWT (RLS)"| DB["PostgreSQL<br/>20 bảng"]
     Client -->|"RPC: đồng bộ SRS, mã chia sẻ, tiến độ học viên, ghi lỗi"| DB
     Client -->|"Tự xóa tài khoản (gõ XÓA)"| DelEdge["Edge Function<br/>delete-account"]
     DelEdge -->|"Xóa sạch dữ liệu liên quan"| Auth
@@ -106,8 +106,8 @@ flowchart LR
 
 | Loại | Công cụ | Nội dung |
 | :--- | :--- | :--- |
-| Unit | Vitest | Lịch FSRS (1.000 chuỗi có seed), hàng đợi ôn ngày, tính ngược ngày thi, chuỗi học linh hoạt, gộp đa thiết bị, chấm JLPT 180, sinh bài ngữ pháp, mã chia sẻ, file Excel, helper lộ trình (30 tệp) |
-| CSDL | Vitest + PGlite | Quyền RLS & RPC, đồng bộ SRS theo lô, lọc PII/rate-limit `client_errors`, xóa sạch tài khoản & bảo vệ `SUPER_ADMIN` cuối cùng, ngày học 4:00 khớp SQL trên 4 múi giờ (9 tệp) |
+| Unit | Vitest | Lịch FSRS (1.000 chuỗi có seed), hàng đợi ôn ngày, tính ngược ngày thi, chuỗi học linh hoạt, bảng học đều gia sư, gộp đa thiết bị, chấm JLPT 180, sinh bài ngữ pháp, mã chia sẻ, file Excel, helper lộ trình (31 tệp) |
+| CSDL | Vitest + PGlite | Quyền RLS & RPC, đồng bộ SRS theo lô, nhắc học từ gia sư (1 lần/ngày, tắt nhận nhắc), lọc PII/rate-limit `client_errors`, xóa sạch tài khoản & bảo vệ `SUPER_ADMIN` cuối cùng, ngày học 4:00 khớp SQL trên 4 múi giờ (10 tệp) |
 | E2E | Playwright | 10 kịch bản dùng thử, ôn tập, offline, ngày thi và lộ trình trên máy tính & điện thoại (20 lượt), cộng luồng gia sư ↔ học viên 2 trình duyệt với Supabase giả lập |
 | CI | GitHub Actions | Push lên `develop` và PR vào `main`: lint, kiểm tra kiểu, toàn bộ Vitest, toàn bộ Playwright và Lighthouse CI. Push lên `main`: chạy test rồi mới deploy |
 
@@ -115,7 +115,7 @@ flowchart LR
 cd client
 npm run lint        # oxlint (0 lỗi)
 npx tsc -b          # kiểm tra kiểu, gồm cả test
-npm test            # Vitest: unit + CSDL (39 tệp, 645 test xanh)
+npm test            # Vitest: unit + CSDL (41 tệp, 663 test xanh)
 npm run test:e2e    # Playwright (lần đầu: npx playwright install chromium)
 npx playwright test -c playwright.tutor.config.ts  # E2E gia sư ↔ học viên 2 trình duyệt
 ```
@@ -144,14 +144,13 @@ npm run dev   # http://localhost:5173/QuizApp_Japan/
 
 - Không cấu hình Supabase vẫn học được ở chế độ dùng thử.
 - Muốn đăng nhập và đồng bộ: chép `client/.env.example` thành `client/.env`, điền `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY`. Chỉ dùng khóa public; không đưa `SUPABASE_SERVICE_ROLE_KEY` hay `VAPID_PRIVATE_KEY` vào frontend.
-- Dự án Supabase mới: chạy `supabase/schema.sql` rồi các file bổ sung trong `supabase/migrations_manual/` (`add_community_counters.sql`, `add_srs_tables.sql`, `add_smart_reminder_columns.sql`, `add_client_errors.sql`), và deploy 2 Edge Function (`send-study-reminders`, `delete-account`).
+- Dự án Supabase mới: chạy `supabase/schema.sql` rồi các file bổ sung trong `supabase/migrations_manual/` (`add_community_counters.sql`, `add_srs_tables.sql`, `add_smart_reminder_columns.sql`, `add_client_errors.sql`, `add_tutor_nudges.sql`), và deploy 2 Edge Function (`send-study-reminders`, `delete-account`).
 - Deploy: `.github/workflows/deploy.yml` cần các secret `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_VAPID_PUBLIC_KEY`. Nhắc học định kỳ cần một dịch vụ cron ngoài gọi Edge Function `send-study-reminders` kèm header `x-cron-secret` (bắt buộc).
 
 ## Hạn chế và việc tiếp theo
 
 - Nội dung N2, N1 mới có khung.
 - Nghe hiểu dùng Web Speech API nên giọng đọc phụ thuộc thiết bị.
-- Bảng "học đều" và nút nhắc học viên cho gia sư (FR-75, FR-76) đang chờ kết quả phỏng vấn gia sư thực tế để quyết định triển khai.
 
 ## Giấy phép
 

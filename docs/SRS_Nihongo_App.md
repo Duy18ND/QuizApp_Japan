@@ -4,13 +4,13 @@
 | Thông tin tài liệu | Chi tiết |
 | :--- | :--- |
 | **Tên dự án** | **Nihongo 問** (`nihongo-mon` / `Quizz_App_NiHon`) |
-| **Phiên bản tài liệu** | `v2.3` (Đồng bộ số liệu thật `v1.2.0` trên `main` và `v2.0` + nợ kỹ thuật `T74`–`T75` trên `develop`) |
+| **Phiên bản tài liệu** | `v2.4` (Đồng bộ số liệu thật `v2.0.0` trên `main` và hoàn thiện `T68`–`T69` Gia sư trên `develop`: `20` bảng, `23` hàm SQL) |
 | **Ngày cập nhật** | `17/12/2026` |
 | **Chuẩn áp dụng** | ISO/IEC/IEEE 29148 & IEEE 830 |
 | **Mô hình thực hiện** | Dự án cá nhân — **tôi chịu trách nhiệm toàn bộ**: ý tưởng, đặc tả, thiết kế, duyệt code, CSDL/RLS, kiểm thử, deploy và vận hành. Code và nội dung được viết với sự hỗ trợ của công cụ AI (Claude Code, Gemini) — xem mục 9.1 |
 | **Lộ trình phát triển tiếp theo** | **14 tuần: 14/12/2026 – 21/03/2027** (Đợt 0 → `v1.1` → `v1.2` → `v2.0` → nợ kỹ thuật; nghỉ Tết 01–14/02/2027) |
 | **Bản triển khai trực tuyến** | https://duy18nd.github.io/QuizApp_Japan/ |
-| **Kiến trúc cốt lõi** | React 19 + TypeScript 6 + Vite 8 + Tailwind CSS v4 + Redux Toolkit + Supabase (PostgreSQL 19 bảng, 21 hàm SQL/RPC/Trigger, 100% RLS, Auth, 2 Deno Edge Functions) + PWA Offline & Web Push |
+| **Kiến trúc cốt lõi** | React 19 + TypeScript 6 + Vite 8 + Tailwind CSS v4 + Redux Toolkit + Supabase (PostgreSQL 20 bảng, 23 hàm SQL/RPC/Trigger, 100% RLS, Auth, 2 Deno Edge Functions) + PWA Offline & Web Push |
 | **Tài liệu đi kèm** | [SRS_Nihongo_App.docx](./SRS_Nihongo_App.docx) · [Nihongo_Project_Management.xlsx](./Nihongo_Project_Management.xlsx) · [DESIGN.md](../DESIGN.md) · [schema.sql](../supabase/schema.sql) |
 
 ---
@@ -24,6 +24,7 @@
 | `v2.1` | `10/12/2026` | Chủ dự án | Soát lại với git và code: sửa số trang (28 trang tải lười), số tệp/dòng, gỡ FR-38 (đã bỏ ngày 26/11), sửa mô tả CI và việc dùng AI. Chốt định vị (người đi làm bận 10–20 phút/ngày + gia sư tự do, mục 1.2). Thay kế hoạch 8 tuần bằng kế hoạch 14 tuần (`FR-59` – `FR-81`); đổi thiết kế đồng bộ SRS sang "lịch sử ôn là dữ liệu gốc". |
 | `v2.2` | `15/12/2026` | Chủ dự án | Thêm mục 9.4: tiến độ `FR-59` – `FR-67` kèm liên kết commit GitHub; Đợt 0 và `v1.1` đã làm xong phần code (T39–T57), còn T47 và T58. |
 | `v2.3` | `17/12/2026` | Chủ dự án | Đồng bộ đầy đủ mốc phát hành `v1.2.0` (`main`) và toàn bộ `v2.0` + nợ kỹ thuật (`FR-68`–`FR-81`, `T59`–`T75`) trên `develop`: cập nhật số liệu thật (`322` tệp nguồn, `29` trang tải lười, `19` bảng DB, `21` hàm SQL, `2` Edge Functions, `39` tệp Vitest / `645` passed, `20` lượt E2E + E2E gia sư + Lighthouse CI) và trạng thái DoD `v2.0`. |
+| `v2.4` | `17/12/2026` | Chủ dự án | Hoàn thiện và review chéo 2 tính năng gia sư mở rộng **`T68` (`FR-75`)** & **`T69` (`FR-76`)**, áp dụng `add_tutor_nudges.sql` và deploy `send-study-reminders` v11 lên Supabase production: cập nhật `20` bảng PostgreSQL (+`tutor_nudges`), `23` hàm SQL/RPC (+`send_tutor_nudge`, `set_tutor_nudges`), `326` tệp nguồn và `41` tệp Vitest (`663` passed). |
 
 ---
 
@@ -34,7 +35,7 @@
 3. [Kiến trúc Hệ thống & Ngăn xếp Công nghệ (System Architecture)](#3-kiến-trúc-hệ-thống--ngăn-xếp-công-nghệ-system-architecture)
 4. [Phân hệ Tác nhân & Phân quyền (Actors & RBAC)](#4-phân-hệ-tác-nhân--phân-quyền-actors--rbac)
 5. [Đặc tả Yêu cầu Chức năng — FR-01 đến FR-81 (Functional Requirements)](#5-đặc-tả-yêu-cầu-chức-năng--fr-01-đến-fr-81-functional-requirements)
-6. [Đặc tả Dữ liệu & Cơ sở dữ liệu — 16 bảng v1.0 → 19 bảng v2.0 (Database Specification)](#6-đặc-tả-dữ-liệu--cơ-sở-dữ-liệu--16-bảng-v10--19-bảng-v20-database-specification)
+6. [Đặc tả Dữ liệu & Cơ sở dữ liệu — 16 bảng v1.0 → 20 bảng v2.0 (Database Specification)](#6-đặc-tả-dữ-liệu--cơ-sở-dữ-liệu--16-bảng-v10--20-bảng-v20-database-specification)
 7. [Yêu cầu Giao diện, Hệ thống Thiết kế & Luồng Tương tác (UI/UX & Flows)](#7-yêu-cầu-giao-diện-hệ-thống-thiết-kế--luồng-tương-tác-uiux--flows)
 8. [Đặc tả Yêu cầu Phi chức năng — NFR-01 đến NFR-17 (Non-Functional Requirements)](#8-đặc-tả-yêu-cầu-phi-chức-năng--nfr-01-đến-nfr-17-non-functional-requirements)
 9. [Quy trình Phát triển & Kế hoạch 14 Tuần](#9-quy-trình-phát-triển--kế-hoạch-14-tuần)
@@ -148,17 +149,17 @@ Số liệu đo trực tiếp trên kho mã nguồn `client/src`, `supabase/`, v
 
 | Chỉ số | Thực tế `v1.0.0` (10/12) | Thực tế `v2.0` (17/12) | Ghi chú kiểm chứng |
 | :--- | ---: | ---: | :--- |
-| **Tệp mã nguồn (`client/src`)** | **265 tệp** | **322 tệp** | Đếm `.ts/.tsx` trong `client/src` (đã tách `StageRoadmapPage.tsx` `2.958` → `448` dòng thành 13 module + 4 hook) |
+| **Tệp mã nguồn (`client/src`)** | **265 tệp** | **326 tệp** | Đếm `.ts/.tsx` trong `client/src` (tách `StageRoadmapPage.tsx` `2.958` → `448` dòng; thêm `regularity.ts`, `TutorRegularityTable.tsx`, `TutorNudgeButton.tsx`, `TutorNudgeBanner.tsx`) |
 | **Trang tải lười (lazy pages)** | **28 trang** | **29 trang** | Đếm `lazy(` trong `client/src/App.tsx` (thêm `/review` ở `v1.1`, tách `HomePage` khách & `AuthenticatedHomePage`) |
 | **Học phần (`units`)** | **97 học phần** | **97 học phần** | N5: 43 · N4: 28 · N3: 24 · N2: 1 · N1: 1 |
 | **Từ vựng (`vocabularies`)** | **2.034 từ** | **2.034 từ** | N5: 884 · N4: 560 · N3: 590 (4 bộ giáo trình tham khảo) |
 | **Chữ Hán (`kanjis`)** | **513 chữ** | **513 chữ** | N5: 112 · N4: 177 · N3: 177 · N2: 23 · N1: 24 |
 | **Mẫu ngữ pháp (`grammar_rules`)** | **185 mẫu** | **185 mẫu** | N5: 90 · N4: 48 · N3: 47 |
 | **Ngân hàng câu hỏi JLPT** | **470 câu** | **470 câu** | N5: 161 · N4: 141 · N3: 168 (ghép 18 Full Test, 18 Mini Test, 12 NAT-TEST; nạp lười `data-jlpt`) |
-| **Bảng PostgreSQL (Supabase)** | **16 bảng** | **19 bảng** | `16` trong `schema.sql` + `srs_review_logs`, `srs_cards`, `client_errors` (100% bật RLS trên Supabase thật) |
-| **Hàm SQL / Trigger / RPC** | **14 hàm** | **21 hàm** | Đếm hàm `public.*` duy nhất trong `schema.sql` + `migrations_manual/*.sql` |
-| **Edge Function (Deno)** | **1 hàm** | **2 hàm** | `send-study-reminders` (v10, `CRON_SECRET`, đếm thẻ đến hạn) · `delete-account` (v1, xóa sạch tài khoản) |
-| **Kiểm thử tự động (Automated)** | **57 Vitest + 3 E2E (× 2)** | **645 Vitest (`39` tệp) + 20 E2E + Tutor E2E** | `30` tệp unit + `9` tệp PGlite DB (`2` expected fail ở `conjugator.ts`); `10` kịch bản E2E × 2 thiết bị + `1` luồng gia sư 2 trình duyệt + Lighthouse CI |
+| **Bảng PostgreSQL (Supabase)** | **16 bảng** | **20 bảng** | `16` trong `schema.sql` + `srs_review_logs`, `srs_cards`, `client_errors`, `tutor_nudges` (100% bật RLS trên Supabase thật) |
+| **Hàm SQL / Trigger / RPC** | **14 hàm** | **23 hàm** | Đếm trực tiếp hàm `public.*` trên Supabase production (`schema.sql` + `migrations_manual/*.sql`) |
+| **Edge Function (Deno)** | **1 hàm** | **2 hàm** | `send-study-reminders` (v11, `CRON_SECRET`, đếm thẻ đến hạn + Push nhắc từ gia sư) · `delete-account` (v1, xóa sạch tài khoản) |
+| **Kiểm thử tự động (Automated)** | **57 Vitest + 3 E2E (× 2)** | **663 Vitest (`41` tệp) + 20 E2E + Tutor E2E** | `31` tệp unit + `10` tệp PGlite DB (`2` expected fail ở `conjugator.ts`); `10` kịch bản E2E × 2 thiết bị + `1` luồng gia sư 2 trình duyệt + Lighthouse CI |
 
 ### 2.2 Bối cảnh Hệ thống & Phụ thuộc Ngoài
 - **Static Frontend Hosting:** Triển khai hoàn toàn tĩnh trên **GitHub Pages** (`HashRouter`), không có máy chủ Node/Java riêng nên toàn bộ kiểm soát quyền phải đặt ở tầng **PostgreSQL RLS & RPC `SECURITY DEFINER`**.
@@ -191,7 +192,7 @@ flowchart TB
 
     subgraph Cloud["Supabase Cloud (PostgreSQL 15+ · Free Tier)"]
         Auth["Supabase Auth (GoTrue)\nEmail PBKDF2-SHA256 + Google OAuth"]
-        DB["PostgreSQL (16 bảng v1.0 → 19 bảng v2.0)\n100% RLS · Triggers RBAC & Review Verify\n+ shared_roadmaps / shared_roadmap_members\n+ [v1.2] srs_review_logs / srs_cards / client_errors"]
+        DB["PostgreSQL (16 bảng v1.0 → 20 bảng v2.0)\n100% RLS · Triggers RBAC & Review Verify\n+ shared_roadmaps / shared_roadmap_members / tutor_nudges\n+ [v1.2] srs_review_logs / srs_cards / client_errors"]
         RPC["Security Definer RPCs (14 → ~19 hàm)\npublish/get_shared_roadmap · save_roadmap_report\nset_roadmap_member_note · [v1.2] submit_srs_reviews (theo lô)"]
         Edge["Deno Edge Function\nsend-study-reminders\n(Self-test waitUntil + Cron + [v1.2] đếm thẻ đến hạn)"]
     end
@@ -390,9 +391,9 @@ Toàn bộ yêu cầu chức năng gồm **17 phân hệ** (mục 5.1 – 5.17) 
 
 ---
 
-## 6. Đặc tả Dữ liệu & Cơ sở dữ liệu — 16 bảng v1.0 → 19 bảng v2.0 (Database Specification)
+## 6. Đặc tả Dữ liệu & Cơ sở dữ liệu — 16 bảng v1.0 → 20 bảng v2.0 (Database Specification)
 
-### 6.1 Sơ đồ Thực thể Liên kết (ERD — 19 Bảng PostgreSQL)
+### 6.1 Sơ đồ Thực thể Liên kết (ERD — 20 Bảng PostgreSQL)
 
 ```mermaid
 erDiagram
@@ -410,6 +411,7 @@ erDiagram
     AUTH_USERS ||--o{ SRS_REVIEW_LOGS : "1:N [v1.2] owner"
     AUTH_USERS ||--o{ CLIENT_ERRORS : "1:N [v1.2] optional"
     SHARED_ROADMAPS ||--o{ SHARED_ROADMAP_MEMBERS : "1:N cascade"
+    SHARED_ROADMAP_MEMBERS ||--o{ TUTOR_NUDGES : "1:N [v2.0] cascade"
     APP_REVIEWS ||--o{ APP_REVIEW_VOTES : "1:N cascade"
     UNITS ||--o{ VOCABULARIES : "1:N cascade"
 
@@ -436,7 +438,17 @@ erDiagram
         jsonb report "<=64KB"
         text tutor_note "<=500 chars"
         timestamptz tutor_note_at
+        boolean allow_tutor_nudges "default true"
         timestamptz updated_at
+    }
+    TUTOR_NUDGES {
+        bigint id PK
+        text code FK
+        uuid learner_id FK
+        uuid tutor_id FK
+        date study_day "UK(code,learner_id,study_day)"
+        timestamptz created_at
+        timestamptz pushed_at
     }
     SRS_REVIEW_LOGS {
         uuid id PK "UUID tạo ở client"
@@ -560,7 +572,7 @@ erDiagram
     }
 ```
 
-### 6.2 Danh mục 19 Bảng PostgreSQL & Chính sách Bảo mật RLS
+### 6.2 Danh mục 20 Bảng PostgreSQL & Chính sách Bảo mật RLS
 
 | STT | Bảng PostgreSQL | Phiên bản | Nhóm | Chính sách RLS (Row-Level Security) & Ràng buộc chính |
 | :-: | :--- | :---: | :--- | :--- |
@@ -579,12 +591,13 @@ erDiagram
 | 13 | `public.app_review_votes` | `v1.0` | Cộng đồng | `SELECT`: công khai; `INSERT/DELETE`: chỉ chính chủ. |
 | 14 | `public.site_metrics` | `v1.0` | Thống kê web | `SELECT`: công khai; cấm ghi trực tiếp từ client (chỉ tăng qua RPC `record_site_visit()`). |
 | 15 | `public.shared_roadmaps` | `v1.0` | Gia sư / Chia sẻ | `SELECT/DELETE`: chính chủ hoặc Admin; cấm `INSERT/UPDATE` trực tiếp (chỉ ghi qua RPC `publish_shared_roadmap`, đọc theo mã qua `get_shared_roadmap`). `UNIQUE(owner_id, source_id)`. |
-| 16 | `public.shared_roadmap_members` | `v1.0` | Gia sư / Học viên | `SELECT/DELETE`: **chỉ chính học viên hoặc chủ mã `shared_roadmaps`** (**Admin KHÔNG xem được**); cấm `INSERT/UPDATE` trực tiếp (chỉ qua `save_roadmap_report` & `set_roadmap_member_note`). |
+| 16 | `public.shared_roadmap_members` | `v1.0` → **`v2.0`** | Gia sư / Học viên | `SELECT/DELETE`: **chỉ chính học viên hoặc chủ mã `shared_roadmaps`** (**Admin KHÔNG xem được**); cấm `INSERT/UPDATE` trực tiếp (chỉ qua `save_roadmap_report`, `set_roadmap_member_note` & `set_tutor_nudges`). Cột `allow_tutor_nudges` (mặc định `true`). |
 | 17 | `public.srs_review_logs` | **`v1.2`** | **SRS — dữ liệu gốc** | `SELECT/INSERT`: chỉ chính chủ; cấm `UPDATE`/`DELETE` từ client. `id` UUID tạo ở client làm khóa chống trùng. Chỉ ghi qua `submit_srs_reviews`. Index `(user_id, reviewed_at)`. Ước tính ~0,2 KB/bản ghi. |
 | 18 | `public.srs_cards` | **`v1.2`** | **SRS — bản tóm tắt** | `SELECT`: chỉ chính chủ; ghi chỉ qua RPC. Khóa chính `(user_id, card_type, item_id)`, dựng lại được từ `srs_review_logs`. Index `(user_id, due_at)`. |
 | 19 | `public.client_errors` | **`v1.2`** | **Ghi nhận lỗi** | `INSERT`: chỉ qua RPC `log_client_error` (giới hạn tần suất, cắt độ dài); `SELECT`: chỉ Admin. Không lưu email/tên. |
+| 20 | `public.tutor_nudges` | **`v2.0`** | **Gia sư — nhắc học** | `SELECT`: chỉ chính học viên (`learner_id = auth.uid()`) khi vẫn bật `allow_tutor_nudges = true`; cấm `INSERT/UPDATE/DELETE` trực tiếp từ client (chỉ ghi qua `send_tutor_nudge` hoặc `service_role`). `UNIQUE(code, learner_id, study_day)`; `ON DELETE CASCADE` theo `auth.users` và `shared_roadmap_members`. |
 
-### 6.3 Hàm PostgreSQL, Trigger, RPC & Edge Function (14 hiện tại → 19 ở `v2.0`)
+### 6.3 Hàm PostgreSQL, Trigger, RPC & Edge Function (14 hiện tại → 23 ở `v2.0`)
 
 | STT | Tên đối tượng | Phiên bản | Loại | Chức năng & Quy tắc bảo mật |
 | :-: | :--- | :---: | :--- | :--- |
@@ -601,7 +614,11 @@ erDiagram
 | 17 | `submit_srs_reviews(p_logs jsonb)` | **`v1.2`** | RPC `SECURITY DEFINER` | Ghi theo lô (≤ 500 bản ghi, ≤ 2.000/ngày), `ON CONFLICT (id) DO NOTHING`, cập nhật `srs_cards` trong cùng transaction (FR-68). |
 | 18 | `get_srs_due_summary()` | **`v1.2`** | RPC `SECURITY DEFINER` | Trả `{ dueToday, overdue, newAvailable }` theo ngày học của người dùng, dùng cho Trang chủ và Edge Function. |
 | 19 | `log_client_error(...)` | **`v1.2`** | RPC `SECURITY DEFINER` | Ghi lỗi client vào `client_errors`, có giới hạn tần suất (FR-77). |
-| Edge | `send-study-reminders` | `v1.0` → **`v1.2`** | Deno Edge Function | Gửi VAPID Web Push (`self-test` với `EdgeRuntime.waitUntil`, `cron` với `x-cron-secret`). Đợt 0: từ chối cron khi thiếu `CRON_SECRET` (FR-79). `v1.2`: nội dung theo thẻ đến hạn và múi giờ (FR-70). |
+| 20 | `get_reminder_activity(p_user, p_tz, p_now)` | **`v1.2`** | SQL `service_role` | Đếm thẻ đến hạn/quá hạn và kiểm tra đã học hôm nay cho Edge Function `send-study-reminders` (FR-70). |
+| 21 | `scrub_client_text(p_text, p_max)` | **`v1.2`** | SQL helper | Lọc email/JWT/URL nhạy cảm và cắt độ dài trước khi lưu `client_errors` (FR-77). |
+| 22 | `send_tutor_nudge(p_code, p_user_id)` | **`v2.0`** | RPC `SECURITY DEFINER` | Chủ mã nhắc 1 học viên đang gửi tiến độ và bật `allow_tutor_nudges`; tối đa 1 lần/học viên/mã/ngày học theo múi giờ học viên (`search_path = ''`, FR-76). |
+| 23 | `set_tutor_nudges(p_code, p_allow)` | **`v2.0`** | RPC `SECURITY DEFINER` | Học viên bật/tắt `allow_tutor_nudges` cho lộ trình đã tham gia (`search_path = ''`, FR-76). |
+| Edge | `send-study-reminders` | `v1.0` → **`v2.0`** | Deno Edge Function | Gửi VAPID Web Push (`self-test` với `EdgeRuntime.waitUntil`, `cron` với `x-cron-secret`, v11). Đợt 0: bắt buộc `CRON_SECRET` (FR-79). `v1.2`: nội dung theo thẻ đến hạn và múi giờ (FR-70). `v2.0`: gửi Push nhắc từ gia sư (`tutor_nudges`, tối đa 1 thông báo/học viên, kiểm tra `allow_tutor_nudges`, FR-76). |
 | Edge | `delete-account` | **`v2.0`** | Deno Edge Function | Xóa tài khoản và dữ liệu bằng service role sau khi xác thực JWT của chính người dùng (FR-78). |
 
 ---
@@ -737,14 +754,14 @@ Prompt cho từng task nằm trong tệp `docs/Nihongo_AI_Prompts_v2.md` (lưu c
 | **FR-72** | Lộ trình tính ngược từ ngày thi (`examPlanner.ts`), gợi ý phút/ngày + E2E | T66 | Hoàn thành trên `develop` | [`8db3342`](https://github.com/Duy18ND/QuizApp_Japan/commit/8db334258081f1e2872d8d8f36ffd9fd0d54752a) |
 | **FR-73** | Thời lượng 45–120 phút/ngày chia nhiều phiên ngắn + khóa test 10/20/30p | T67 | Hoàn thành trên `develop` | [`f386bde`](https://github.com/Duy18ND/QuizApp_Japan/commit/f386bdec2496d1ae1132186b56a90b29c965475f), [`65eecd3`](https://github.com/Duy18ND/QuizApp_Japan/commit/65eecd38e85b8e910eea0f02766ef0d8b3b4a5c2), [`612326a`](https://github.com/Duy18ND/QuizApp_Japan/commit/612326a4c66015d9d038e66891d0d284bf28fa0f) |
 | **FR-74** | Thẻ tổng kết tuần vào Chủ nhật (`WeeklyRecapCard`) | T71 | Hoàn thành trên `develop` (nhắc push Chủ nhật để sau) | [`1a8a456`](https://github.com/Duy18ND/QuizApp_Japan/commit/1a8a45679f18dd85a907385a3442639413d55a93) |
-| **FR-75, FR-76** | Bảng "học đều" & nút nhắc học viên cho gia sư | T68, T69 | Chưa làm — chờ kết quả phỏng vấn `G1` (`T47`) | — |
+| **FR-75, FR-76** | Bảng "học đều" (`TutorRegularityTable`) & nút nhắc học viên (`tutor_nudges`, RLS, RPC, Push) | T68, T69 | Hoàn thành trên `develop`; SQL & Edge Function v11 đã áp dụng Supabase thật 17/12 (qua review chéo 2 chiều) | [`57092a5`](https://github.com/Duy18ND/QuizApp_Japan/commit/57092a5), [`8110ae8`](https://github.com/Duy18ND/QuizApp_Japan/commit/8110ae8) |
 | **FR-78, NFR-17** | Người dùng tự xóa tài khoản và toàn bộ dữ liệu (`delete-account` Edge Function + PGlite) | T70 | Đã deploy production + 4/4 smoke test; chờ xóa thử 1 tài khoản phụ | [`3b0fb96`](https://github.com/Duy18ND/QuizApp_Japan/commit/3b0fb9674596261a62b7f90f7111d42fccf229d8), [`7f1aeca`](https://github.com/Duy18ND/QuizApp_Japan/commit/7f1aeca6533316bb08783bd308d98f7c7e3e8dce), [`ddcca55`](https://github.com/Duy18ND/QuizApp_Japan/commit/ddcca55eac8c027cdd3e4f4a54969caa4df96061) |
 | **FR-80** | Viết E2E hành vi rồi tách `StageRoadmapPage.tsx` (`2.958` → `448` dòng, cả 19 tệp `< 450` dòng) | T74 | Hoàn thành trên `develop` (review chéo `Gemini 4 Carbon High`) | [`9a7953f`](https://github.com/Duy18ND/QuizApp_Japan/commit/9a7953f2a17cb406bcd6e5208de16e8e9905b0d0), [`5c87e56`](https://github.com/Duy18ND/QuizApp_Japan/commit/5c87e56106e6752f98699e79559492943994d38c) |
 | **FR-81** | Test lõi (`deviceSyncMerge`, JLPT 180, ngữ pháp), `npm audit`, Lighthouse CI + badge, E2E gia sư 2 trình duyệt | T43, T46, T72, T75 | Hoàn thành trên `develop` (`CI #50007261080` xanh 3/3) | [`0dfd26e`](https://github.com/Duy18ND/QuizApp_Japan/commit/0dfd26eacdc8d783e5e5ea3815632d6207e82372), [`8536b74`](https://github.com/Duy18ND/QuizApp_Japan/commit/8536b74d6e8611b60b839df9b3d91c3069ac5da4), [`f6c9b2a`](https://github.com/Duy18ND/QuizApp_Japan/commit/f6c9b2aa3089c5b8e7a4c0c364adc966f29716ae), [`f8d172d`](https://github.com/Duy18ND/QuizApp_Japan/commit/f8d172d4bc6810710628638058ca934436bf5c42), [`5465aee`](https://github.com/Duy18ND/QuizApp_Japan/commit/5465aeea348856a206cf99f7d6592bcaf9dcf78d), [`fc5c396`](https://github.com/Duy18ND/QuizApp_Japan/commit/fc5c396b3f8772028823bd1c331a6f1e4b67e59b) |
 
-Kiểm thử tại 17/12/2026 (`develop` `5c87e56`, `CI #50007261080` xanh 3/3): **`645` Vitest passed** (`39` tệp: `30` unit + `9` PGlite DB; `2` expected fail ở `conjugator.ts`), **`10` kịch bản E2E × 2 thiết bị (`20` lượt)**, **`1` luồng E2E gia sư 2 trình duyệt** (`playwright.tutor.config.ts`), **Lighthouse CI**, `npm run lint` (`0` lỗi/`0` cảnh báo trên `375` tệp) và `npx tsc -b` sạch.
+Kiểm thử tại 17/12/2026 (`develop`, sau hoàn thiện `T68`–`T69`): **`663` Vitest passed** (`41` tệp: `31` unit + `10` PGlite DB; `2` expected fail ở `conjugator.ts`), **`10` kịch bản E2E × 2 thiết bị (`20` lượt)**, **`1` luồng E2E gia sư 2 trình duyệt** (`playwright.tutor.config.ts`, phủ cả bảng học đều & nhắc học viên), **Lighthouse CI**, `npm run lint` (`0` lỗi/`0` cảnh báo trên `381` tệp) và `npx tsc -b` sạch.
 
-Còn lại ngoài code: `T47` (phỏng vấn `G1`/`G2` quyết định `T68`–`T69`), test tay xóa 1 tài khoản phụ (`T70`), kiểm thử thêm PWA/Push trên điện thoại thật HTTPS, quay video demo (`T58`/`T73`) và chốt tag phát hành `v2.0.0`.
+Còn lại ngoài code: thử tay 2 tài khoản cho nhắc học viên (`T69`), test tay xóa 1 tài khoản phụ (`T70`), kiểm thử thêm PWA/Push trên điện thoại thật HTTPS, quay video demo (`T58`/`T73`) và khảo sát người dùng `T47` (`G1`/`G2`).
 
 ---
 
@@ -775,13 +792,13 @@ Còn lại ngoài code: `T47` (phỏng vấn `G1`/`G2` quyết định `T68`–`
 | **RSK-11** | Google OAuth bị chặn trong WebView Zalo/Messenger; iOS ngắt Web Push | Trung bình | Hướng dẫn mở trình duyệt ngoài; `EdgeRuntime.waitUntil()`. |
 ### 10.3 Tiêu chí Nghiệm thu mỗi Bản phát hành (Definition of Done)
 **Áp dụng cho mọi bản (`v1.1`, `v1.2`, `v2.0`):**
-- [x] Các FR trong phạm vi bản (`v1.1`–`v1.2` trên `main`; `FR-72`, `FR-73`, `FR-74`, `FR-78`, `FR-80`, `FR-81` trên `develop`) đạt tiêu chí nghiệm thu; không hồi quy `FR-01` – `FR-58`. *(Riêng `FR-75`, `FR-76` giữ sau cổng `G1`.)*
-- [x] `npm run lint`, `npx tsc -b`, `npm test`, `npm run test:e2e` + `playwright.tutor.config.ts` + Lighthouse CI xanh trên GitHub Actions (`CI #50007261080`).
-- [x] Migration mới chạy 2 lần liên tiếp trên PGlite không lỗi; đã chạy và kiểm RLS lên Supabase thật (`15/12` & `17/12`).
-- [ ] Tôi tự dùng bản `v2.0` trên điện thoại và máy tính trước khi chốt release (và test tay xóa 1 tài khoản phụ `T70`).
-- [ ] Cập nhật `CHANGELOG.md`, README 3 ngôn ngữ *(đã xong bản `2.0.0` trên `develop`)*, file Excel, quay video demo và gắn tag `v2.0.0` trên `main`.
+- [x] Các FR trong phạm vi bản (`v1.1`–`v2.0` trên `main` `v2.0.0`; thêm `FR-75`, `FR-76` trên `develop`) đạt tiêu chí nghiệm thu; không hồi quy `FR-01` – `FR-58`.
+- [x] `npm run lint`, `npx tsc -b`, `npm test` (`41` tệp / `663` passed), `npm run test:e2e` (`20/20`) + `playwright.tutor.config.ts` (`1/1`) + Lighthouse CI xanh.
+- [x] Migration mới chạy 2 lần liên tiếp trên PGlite không lỗi; đã chạy và kiểm RLS lên Supabase thật (`15/12` & `17/12`, gồm cả `add_tutor_nudges.sql`).
+- [ ] Tôi tự dùng bản `v2.0` trên điện thoại và máy tính (thử 2 tài khoản nhắc học `T69` và test tay xóa 1 tài khoản phụ `T70`).
+- [x] Cập nhật `CHANGELOG.md`, README 3 ngôn ngữ, `SRS_Nihongo_App.md`/`.docx` (`v2.4`), file Excel; đã phát hành tag `v2.0.0` trên `main` (còn quay video demo).
 
 **Riêng từng bản:**
 - [x] `v1.1`: phiên 12 thẻ demo hoàn thành bằng bàn phím; học thử → tạo tài khoản không mất tiến độ; test 1.000 chuỗi lịch ôn xanh (`v1.2.0` đã phát hành).
 - [x] `v1.2`: tắt mạng vẫn ôn được và đồng bộ lại khi có mạng (`offline.spec.ts`); Web Push hiển thị đúng số thẻ qua Edge Function v10 *(còn kiểm thêm trên điện thoại thật HTTPS)*.
-- [ ] `v2.0`: xóa tài khoản không để lại dữ liệu *(đã qua PGlite + deploy `delete-account` + 4/4 smoke test, còn xóa thử 1 tài khoản phụ thật)*; Lighthouse CI chạy trong `ci.yml` *(xong)*; ≥ 90 test Vitest *(đạt `645` passed)*.
+- [ ] `v2.0`: xóa tài khoản không để lại dữ liệu *(đã qua PGlite + deploy `delete-account` + 4/4 smoke test, còn xóa thử 1 tài khoản phụ thật)*; Lighthouse CI chạy trong `ci.yml` *(xong)*; ≥ 90 test Vitest *(đạt `663` passed)*.
