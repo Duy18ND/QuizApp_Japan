@@ -11,6 +11,7 @@ import {
 import { findOwnShareCode, formatShortShareCode } from '../../services/sharedRoadmapService';
 import { buildXlsx, downloadBlob } from '../../utils/xlsxWriter';
 import { Badge, Button, Modal, Notice, Textarea, useToast } from '../ui';
+import { TutorRegularityTable } from './TutorRegularityTable';
 
 interface RoadmapMembersModalProps {
   planId: string;
@@ -197,6 +198,8 @@ export function RoadmapMembersModal({ planId, planName, userId, onClose }: Roadm
           </div>
 
           {view.members.length === 0 && <p className="text-sm text-muted">Chưa có học viên.</p>}
+
+          {view.members.length > 0 && <TutorRegularityTable members={view.members} />}
 
           {missed.length > 0 && (
             <section className="space-y-1.5 rounded-xl border border-line bg-surface-2/55 p-3">

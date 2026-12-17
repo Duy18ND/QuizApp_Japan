@@ -117,6 +117,7 @@ export function LearnerShareControl({ plan, userId }: LearnerShareControlProps) 
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
           <li>Tên hiển thị của bạn</li>
           <li>Màn đã học, số sao, số phút, ngày hoàn thành, điểm kiểm tra màn</li>
+          <li>Số ngày và số phút học trong 30 ngày gần nhất</li>
           <li>Điểm quiz, điểm Mini-game và câu sai của bài tự soạn trong lộ trình này</li>
         </ul>
       </Modal>

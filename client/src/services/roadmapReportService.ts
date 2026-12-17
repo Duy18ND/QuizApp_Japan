@@ -14,6 +14,7 @@ import {
   type LessonResult,
 } from './lessonResultService';
 import { isSupabaseAccountUuid } from './sessionScope';
+import { addDaysToDateKey, getLocalDateKey, loadOnlineTimeMap } from './notificationService';
 import {
   loadStageRoadmapState,
   STAGE_ROADMAP_SYNC_EVENT,
@@ -29,6 +30,9 @@ export const NOTE_MAX_LENGTH = 500;
 /** The server refuses reports over 64 KB, counted with its own slightly longer JSON text. */
 const MAX_REPORT_BYTES = 56_000;
 const STAGE_KEY_RE = /^(kana-)?s\d{1,3}$/;
+const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+export const STUDY_DAYS_WINDOW = 30;
+const MAX_DAILY_MINUTES = 24 * 60;
 
 export interface StageReport {
   date: string;
@@ -44,6 +48,8 @@ export interface LearnerReport {
   /** Keyed "s3" or "kana-s1". */
   stages: Record<string, StageReport>;
   lessons: Record<string, LessonResult>;
+  /** Study minutes per YYYY-MM-DD study day in the last 30 days (FR-75). */
+  studyDays?: Record<string, number>;
 }
 
 function lessonIdsOf(plan: CustomRoadmapConfig): Set<string> {
@@ -57,11 +63,21 @@ function lessonIdsOf(plan: CustomRoadmapConfig): Set<string> {
   return ids;
 }
 
+function trimStudyDays(raw: Record<string, number>, cutoffDate?: string): Record<string, number> {
+  const entries = Object.entries(raw)
+    .filter(([day, mins]) => DATE_KEY_RE.test(day) && Number.isFinite(mins) && mins >= 0 && (!cutoffDate || day >= cutoffDate))
+    .sort((a, b) => b[0].localeCompare(a[0]))
+    .slice(0, STUDY_DAYS_WINDOW);
+  return Object.fromEntries(entries);
+}
+
 export function buildLearnerReport(
   plan: CustomRoadmapConfig,
   state: UserStageRoadmapState,
   tests: Record<string, StageBossRecord>,
   results: Record<string, LessonResult>,
+  onlineSecondsByDate?: Readonly<Record<string, number>>,
+  todayKey?: string,
 ): LearnerReport {
   const prefix = `custom-${plan.id}-${plan.level.toLowerCase()}-${plan.textbookId}-`;
   const stages: Record<string, StageReport> = {};
@@ -78,11 +94,29 @@ export function buildLearnerReport(
     };
   }
   const ids = lessonIdsOf(plan);
+  const lessons = Object.fromEntries(Object.entries(results).filter(([id]) => ids.has(lessonIdOfResult(id))));
+
+  const rawStudyDays: Record<string, number> = {};
+  const cutoff = todayKey ? addDaysToDateKey(todayKey, -(STUDY_DAYS_WINDOW - 1)) : undefined;
+  if (onlineSecondsByDate) {
+    for (const [day, seconds] of Object.entries(onlineSecondsByDate)) {
+      if (!DATE_KEY_RE.test(day) || (cutoff && day < cutoff) || (todayKey && day > todayKey)) continue;
+      const mins = wholeNumber(seconds / 60, MAX_DAILY_MINUTES);
+      if (mins > 0) rawStudyDays[day] = mins;
+    }
+  }
+  for (const stage of Object.values(stages)) {
+    if (!DATE_KEY_RE.test(stage.date) || (cutoff && stage.date < cutoff) || (todayKey && stage.date > todayKey)) continue;
+    rawStudyDays[stage.date] = Math.max(rawStudyDays[stage.date] ?? 0, wholeNumber(stage.minutes, MAX_DAILY_MINUTES));
+  }
+  const studyDays = trimStudyDays(rawStudyDays, cutoff);
+
   return {
     v: 1,
     total: plan.totalStages,
     stages,
-    lessons: Object.fromEntries(Object.entries(results).filter(([id]) => ids.has(lessonIdOfResult(id)))),
+    lessons,
+    ...(Object.keys(studyDays).length > 0 ? { studyDays } : {}),
   };
 }
 
@@ -111,7 +145,21 @@ export function sanitizeReport(raw: unknown): LearnerReport {
       };
     }
   }
-  return { v: 1, total: wholeNumber(r.total, 100), stages, lessons: sanitizeLessonResults(r.lessons) };
+  const studyDaysRaw: Record<string, number> = {};
+  if (r.studyDays && typeof r.studyDays === 'object' && !Array.isArray(r.studyDays)) {
+    for (const [day, value] of Object.entries(r.studyDays)) {
+      if (!DATE_KEY_RE.test(day)) continue;
+      studyDaysRaw[day] = wholeNumber(value, MAX_DAILY_MINUTES);
+    }
+  }
+  const studyDays = trimStudyDays(studyDaysRaw);
+  return {
+    v: 1,
+    total: wholeNumber(r.total, 100),
+    stages,
+    lessons: sanitizeLessonResults(r.lessons),
+    ...(Object.keys(studyDays).length > 0 ? { studyDays } : {}),
+  };
 }
 
 /** Drops missed questions first, then the oldest lessons, until the server will accept it. */
@@ -146,12 +194,30 @@ export function mergeReports(remote: LearnerReport, local: LearnerReport): Learn
   for (const [key, stage] of Object.entries(local.stages)) {
     stages[key] = { ...stages[key], ...stage };
   }
-  return fitReport({ v: 1, total: local.total, stages, lessons });
+  const mergedDays: Record<string, number> = { ...(remote.studyDays ?? {}) };
+  for (const [day, minutes] of Object.entries(local.studyDays ?? {})) {
+    mergedDays[day] = Math.max(mergedDays[day] ?? 0, minutes);
+  }
+  const studyDays = trimStudyDays(mergedDays);
+  return fitReport({
+    v: 1,
+    total: local.total,
+    stages,
+    lessons,
+    ...(Object.keys(studyDays).length > 0 ? { studyDays } : {}),
+  });
 }
 
 function localReport(userId: string, plan: CustomRoadmapConfig, state: UserStageRoadmapState): LearnerReport {
   // through sanitizeReport so it compares equal to the copy read back from the server
-  const report = buildLearnerReport(plan, state, loadPassedBossStages(userId), loadLessonResults(userId));
+  const report = buildLearnerReport(
+    plan,
+    state,
+    loadPassedBossStages(userId),
+    loadLessonResults(userId),
+    loadOnlineTimeMap(userId),
+    getLocalDateKey(),
+  );
   return fitReport(sanitizeReport(report));
 }
 

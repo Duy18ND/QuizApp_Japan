@@ -148,6 +148,57 @@ describe('report size', () => {
   it('leaves a small report untouched', () => {
     expect(fitReport(report)).toBe(report);
   });
+
+  it('keeps 30-day studyDays and stays under 64 KB even with 200 large lessons', () => {
+    const onlineSeconds = Object.fromEntries(
+      Array.from({ length: 45 }, (_, i) => {
+        const d = new Date(Date.UTC(2026, 11, 17 - i)).toISOString().slice(0, 10);
+        return [d, (i + 1) * 600];
+      }),
+    );
+    const built = buildLearnerReport(
+      plan,
+      { completedStages: {} } as unknown as RoadmapState,
+      {},
+      {},
+      onlineSeconds,
+      '2026-12-17',
+    );
+    expect(Object.keys(built.studyDays ?? {})).toHaveLength(30);
+    expect(built.studyDays?.['2026-12-17']).toBe(10);
+    expect(built.studyDays?.['2026-11-17']).toBeUndefined();
+
+    const full = {
+      ...built,
+      lessons: Object.fromEntries(
+        Array.from({ length: 200 }, (_, i) => [
+          'id' + i,
+          { title: 'あ'.repeat(120), total: 100, correct: 1, best: 1, tries: 1, at: i, wrong: Array(20).fill('あ'.repeat(120)) },
+        ]),
+      ),
+    } as unknown as Parameters<typeof fitReport>[0];
+    const fit = fitReport(full);
+    const json = JSON.stringify(fit);
+    const stored = Buffer.byteLength(json) + (json.match(/[:,]/g) ?? []).length;
+    expect(stored).toBeLessThanOrEqual(65536);
+    expect(Object.keys(fit.studyDays ?? {})).toHaveLength(30);
+  });
+
+  it('sanitizes and merges studyDays across two devices keeping max minutes and 30 newest days', () => {
+    const clean = sanitizeReport({
+      total: 10,
+      stages: {},
+      lessons: {},
+      studyDays: { '2026-12-17': 25, bad: 10, '2026-12-16': 99999 },
+    });
+    expect(clean.studyDays).toEqual({ '2026-12-17': 25, '2026-12-16': 1440 });
+
+    const merged = mergeReports(
+      sanitizeReport({ total: 10, stages: {}, lessons: {}, studyDays: { '2026-12-17': 10, '2026-12-15': 30 } }),
+      sanitizeReport({ total: 10, stages: {}, lessons: {}, studyDays: { '2026-12-17': 22, '2026-12-16': 15 } }),
+    );
+    expect(merged.studyDays).toEqual({ '2026-12-17': 22, '2026-12-16': 15, '2026-12-15': 30 });
+  });
 });
 
 describe('saving lesson results', () => {

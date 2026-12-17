@@ -131,6 +131,8 @@ test('luồng gia sư ↔ học viên: tạo lộ trình + bài tự soạn, chi
     const membersModal = openDialog(tutorPage, 'Học viên: Lớp N5 Gia sư');
     await expect(membersModal).toBeVisible();
     await expect(membersModal.getByText('1 học viên')).toBeVisible();
+    await expect(membersModal.getByRole('heading', { name: 'Mức độ học đều' })).toBeVisible();
+    await expect(membersModal.getByRole('button', { name: /Chưa học ≥ 3 ngày/ })).toBeVisible();
 
     const learnerSummary = membersModal.locator('summary', { hasText: LEARNER_USER.displayName });
     await expect(learnerSummary).toBeVisible();
