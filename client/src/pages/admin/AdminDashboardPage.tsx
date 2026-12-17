@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import {
   BookMarked,
   BookOpen,
+  Bug,
   Crown,
   Database,
   FileText,
@@ -19,6 +20,7 @@ import {
   type CmsSnapshot,
 } from '../../services/adminCmsService';
 import { refreshCurriculumFromCloud } from '../../services/curriculumStore';
+import { ensureJlptDatasetLoaded } from '../../services/jlptDatasetLoader';
 import {
   fetchSupabaseProfilesCount,
   fetchSupabaseTableCounts,
@@ -27,6 +29,7 @@ import {
 import { supabase } from '../../services/supabaseClient';
 import { cn } from '../../lib/cn';
 import type { JLPTLevel } from '../../types/quiz';
+import { AdminClientErrors } from './AdminClientErrors';
 import { AdminGrammarManager } from './AdminGrammarManager';
 import { AdminJlptManager } from './AdminJlptManager';
 import { AdminKanjiManager } from './AdminKanjiManager';
@@ -42,7 +45,8 @@ export type AdminModuleTab =
   | 'grammar_rules'
   | 'jlpt_questions'
   | 'migration'
-  | 'users_audit';
+  | 'users_audit'
+  | 'client_errors';
 
 interface AdminDashboardPageProps {
   defaultTab?: AdminModuleTab;
@@ -66,6 +70,9 @@ export function AdminDashboardPage({ defaultTab = 'units' }: AdminDashboardPageP
   const refreshAll = useCallback(async () => {
     setLoading(true);
     try {
+      await ensureJlptDatasetLoaded().catch((error) => {
+        console.warn('Không tải được gói JLPT tĩnh cho Admin:', error);
+      });
       const [cms, countsRes, profCount] = await Promise.all([
         loadCmsSnapshot(),
         fetchSupabaseTableCounts(),
@@ -84,11 +91,18 @@ export function AdminDashboardPage({ defaultTab = 'units' }: AdminDashboardPageP
 
   useEffect(() => {
     let cancelled = false;
-    void Promise.all([
-      loadCmsSnapshot(),
-      fetchSupabaseTableCounts(),
-      fetchSupabaseProfilesCount(),
-    ]).then(([cms, countsRes, profCount]) => {
+    void ensureJlptDatasetLoaded()
+      .catch((error) => {
+        console.warn('Không tải được gói JLPT tĩnh cho Admin:', error);
+      })
+      .then(() =>
+        Promise.all([
+          loadCmsSnapshot(),
+          fetchSupabaseTableCounts(),
+          fetchSupabaseProfilesCount(),
+        ]),
+      )
+      .then(([cms, countsRes, profCount]) => {
       if (cancelled) return;
       setSnapshot(cms);
       if (countsRes.ok) {
@@ -166,6 +180,12 @@ export function AdminDashboardPage({ defaultTab = 'units' }: AdminDashboardPageP
       ) : (
         <History className="h-4 w-4 shrink-0" />
       ),
+    },
+    {
+      id: 'client_errors',
+      label: 'Lỗi từ người dùng',
+      shortLabel: 'Lỗi app',
+      icon: <Bug className="h-4 w-4 shrink-0" />,
     },
   ];
 
@@ -348,6 +368,8 @@ export function AdminDashboardPage({ defaultTab = 'units' }: AdminDashboardPageP
           )}
 
           {activeTab === 'users_audit' && <AdminUsersAuditManager actor={actor} />}
+
+          {activeTab === 'client_errors' && <AdminClientErrors />}
         </section>
       </div>
     </PageContainer>

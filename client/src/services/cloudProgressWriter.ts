@@ -13,6 +13,7 @@ import type { GrammarMistake, GrammarProgress, PracticeType } from '../types/gra
 import type { UserProgress } from '../types/quiz';
 import { isSupabaseAccountUuid } from './sessionScope';
 import { supabase } from './supabaseClient';
+import { dropPendingCloudWrites, runCloudWrite } from './supabaseResult';
 
 export interface KanjiProgressEntry {
   kanjiId: string;
@@ -124,9 +125,10 @@ export async function writeMistakeResolutionsDirectToSupabase(
   userId: string,
   resolutions: AttemptMistakeResolutions,
 ): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(userId)) return;
-  try {
-    await supabase.from('user_progress').upsert(
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(userId)) return;
+  await runCloudWrite('mistake resolutions', () =>
+    sb.from('user_progress').upsert(
       {
         user_id: userId,
         item_type: 'mistake',
@@ -143,10 +145,9 @@ export async function writeMistakeResolutionsDirectToSupabase(
         updated_at: new Date().toISOString(),
       },
       { onConflict: 'user_id,item_type,item_id' },
-    );
-  } catch (err) {
-    console.warn('Could not persist mistake resolutions to Supabase:', err);
-  }
+    ),
+    { key: `${userId}|resolutions` },
+  );
 }
 
 export function getInMemoryQuizHistory(uid: string): QuizHistoryAttemptEntry[] {
@@ -177,7 +178,8 @@ export async function writeOnlineTimeDirectToSupabase(
   userId: string,
   onlineMap: Record<string, number>,
 ): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(userId)) return;
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(userId)) return;
   const trimmedEntries = Object.entries(onlineMap)
     .filter(([, secs]) => typeof secs === 'number' && Number.isFinite(secs) && secs > 0)
     .sort(([a], [b]) => a.localeCompare(b))
@@ -192,8 +194,8 @@ export async function writeOnlineTimeDirectToSupabase(
     totalSeconds += clean;
   }
 
-  try {
-    await supabase.from('user_progress').upsert(
+  await runCloudWrite('online study time', () =>
+    sb.from('user_progress').upsert(
       {
         user_id: userId,
         item_type: 'mistake',
@@ -207,10 +209,10 @@ export async function writeOnlineTimeDirectToSupabase(
         updated_at: new Date().toISOString(),
       },
       { onConflict: 'user_id,item_type,item_id' },
-    );
-  } catch (err) {
-    console.warn('Could not persist online study time to Supabase:', err);
-  }
+    ),
+    // Ghi nền theo chu kỳ, lần sau sẽ gửi lại tổng mới: không cần làm phiền người dùng
+    { key: `${userId}|online-time`, notify: false },
+  );
 }
 
 export function getInMemoryCustomStudio(uid: string): Record<string, unknown> | null {
@@ -225,9 +227,10 @@ export async function writeCustomStudioDirectToSupabase(
   userId: string,
   studioPayload: Record<string, unknown>,
 ): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(userId)) return;
-  try {
-    await supabase.from('user_progress').upsert(
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(userId)) return;
+  await runCloudWrite('custom studio', () =>
+    sb.from('user_progress').upsert(
       {
         user_id: userId,
         item_type: 'mistake',
@@ -241,13 +244,13 @@ export async function writeCustomStudioDirectToSupabase(
         updated_at: new Date().toISOString(),
       },
       { onConflict: 'user_id,item_type,item_id' },
-    );
-  } catch (err) {
-    console.warn('Could not persist custom studio to Supabase:', err);
-  }
+    ),
+    { key: `${userId}|studio` },
+  );
 }
 
 export function clearInMemoryAccountData(uid?: string | null): void {
+  dropPendingCloudWrites(uid ? `${uid}|` : '');
   if (uid) {
     ramVocabProgress.delete(uid);
     ramKanjiState.delete(uid);
@@ -398,34 +401,38 @@ export async function writeVocabItemDirectToSupabase(
   starred: boolean,
   wrongCount: number,
 ): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(uid)) return;
-  try {
-    if (!starred && wrongCount <= 0) {
-      await supabase
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(uid)) return;
+  const key = `${uid}|vocab:${wordId}`;
+  if (!starred && wrongCount <= 0) {
+    await runCloudWrite('vocab delete', () =>
+      sb
         .from('user_progress')
         .delete()
         .eq('user_id', uid)
         .eq('item_type', 'vocab')
-        .eq('item_id', String(wordId));
-      return;
-    }
-    await supabase
+        .eq('item_id', String(wordId)),
+      { key },
+    );
+    return;
+  }
+  await runCloudWrite('vocab progress', () =>
+    sb
       .from('user_progress')
       .upsert(buildVocabCloudRow(uid, wordId, starred, wrongCount), {
         onConflict: 'user_id,item_type,item_id',
-      });
-  } catch (err) {
-    console.warn('Direct vocab progress write failed:', err);
-  }
+      }),
+    { key },
+  );
 }
 
 export async function deleteAllVocabDirectFromSupabase(uid: string): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(uid)) return;
-  try {
-    await supabase.from('user_progress').delete().eq('user_id', uid).eq('item_type', 'vocab');
-  } catch (err) {
-    console.warn('Direct vocab progress reset failed:', err);
-  }
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(uid)) return;
+  dropPendingCloudWrites(`${uid}|vocab:`);
+  await runCloudWrite('vocab reset', () =>
+    sb.from('user_progress').delete().eq('user_id', uid).eq('item_type', 'vocab'),
+  );
 }
 
 export async function writeKanjiItemDirectToSupabase(
@@ -433,25 +440,25 @@ export async function writeKanjiItemDirectToSupabase(
   kanjiId: string,
   entry: KanjiProgressEntry,
 ): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(uid)) return;
-  try {
-    await supabase
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(uid)) return;
+  await runCloudWrite('kanji progress', () =>
+    sb
       .from('user_progress')
       .upsert(buildKanjiCloudRow(uid, kanjiId, entry), {
         onConflict: 'user_id,item_type,item_id',
-      });
-  } catch (err) {
-    console.warn('Direct kanji progress write failed:', err);
-  }
+      }),
+    { key: `${uid}|kanji:${kanjiId}` },
+  );
 }
 
 export async function deleteAllKanjiDirectFromSupabase(uid: string): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(uid)) return;
-  try {
-    await supabase.from('user_progress').delete().eq('user_id', uid).eq('item_type', 'kanji');
-  } catch (err) {
-    console.warn('Direct kanji progress reset failed:', err);
-  }
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(uid)) return;
+  dropPendingCloudWrites(`${uid}|kanji:`);
+  await runCloudWrite('kanji reset', () =>
+    sb.from('user_progress').delete().eq('user_id', uid).eq('item_type', 'kanji'),
+  );
 }
 
 export async function writeGrammarItemDirectToSupabase(
@@ -459,41 +466,41 @@ export async function writeGrammarItemDirectToSupabase(
   grammarId: string,
   rec: GrammarProgress,
 ): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(uid)) return;
-  try {
-    await supabase
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(uid)) return;
+  await runCloudWrite('grammar progress', () =>
+    sb
       .from('user_progress')
       .upsert(buildGrammarCloudRow(uid, grammarId, rec), {
         onConflict: 'user_id,item_type,item_id',
-      });
-  } catch (err) {
-    console.warn('Direct grammar progress write failed:', err);
-  }
+      }),
+    { key: `${uid}|grammar:${grammarId}` },
+  );
 }
 
 export async function deleteAllGrammarDirectFromSupabase(uid: string): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(uid)) return;
-  try {
-    await supabase.from('user_progress').delete().eq('user_id', uid).eq('item_type', 'grammar');
-  } catch (err) {
-    console.warn('Direct grammar progress reset failed:', err);
-  }
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(uid)) return;
+  dropPendingCloudWrites(`${uid}|grammar:`);
+  await runCloudWrite('grammar reset', () =>
+    sb.from('user_progress').delete().eq('user_id', uid).eq('item_type', 'grammar'),
+  );
 }
 
 export async function writeMistakeItemDirectToSupabase(
   uid: string,
   mistake: GrammarMistake,
 ): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(uid)) return;
-  try {
-    await supabase
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(uid)) return;
+  await runCloudWrite('mistake save', () =>
+    sb
       .from('user_progress')
       .upsert(buildMistakeCloudRow(uid, mistake), {
         onConflict: 'user_id,item_type,item_id',
-      });
-  } catch (err) {
-    console.warn('Direct mistake write failed:', err);
-  }
+      }),
+    { key: `${uid}|mistake:${mistake.grammarId}::${mistake.questionId.trim().replace(/-\d{10,}$/, '')}` },
+  );
 }
 
 export async function deleteMistakeItemDirectFromSupabase(
@@ -501,41 +508,43 @@ export async function deleteMistakeItemDirectFromSupabase(
   grammarId: string,
   questionId: string,
 ): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(uid)) return;
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(uid)) return;
   const normalizedQid = questionId.trim().replace(/-\d{10,}$/, '');
-  try {
-    await supabase
+  await runCloudWrite('mistake delete', () =>
+    sb
       .from('user_progress')
       .delete()
       .eq('user_id', uid)
       .eq('item_type', 'mistake')
-      .eq('item_id', `${grammarId}::${normalizedQid}`);
-  } catch (err) {
-    console.warn('Direct mistake delete failed:', err);
-  }
+      .eq('item_id', `${grammarId}::${normalizedQid}`),
+    { key: `${uid}|mistake:${grammarId}::${normalizedQid}` },
+  );
 }
 
 export async function deleteMistakesByGrammarDirectFromSupabase(
   uid: string,
   grammarId: string,
 ): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(uid)) return;
-  try {
-    await supabase
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(uid)) return;
+  dropPendingCloudWrites(`${uid}|mistake:${grammarId}::`);
+  await runCloudWrite('mistake group delete', () =>
+    sb
       .from('user_progress')
       .delete()
       .eq('user_id', uid)
       .eq('item_type', 'mistake')
-      .like('item_id', `${grammarId}::%`);
-  } catch (err) {
-    console.warn('Direct mistake group delete failed:', err);
-  }
+      .like('item_id', `${grammarId}::%`),
+  );
 }
 
 export async function deleteAllMistakesDirectFromSupabase(uid: string): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(uid)) return;
-  try {
-    await supabase
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(uid)) return;
+  dropPendingCloudWrites(`${uid}|mistake:`);
+  await runCloudWrite('mistakes reset', () =>
+    sb
       .from('user_progress')
       .delete()
       .eq('user_id', uid)
@@ -545,10 +554,8 @@ export async function deleteAllMistakesDirectFromSupabase(uid: string): Promise<
       .neq('item_id', USER_CUSTOM_STUDIO_ITEM_ID)
       .neq('item_id', MINIGAME_PROFILE_ITEM_ID)
       .neq('item_id', JLPT_PROGRESS_ITEM_ID)
-      .neq('item_id', JLPT_EXAM_RESULTS_ITEM_ID);
-  } catch (err) {
-    console.warn('Direct mistakes reset failed:', err);
-  }
+      .neq('item_id', JLPT_EXAM_RESULTS_ITEM_ID),
+  );
 }
 
 export async function bulkUpsertProgressDirectToSupabase(
@@ -565,15 +572,13 @@ export async function bulkUpsertProgressDirectToSupabase(
 }
 
 export async function deleteAllAccountProgressDirectFromSupabase(uid: string): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(uid)) return;
-  try {
-    await Promise.all([
-      supabase.from('user_progress').delete().eq('user_id', uid),
-      supabase.from('quiz_attempts').delete().eq('user_id', uid),
-    ]);
-  } catch (err) {
-    console.warn('Direct full cloud reset failed:', err);
-  }
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(uid)) return;
+  dropPendingCloudWrites(`${uid}|`);
+  await Promise.all([
+    runCloudWrite('progress reset', () => sb.from('user_progress').delete().eq('user_id', uid)),
+    runCloudWrite('quiz history reset', () => sb.from('quiz_attempts').delete().eq('user_id', uid)),
+  ]);
 }
 
 export type GrammarPracticeKey = PracticeType;

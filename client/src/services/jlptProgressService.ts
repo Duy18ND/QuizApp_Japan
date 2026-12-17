@@ -9,6 +9,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { JLPT_PROGRESS_ITEM_ID } from './cloudProgressWriter';
 import { isSupabaseAccountUuid } from './sessionScope';
 import { supabase } from './supabaseClient';
+import { runCloudWrite } from './supabaseResult';
 
 export type JlptDoneKind = 'reading' | 'listening';
 
@@ -80,10 +81,10 @@ function schedulePersist(userId: string): void {
     setTimeout(() => {
       persistTimers.delete(userId);
       const state = cache.get(userId);
-      if (!state || !supabase) return;
-      void supabase
-        .from('user_progress')
-        .upsert(
+      const sb = supabase;
+      if (!state || !sb) return;
+      void runCloudWrite('reading/listening progress', () =>
+        sb.from('user_progress').upsert(
           {
             user_id: userId,
             item_type: 'mistake',
@@ -97,10 +98,9 @@ function schedulePersist(userId: string): void {
             updated_at: new Date().toISOString(),
           },
           { onConflict: 'user_id,item_type,item_id' },
-        )
-        .then(({ error }) => {
-          if (error) console.warn('Could not save reading/listening progress:', error.message);
-        });
+        ),
+        { key: `${userId}|jlpt-progress` },
+      );
     }, 500),
   );
 }

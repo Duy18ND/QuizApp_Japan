@@ -48,11 +48,16 @@
   --primary-fg: #0369A1;
   --focus-ring: #0284C7;
 
-  /* Sheer Porcelain Glass Surfaces (No Blur — shows background scenery clearly through cards, nav & toggle) */
-  --glass: rgba(255, 255, 255, 0.84);
-  --glass-hover: rgba(255, 255, 255, 0.94);
-  --glass-soft: rgba(248, 252, 255, 0.62);
-  --glass-header: rgba(255, 255, 255, 0.78);
+  /* Living Ukiyo-e Porcelain Glass Surfaces (optical translucency with crisp top highlight) */
+  --glass: rgba(255, 255, 255, 0.86);
+  --glass-hover: rgba(255, 255, 255, 0.95);
+  --glass-soft: rgba(248, 252, 255, 0.72);
+  --glass-header: rgba(255, 255, 255, 0.82);
+  --glass-pill: rgba(255, 255, 255, 0.88);
+  --glass-veil: rgba(242, 249, 255, 0.74);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --scene-top-scrim: linear-gradient(180deg, rgba(242, 249, 255, 0.62) 0%, rgba(242, 249, 255, 0.18) 58%, rgba(242, 249, 255, 0) 100%);
+  --scene-ambient-glow: radial-gradient(65% 45% at 72% 14%, rgba(253, 164, 175, 0.14) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 100%);
 
   /* Japanese Decorative Accents */
   --sakura: #EC4899;
@@ -80,10 +85,11 @@
   --danger-soft: rgba(239, 68, 68, 0.10);
   --danger-line: rgba(239, 68, 68, 0.28);
 
-  /* Overlay + elevation (Clean hairline elevation without muddy drop shadows) */
+  /* Overlay + elevation (Clean optical highlight without muddy drop shadows) */
   --scrim: rgb(12 35 64 / 0.45);
-  --elev-card: none;
-  --elev-pop: 0 10px 24px -12px rgb(12 52 92 / 0.16);
+  --elev-card: 0 1px 2px rgb(12 35 64 / 0.05), var(--glass-highlight);
+  --elev-card-hover: 0 10px 26px -14px rgb(2 132 199 / 0.24), var(--glass-highlight);
+  --elev-pop: 0 10px 24px -12px rgb(12 52 92 / 0.18);
 }
 
 .dark {
@@ -114,11 +120,16 @@
   --primary-fg: #7DD3FC;
   --focus-ring: #38BDF8;
 
-  /* Sheer Smoked Midnight Glass (No Blur — reveals Fuji snow, pagoda & sakura through cards & nav) */
+  /* Living Ukiyo-e Midnight Glass (translucent sapphire with luminous top edge) */
   --glass: rgba(10, 30, 58, 0.86);
   --glass-hover: rgba(14, 40, 74, 0.94);
-  --glass-soft: rgba(8, 24, 48, 0.62);
-  --glass-header: rgba(5, 16, 36, 0.80);
+  --glass-soft: rgba(8, 24, 48, 0.70);
+  --glass-header: rgba(5, 16, 36, 0.82);
+  --glass-pill: rgba(9, 27, 54, 0.86);
+  --glass-veil: rgba(7, 27, 47, 0.76);
+  --glass-highlight: inset 0 1px 0 rgba(148, 212, 255, 0.14);
+  --scene-top-scrim: linear-gradient(180deg, rgba(7, 27, 47, 0.62) 0%, rgba(7, 27, 47, 0.22) 58%, rgba(7, 27, 47, 0) 100%);
+  --scene-ambient-glow: radial-gradient(60% 45% at 76% 18%, rgba(253, 224, 71, 0.09) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 100%);
 
   /* Japanese Decorative Accents */
   --sakura: #FB7185;
@@ -147,7 +158,8 @@
   --danger-line: rgba(251, 113, 133, 0.36);
 
   --scrim: rgb(4 15 28 / 0.68);
-  --elev-card: none;
+  --elev-card: var(--glass-highlight);
+  --elev-card-hover: 0 12px 28px -16px rgb(56 189 248 / 0.28), var(--glass-highlight);
   --elev-pop: 0 0 0 1px rgb(56 189 248 / 0.28);
 }
 
@@ -182,6 +194,8 @@
   --color-glass-hover: var(--glass-hover);
   --color-glass-soft: var(--glass-soft);
   --color-glass-header: var(--glass-header);
+  --color-glass-pill: var(--glass-pill);
+  --color-glass-veil: var(--glass-veil);
 
   --color-sakura: var(--sakura);
   --color-sakura-soft: var(--sakura-soft);
@@ -216,6 +230,7 @@
 
   /* Elevation */
   --shadow-card: var(--elev-card);
+  --shadow-card-hover: var(--elev-card-hover);
   --shadow-pop: var(--elev-pop);
 
   /* Motion */
@@ -350,14 +365,33 @@
     opacity: 0.4;
   }
 }
-@keyframes waterShimmer {
+@keyframes sceneBreathe {
   0% {
-    transform: translate3d(-18px, 0, 0) scaleX(0.96);
-    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-0.6%, -0.4%, 0) scale(1.032);
   }
   100% {
-    transform: translate3d(18px, 0, 0) scaleX(1.04);
-    opacity: 0.7;
+    transform: translate3d(0.4%, 0.2%, 0) scale(1.018);
+  }
+}
+@keyframes ambientPulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 @keyframes clickRipple {
@@ -614,6 +648,59 @@
   .bg-landscape-responsive {
     object-fit: cover;
     object-position: center center;
+  }
+  .animate-scene-breathe {
+    animation: sceneBreathe 28s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .scene-top-scrim {
+    background: var(--scene-top-scrim);
+  }
+  .scene-ambient-glow {
+    background: var(--scene-ambient-glow);
+    animation: ambientPulse 10s ease-in-out infinite;
+  }
+  /* Pause all decorative backdrop animations when user is in Focus (study/quiz/SRS) mode */
+  .scene-paused .animate-scene-breathe,
+  .scene-paused .scene-ambient-glow,
+  .scene-paused .animate-sakura-3d,
+  .scene-paused .animate-sun-pulse,
+  .scene-paused .animate-star-twinkle,
+  .scene-paused .animate-firefly {
+    animation-play-state: paused;
+  }
+  /* Staggered entrance capped cleanly within <= 200ms motion budget */
+  .animate-stage-enter {
+    animation: stageEnter 190ms var(--ease-out-soft) both;
+    animation-delay: calc(var(--stagger-i, 0) * 32ms);
+  }
+  /* Touch-safe interactive card lift (pointer-fine only so touch devices never get stuck hover) */
+  .card-interactive {
+    transition: border-color 150ms var(--ease-out-soft), background-color 150ms var(--ease-out-soft), transform 160ms var(--ease-out-soft), box-shadow 180ms var(--ease-out-soft);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-interactive:hover {
+      transform: translate3d(0, -2px, 0);
+      border-color: var(--primary);
+      background-color: var(--glass-hover);
+      box-shadow: var(--elev-card-hover);
+    }
+    .card-interactive:hover .card-glyph-badge {
+      transform: scale(1.06);
+    }
+    .card-interactive:hover .card-arrow-cue {
+      transform: translate3d(2px, 0, 0);
+      opacity: 1;
+    }
+  }
+  .card-interactive:active {
+    transform: scale(0.985);
+  }
+  .card-glyph-badge {
+    transition: transform 160ms var(--ease-out-soft), background-color 150ms ease;
+  }
+  .card-arrow-cue {
+    transition: transform 160ms var(--ease-out-soft), opacity 150ms ease;
   }
   .sakura-ball-draggable {
     touch-action: none;

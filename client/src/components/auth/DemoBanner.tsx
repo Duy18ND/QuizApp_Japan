@@ -1,11 +1,14 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/auth-context';
+import { snapshotDemoProgress } from '../../services/demoCarryOver';
 
 export function DemoBanner() {
   const { signOut } = useAuth();
   const navigate = useNavigate();
 
   const handleCreateAccount = async () => {
+    // Phải lưu trước signOut: kho thẻ ôn của dùng thử chỉ nằm trong bộ nhớ và mất khi thoát
+    await snapshotDemoProgress();
     await signOut();
     navigate('/register');
   };

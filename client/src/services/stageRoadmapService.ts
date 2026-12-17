@@ -9,7 +9,6 @@ import {
 import { getListeningSituation, getReadingSituation, SITUATION_TAGS } from '../data/jlpt/situationPackUtils';
 import {
   addDaysToDateKey,
-  DEFAULT_TIMEZONE,
   getLocalDateKey,
   getNowInTimezone,
   getWeekdayForDateKey,
@@ -2607,7 +2606,8 @@ export async function completeStageAndUnlockNext(options: {
 
   const saved = saveStageRoadmapState(nextState, userId);
   if (userId) {
-    await recordStudyCompletion(todayKey, userId);
+    // Chuỗi tính theo ngày học (đổi lúc 04:00), khác `completedDate` theo lịch của lộ trình
+    await recordStudyCompletion(undefined, userId);
   }
   return saved;
 }
@@ -2663,7 +2663,7 @@ export function isDailyEnforcementPending(
   repeatIntervalMinutes: RepeatMinutesOption;
 } {
   const settings = getEffectiveReminderSettings(state);
-  const nowParts = getNowInTimezone(now, DEFAULT_TIMEZONE);
+  const nowParts = getNowInTimezone(now);
   const targetSeconds = settings.dailyMinutesTarget * 60;
   const remainingSeconds = Math.max(0, targetSeconds - todayOnlineSeconds);
   const completedToday =

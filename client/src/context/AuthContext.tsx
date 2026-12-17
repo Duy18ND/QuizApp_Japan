@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef } from 'react';
+import { KeepDemoProgressDialog } from '../components/auth/KeepDemoProgressDialog';
 import { broadcastUserProgressReset } from '../hooks/useUserProgress';
 import { clearInMemoryAccountData } from '../services/cloudProgressWriter';
 import { clearLastPracticeTarget } from '../services/lastPracticeService';
@@ -64,6 +65,7 @@ import {
   type AuthActionResult,
   type AuthContextValue,
 } from './auth-context';
+import { recordDemoStart } from '../services/communityReviewService';
 
 const LEGACY_QUICK_TEST_STORAGE_KEY = 'nihongo_quick_test_user_v1';
 /** Per tab: a reload keeps the try-out session, closing the tab ends it. */
@@ -692,6 +694,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     purgeDemoStorage();
     setDemoSessionActive(true);
     applyAuthenticatedSession(buildDemoUser(), 'guest');
+    void recordDemoStart();
   }, [applyAuthenticatedSession]);
 
   const signOut = useCallback(async () => {
@@ -752,5 +755,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     startDemo,
   };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+      <KeepDemoProgressDialog />
+    </AuthContext.Provider>
+  );
 };

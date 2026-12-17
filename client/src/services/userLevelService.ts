@@ -6,6 +6,7 @@ import {
   savePreferredVocabLevel,
   savePreferredVocabTextbookId,
 } from '../data/vocabTextbookMeta';
+import { runCloudWrite } from './supabaseResult';
 
 export type StudyLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 
@@ -224,24 +225,18 @@ export async function persistStudyLevel(
   markLevelModalDismissed(userId, false);
 
   if (supabase && isSupabaseAccountUuid(userId)) {
-    try {
-      await supabase.auth.updateUser({
-        data: {
-          study_level: level,
-          study_textbook: resolvedBook.id,
-        },
-      });
-    } catch {
-      // Non-blocking fallback — cache remains up to date locally
-    }
-    try {
-      await supabase
-        .from('profiles')
-        .update({ study_level: level })
-        .eq('id', userId);
-    } catch {
-      // Ignore if column migration has not been applied yet on older DB instances
-    }
+    const sb = supabase;
+    await runCloudWrite(
+      'study level (account metadata)',
+      () => sb.auth.updateUser({ data: { study_level: level, study_textbook: resolvedBook.id } }),
+      { key: `${userId}|level-meta` },
+    );
+    // Không báo người dùng: DB cũ có thể chưa có cột này
+    await runCloudWrite(
+      'study level (profile)',
+      () => sb.from('profiles').update({ study_level: level }).eq('id', userId),
+      { retries: 0, notify: false },
+    );
     try {
       await saveStudySchedule({ targetExamLevel: level }, userId);
     } catch {

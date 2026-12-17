@@ -30,6 +30,7 @@ import {
 } from './quizHistoryService';
 import { isSupabaseAccountUuid } from './sessionScope';
 import { supabase } from './supabaseClient';
+import { flushPendingCloudWrites } from './supabaseResult';
 
 const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -248,6 +249,9 @@ export async function syncLocalProgressWithCloud(
   if (!supabase || !userId || !isSupabaseAccountUuid(userId)) {
     return { ok: false, reason: 'offline_or_local_preview_mode' };
   }
+
+  // Ghi lại các lần lưu lỗi trước, nếu không dữ liệu tải về sẽ đè mất thay đổi
+  await flushPendingCloudWrites(userId);
 
   const [{ data: remoteRows, error: progressErr }, { data: attemptRows, error: attemptsErr }] =
     await Promise.all([

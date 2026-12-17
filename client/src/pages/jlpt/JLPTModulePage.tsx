@@ -32,12 +32,17 @@ import { JlptReadingView, type JlptMistakePayload } from '../../components/jlpt/
 import { McqQuestionBlock } from '../../components/jlpt/McqQuestionBlock';
 import { StarQuestionComp } from '../../components/practice/StarQuestionComp';
 import {
+  getJLPTListeningItems,
+  getJLPTMcqQuestions,
+  getJLPTReadingPassages,
+  getJLPTStarQuestions,
   JLPT_MODULES,
   toStarQuestionShape,
   type JLPTLevelFilter,
   type JLPTModuleId,
   type JLPTModuleMeta,
 } from '../../data/jlpt/jlptDataset';
+import { registerJlptDataset } from '../../services/jlptDatasetLoader';
 import { useCurriculumSnapshot } from '../../hooks/useCurriculumData';
 import {
   getLiveJlptListeningItems,
@@ -60,6 +65,13 @@ import {
 } from '../../data/jlpt/situationPackUtils';
 
 const OTHER_TOPIC = 'Chủ đề khác';
+
+registerJlptDataset({
+  getJLPTMcqQuestions,
+  getJLPTStarQuestions,
+  getJLPTReadingPassages,
+  getJLPTListeningItems,
+});
 
 const LEVEL_OPTIONS: Array<{ value: JLPTLevelFilter; label: string }> = [
   { value: 'ALL', label: 'Tất cả' },

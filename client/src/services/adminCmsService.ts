@@ -1,4 +1,5 @@
 import { UNIT_DATA } from '../data/unitData';
+import { throwIfError } from './supabaseResult';
 import type { AuthUser, AccountRole } from '../store/slices/authSlice';
 import type {
   AccountProviderSummary,
@@ -42,6 +43,7 @@ import {
   type MigrationProgressUpdate,
   type MigrationResult,
 } from './migrationService';
+import { isJlptDatasetLoaded } from './jlptDatasetLoader';
 import { supabase } from './supabaseClient';
 
 export const CMS_STORAGE_KEY = 'nihonmaster_admin_cms_v1';
@@ -53,6 +55,8 @@ const canWriteCloud = (actor: AuthUser | null): boolean => Boolean(supabase && a
 export interface CmsSnapshot extends ExistingCmsLookup {
   units: AdminUnitRecord[];
   source: 'supabase' | 'local';
+  /** False while the lazy static JLPT dataset chunk has not been loaded yet. */
+  jlptLoaded?: boolean;
   remoteError?: string;
 }
 
@@ -164,6 +168,7 @@ export function getCmsSnapshotSync(): CmsSnapshot {
   const overlay = loadLocalOverlay();
   return {
     source: 'local',
+    jlptLoaded: isJlptDatasetLoaded(),
     units: mergeByKey<string, AdminUnitRecord>(
       buildStaticUnits(),
       'id',
@@ -194,6 +199,26 @@ export function getCmsSnapshotSync(): CmsSnapshot {
       overlay.jlptOverrides,
       overlay.jlptDeletedIds,
     ),
+  };
+}
+
+export function hydrateStaticJlptIntoSnapshot(snap: CmsSnapshot): CmsSnapshot {
+  if (!isJlptDatasetLoaded() || snap.jlptLoaded !== false) return snap;
+  const overlay = loadLocalOverlay();
+  const existingOverrides: Record<string, AdminJlptRecord> = {};
+  for (const item of snap.jlptQuestions) {
+    existingOverrides[item.id] = item;
+  }
+  const merged = mergeByKey<string, AdminJlptRecord>(
+    buildStaticJlpt(),
+    'id',
+    { ...overlay.jlptOverrides, ...existingOverrides },
+    overlay.jlptDeletedIds,
+  );
+  return {
+    ...snap,
+    jlptQuestions: merged,
+    jlptLoaded: true,
   };
 }
 
@@ -295,6 +320,7 @@ export async function loadCmsSnapshot(): Promise<CmsSnapshot> {
 
     return {
       source: 'supabase',
+      jlptLoaded: local.jlptLoaded,
       units: baseUnits,
       vocabularies: baseVocabs,
       kanjis: baseKanjis,
@@ -1236,7 +1262,7 @@ export async function runAdminCrudAutoTest(actor: AuthUser | null): Promise<Crud
     });
 
     // Re-ensure unit temporarily while vocab test runs, then clean up unit at very end
-    await sb.from('units').upsert({
+    throwIfError(await sb.from('units').upsert({
       id: testUnitId,
       level: 'N3',
       unit_number: 999,
@@ -1244,7 +1270,7 @@ export async function runAdminCrudAutoTest(actor: AuthUser | null): Promise<Crud
       description: 'Temp E2E FK Unit',
       order_index: 999,
       is_published: false,
-    }, { onConflict: 'id' });
+    }, { onConflict: 'id' }), 'tạo lại unit tạm cho bài test');
 
     await runLifecycle({
       prefix: '2. VOCAB',
@@ -1374,11 +1400,19 @@ export async function runAdminCrudAutoTest(actor: AuthUser | null): Promise<Crud
       cleanupId: () => testJlptId,
     });
   } finally {
-    if (testVocabId !== null) await sb.from('vocabularies').delete().eq('id', testVocabId);
-    await sb.from('kanjis').delete().eq('id', testKanjiId);
-    await sb.from('grammar_rules').delete().eq('id', testGrammarId);
-    await sb.from('jlpt_questions').delete().eq('id', testJlptId);
-    await sb.from('units').delete().eq('id', testUnitId);
+    // Dọn dữ liệu test: chạy hết các bảng, báo ra console bảng nào xóa lỗi
+    const cleanups: Array<[string, string | number | null]> = [
+      ['vocabularies', testVocabId],
+      ['kanjis', testKanjiId],
+      ['grammar_rules', testGrammarId],
+      ['jlpt_questions', testJlptId],
+      ['units', testUnitId],
+    ];
+    for (const [table, id] of cleanups) {
+      if (id === null) continue;
+      const { error } = await sb.from(table).delete().eq('id', id);
+      if (error) console.warn(`Không xóa được dữ liệu test ở ${table}:`, error.message);
+    }
   }
 
   const passed = steps.filter((s) => s.status === 'PASS').length;

@@ -88,6 +88,7 @@ import {
   type RoadmapQuickTemplate,
 } from '../data/roadmapTemplates';
 import { useCurriculumSnapshot } from '../hooks/useCurriculumData';
+import { ensureJlptCurriculumLoaded } from '../services/curriculumStore';
 import { useQuizHistory } from '../services/quizHistoryService';
 import { useAppSelector } from '../store/hooks';
 import { cn } from '../lib/cn';
@@ -241,6 +242,10 @@ export const StageRoadmapPage: React.FC = () => {
   const [draftConfig, setDraftConfig] = useState<CustomRoadmapConfig>(() =>
     createDefaultCustomConfig(studyLevel ?? 'N3', user?.id, studyTextbookId),
   );
+
+  useEffect(() => {
+    void ensureJlptCurriculumLoaded();
+  }, []);
 
   useEffect(() => {
     if (['create', 'import', 'code', 'stage'].some((key) => searchParams.has(key))) {

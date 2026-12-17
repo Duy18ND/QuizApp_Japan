@@ -16,6 +16,7 @@ dist-ssr
 client/e2e/.dist
 client/test-results
 client/playwright-report
+client/.lighthouseci
 
 # Editor directories and files
 .vscode/*
@@ -41,3 +42,9 @@ supabase/.temp/
 
 # Local report screenshots (kept on this machine only)
 docs/reports/img/
+
+# Local AI planning & agent config (kept on this machine only)
+.claude/
+.gemini/
+docs/Nihongo_AI_Agent_Task_Tracker.xlsx
+docs/Nihongo_AI_Prompts_v2.md

@@ -9,14 +9,16 @@ import {
   getActiveAuthenticatedUserId,
   isSupabaseAccountUuid,
 } from './sessionScope';
+import { getStudyDay, getUserTimezone } from './srs/studyDay';
 import { supabase } from './supabaseClient';
+import { runCloudWrite } from './supabaseResult';
+import { computeStreak, isRequiredDay, type StreakResult } from '../utils/streak';
 
 export const STUDY_SCHEDULE_STORAGE_KEY = 'nihonmaster_study_schedule';
 export const STUDY_SCHEDULE_SYNC_EVENT = 'nihonmaster:study-schedule-sync';
 export const ONLINE_TIME_STORAGE_KEY = 'nihonmaster_online_time_v1';
 export const ONLINE_TIME_SYNC_EVENT = 'nihonmaster:online-time-sync';
 export const ONLINE_STREAK_THRESHOLD_SECONDS = 60;
-export const DEFAULT_TIMEZONE = 'Asia/Ho_Chi_Minh';
 
 export type RepeatIntervalMinutes = 0 | 5 | 10 | 15;
 export type ScheduleType = 'recurring' | 'once';
@@ -62,14 +64,7 @@ export interface StudyScheduleConfig {
   updatedAt: string;
 }
 
-export interface StudyStreakStats {
-  mode: StreakGoalMode;
-  currentStreak: number;
-  longestStreak: number;
-  totalCompletedDays: number;
-  completedToday: boolean;
-  isRequiredToday: boolean;
-}
+export type StudyStreakStats = StreakResult;
 
 export interface TimezoneDateParts {
   dateKey: string; // "YYYY-MM-DD"
@@ -113,12 +108,12 @@ const WEEKDAY_MAP: Record<string, number> = {
 };
 
 /**
- * Extracts exact local date/time/weekday in `Asia/Ho_Chi_Minh` (or specified IANA timezone)
+ * Extracts exact local date/time/weekday in the user's timezone (or a specified IANA timezone)
  * without UTC offset drift.
  */
 export function getNowInTimezone(
   date = new Date(),
-  timeZone = DEFAULT_TIMEZONE,
+  timeZone = getUserTimezone(),
 ): TimezoneDateParts {
   try {
     const formatter = new Intl.DateTimeFormat('en-US', {
@@ -176,8 +171,13 @@ export function getNowInTimezone(
   }
 }
 
-export function getLocalDateKey(date = new Date(), timeZone = DEFAULT_TIMEZONE): string {
+export function getLocalDateKey(date = new Date(), timeZone = getUserTimezone()): string {
   return getNowInTimezone(date, timeZone).dateKey;
+}
+
+/** "Hôm nay" của thời gian online và chuỗi học: ngày học đổi lúc 04:00, không phải 00:00. */
+function currentStudyDay(): string {
+  return getStudyDay(new Date(), getUserTimezone());
 }
 
 export function getWeekdayForDateKey(dateKey: string): number {
@@ -237,7 +237,10 @@ export const DEFAULT_STUDY_SCHEDULE: StudyScheduleConfig = {
   continuousRepeatEnabled: true,
   continuousRepeatMinutes: 5,
   maxRepeatCount: 5,
-  timezone: DEFAULT_TIMEZONE,
+  // getter: đọc lúc dùng, không phải lúc nạp tệp
+  get timezone() {
+    return getUserTimezone();
+  },
   lastStudiedDate: null,
   updatedAt: new Date(0).toISOString(),
 };
@@ -522,10 +525,9 @@ export function sanitizeStudySchedule(
         : continuousRepeatMinutes
       : 0,
     maxRepeatCount: 5,
-    timezone:
-      typeof r.timezone === 'string' && r.timezone.trim()
-        ? r.timezone.trim().slice(0, 64)
-        : DEFAULT_TIMEZONE,
+    // Luôn là múi giờ đang dùng trên máy này, không lấy giá trị đã lưu: bản cũ ghi 'Asia/Ho_Chi_Minh'
+    // cho mọi người, nên không phân biệt được đâu là người dùng tự chọn.
+    timezone: getUserTimezone(),
     lastStudiedDate:
       completedDates.length > 0 ? completedDates[completedDates.length - 1] : lastStudiedDate,
     updatedAt:
@@ -544,120 +546,22 @@ export function isRequiredStreakDay(
   streakMode: StreakGoalMode,
   streakDaysOfWeek: number[],
 ): boolean {
-  if (streakMode === 'every_day') return true;
-  const weekday = getWeekdayForDateKey(dateKey);
-  return streakDaysOfWeek.includes(weekday);
+  return isRequiredDay(dateKey, streakMode, streakDaysOfWeek);
 }
 
 /**
- * Calculates Current Streak, Longest Streak, and Total Completed Days in `Asia/Ho_Chi_Minh`.
- * - Mode A (`every_day`): Every calendar day is required. Missing a day breaks the streak.
- * - Mode B (`custom_weekly`): Only selected `streakDaysOfWeek` are required; unselected days are rest days and do NOT break the streak.
- * - Sending a reminder notification NEVER counts as a completed day.
+ * Tính chuỗi ngày học thông qua `computeStreak` (nguồn sự thật duy nhất, ngày học đổi lúc 4:00 sáng).
+ * - `every_day`: cho phép nghỉ tối đa 1 ngày mỗi tuần (T2–CN) không mất chuỗi.
+ * - `custom_weekly`: chỉ các ngày được chọn trong `streakDaysOfWeek` mới tính chuỗi.
  */
 export function calculateStudyStreakStats(
   config: Pick<StudyScheduleConfig, 'streakMode' | 'streakDaysOfWeek' | 'completedDates'>,
-  currentDateKey = getLocalDateKey(),
+  currentDateKey = getStudyDay(new Date(), getUserTimezone()),
 ): StudyStreakStats {
   const mode = config.streakMode || 'every_day';
   const reqDays = sanitizeDaysArray(config.streakDaysOfWeek, DEFAULT_DAYS);
-  const cleanDates = sanitizeCompletedDates(config.completedDates).filter(
-    (d) => d <= currentDateKey,
-  );
-  const completedSet = new Set<string>(cleanDates);
-
-  const completedToday = completedSet.has(currentDateKey);
-  const isRequiredToday = isRequiredStreakDay(currentDateKey, mode, reqDays);
-
-  if (cleanDates.length === 0) {
-    return {
-      mode,
-      currentStreak: 0,
-      longestStreak: 0,
-      totalCompletedDays: 0,
-      completedToday: false,
-      isRequiredToday,
-    };
-  }
-
-  // 1. Calculate Current Streak walking backward from currentDateKey
-  let currentStreak = 0;
-  for (let offset = 0; offset <= 3650; offset++) {
-    const dKey = addDaysToDateKey(currentDateKey, -offset);
-    const isRequired = isRequiredStreakDay(dKey, mode, reqDays);
-    const isCompleted = completedSet.has(dKey);
-
-    if (mode === 'every_day') {
-      if (isCompleted) {
-        currentStreak += 1;
-      } else if (offset === 0) {
-        // Today is still in progress; check yesterday
-        continue;
-      } else {
-        break;
-      }
-    } else {
-      // Custom Weekly Mode: only selected required weekdays count toward or break the streak
-      if (isRequired) {
-        if (isCompleted) {
-          currentStreak += 1;
-        } else if (offset === 0) {
-          // Today is still in progress
-          continue;
-        } else {
-          break;
-        }
-      } else {
-        // Unselected rest day — does not break streak
-        continue;
-      }
-    }
-  }
-
-  // 2. Calculate Longest Streak walking forward from earliest completed date to currentDateKey
-  const minDate = cleanDates[0];
-  let longestStreak = 0;
-  let running = 0;
-  let cursor = minDate;
-  let safety = 0;
-
-  while (cursor <= currentDateKey && safety < 4000) {
-    safety += 1;
-    const isRequired = isRequiredStreakDay(cursor, mode, reqDays);
-    const isCompleted = completedSet.has(cursor);
-
-    if (mode === 'every_day') {
-      if (isCompleted) {
-        running += 1;
-        if (running > longestStreak) longestStreak = running;
-      } else if (cursor < currentDateKey) {
-        running = 0;
-      }
-    } else {
-      if (isRequired) {
-        if (isCompleted) {
-          running += 1;
-          if (running > longestStreak) longestStreak = running;
-        } else if (cursor < currentDateKey) {
-          running = 0;
-        }
-      }
-    }
-    cursor = addDaysToDateKey(cursor, 1);
-  }
-
-  if (currentStreak > longestStreak) {
-    longestStreak = currentStreak;
-  }
-
-  return {
-    mode,
-    currentStreak,
-    longestStreak,
-    totalCompletedDays: completedSet.size,
-    completedToday,
-    isRequiredToday,
-  };
+  const cleanDates = sanitizeCompletedDates(config.completedDates);
+  return computeStreak(cleanDates, currentDateKey, mode, reqDays);
 }
 
 const STUDY_SCHEDULE_PERSIST_PREFIX = 'nihonmaster_study_schedule_v2:';
@@ -816,15 +720,14 @@ async function uploadStudySchedule(userId: string, schedule: StudyScheduleConfig
 
 /** Study history only: never touches the reminder times saved by another device. */
 async function uploadCompletedDates(userId: string, completedDates: string[]): Promise<void> {
-  if (!supabase || !isSupabaseAccountUuid(userId)) return;
-  try {
-    await supabase
-      .from('user_reminders')
-      .update({ completed_dates: completedDates })
-      .eq('user_id', userId);
-  } catch {
-    // Offline: uploaded with the next study session
-  }
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(userId)) return;
+  // Offline: uploaded with the next study session
+  await runCloudWrite(
+    'completed study dates',
+    () => sb.from('user_reminders').update({ completed_dates: completedDates }).eq('user_id', userId),
+    { key: `${userId}|completed-dates`, notify: false },
+  );
 }
 
 export async function saveStudySchedule(
@@ -900,11 +803,11 @@ export async function saveStudySchedule(
 }
 
 /**
- * Records a completed study date (`YYYY-MM-DD` in `Asia/Ho_Chi_Minh`).
+ * Records a completed study date (`YYYY-MM-DD` in the user's timezone).
  * Deduplicates automatically so completing multiple quizzes on the same day never creates duplicate entries.
  */
 export async function recordStudyCompletion(
-  dateKey = getLocalDateKey(),
+  dateKey = currentStudyDay(),
   userId?: string | null,
 ): Promise<StudyScheduleConfig> {
   const effectiveUid = userId === undefined ? getActiveAuthenticatedUserId() : userId;
@@ -924,8 +827,7 @@ export async function recordStudyCompletion(
 }
 
 export async function markTodayStudyStarted(userId?: string | null): Promise<StudyScheduleConfig> {
-  const today = getLocalDateKey(new Date());
-  return recordStudyCompletion(today, userId);
+  return recordStudyCompletion(currentStudyDay(), userId);
 }
 
 /* ============================================================================
@@ -997,7 +899,7 @@ export function loadOnlineTimeMap(explicitUserId?: string | null): Record<string
 }
 
 export function getTodayOnlineSeconds(
-  dateKey = getLocalDateKey(),
+  dateKey = currentStudyDay(),
   explicitUserId?: string | null,
 ): number {
   const map = loadOnlineTimeMap(explicitUserId);
@@ -1052,7 +954,7 @@ export function hydrateOnlineTimeFromCloud(
   setInMemoryOnlineTime(effectiveUid, trimmed);
   writePersistedOnlineTime(effectiveUid, trimmed);
 
-  const todayKey = getLocalDateKey();
+  const todayKey = currentStudyDay();
   const detail: OnlineTimeSyncDetail = {
     dateKey: todayKey,
     todaySeconds: trimmed[todayKey] ?? 0,
@@ -1081,7 +983,7 @@ export function hydrateOnlineTimeFromCloud(
 
 export async function addOnlineStudySeconds(
   secondsToAdd: number,
-  dateKey = getLocalDateKey(),
+  dateKey = currentStudyDay(),
   userId?: string | null,
 ): Promise<OnlineTimeSyncDetail> {
   const effectiveUid = userId === undefined ? getActiveAuthenticatedUserId() : userId;
@@ -1156,7 +1058,7 @@ export function startWebOnlineTimeTracker(getUserId?: () => string | null | unde
       unsyncedCloudSeconds = 0;
       return;
     }
-    const today = getLocalDateKey(new Date());
+    const today = currentStudyDay();
     unsyncedCloudSeconds += 1;
     void addOnlineStudySeconds(1, today, uid).then((detail) => {
       if (
@@ -1179,7 +1081,7 @@ export function startWebOnlineTimeTracker(getUserId?: () => string | null | unde
     if (!uid || !e.key || e.key !== `${ONLINE_TIME_PERSIST_PREFIX}${uid}`) return;
     const merged = loadOnlineTimeMap(uid);
     setInMemoryOnlineTime(uid, merged);
-    const todayKey = getLocalDateKey();
+    const todayKey = currentStudyDay();
     window.dispatchEvent(
       new CustomEvent<OnlineTimeSyncDetail>(ONLINE_TIME_SYNC_EVENT, {
         detail: {
@@ -1475,7 +1377,6 @@ export async function syncStudyScheduleFromCloud(
       daysOfWeek: data.days_of_week ?? local.daysOfWeek,
       continuousRepeatEnabled: repeatMin > 0,
       continuousRepeatMinutes: repeatMin === 5 || repeatMin === 10 || repeatMin === 15 ? repeatMin : 5,
-      timezone: data.timezone || local.timezone,
       updatedAt: data.updated_at || new Date().toISOString(),
     });
 

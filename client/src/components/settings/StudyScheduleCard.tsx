@@ -17,7 +17,6 @@ import { onActiveSessionUserChange } from '../../services/sessionScope';
 import { LoginRequiredState } from '../auth/LoginRequiredState';
 import {
   ALL_DAYS_ORDERED,
-  calculateStudyStreakStats,
   deleteScheduleSlot,
   formatOnlineDurationVi,
   formatSlotWeekdays,
@@ -39,10 +38,20 @@ import {
   type OnlineTimeSyncDetail,
   type ScheduleType,
   type SlotRepeatMinutes,
+  type StreakGoalMode,
   type StudyScheduleConfig,
   type StudyTimeSlot,
   didScheduleUploadFail,
 } from '../../services/notificationService';
+import {
+  getBrowserTimezone,
+  getSavedTimezone,
+  getStudyDay,
+  getUserTimezone,
+  listTimezones,
+  saveTimezone,
+} from '../../services/srs/studyDay';
+import { computeStreak } from '../../utils/streak';
 import {
   getBrowserNotificationPermission,
   isIosDevice,
@@ -115,11 +124,12 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
   const { toast } = useToast();
 
   const [todayKey, setTodayKey] = useState(() => getLocalDateKey());
+  const [studyDayKey, setStudyDayKey] = useState(() => getStudyDay(new Date(), getUserTimezone()));
   const [schedule, setSchedule] = useState<StudyScheduleConfig>(() =>
     loadStudySchedule(getLocalDateKey(), user?.id),
   );
   const [todayOnlineSeconds, setTodayOnlineSeconds] = useState(() =>
-    getTodayOnlineSeconds(getLocalDateKey(), user?.id),
+    getTodayOnlineSeconds(undefined, user?.id),
   );
   const [totalOnlineSeconds, setTotalOnlineSeconds] = useState(() =>
     getTotalOnlineSeconds(loadOnlineTimeMap(user?.id)),
@@ -140,17 +150,20 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     useState<SlotRepeatMinutes>(DEFAULT_REPEAT_MINUTES);
   const [formError, setFormError] = useState<string | null>(null);
 
+  // '' = đi theo trình duyệt
+  const [timezoneChoice, setTimezoneChoice] = useState(() => getSavedTimezone(user?.id) ?? '');
+  const browserTimezone = getBrowserTimezone();
+  const timezones = useMemo(() => listTimezones(browserTimezone, schedule.timezone), [browserTimezone, schedule.timezone]);
+
   const streakStats = useMemo(
     () =>
-      calculateStudyStreakStats(
-        {
-          streakMode: 'every_day',
-          streakDaysOfWeek: ALL_SEVEN_DAYS,
-          completedDates: schedule.completedDates,
-        },
-        todayKey,
+      computeStreak(
+        schedule.completedDates,
+        studyDayKey,
+        schedule.streakMode,
+        schedule.streakDaysOfWeek,
       ),
-    [schedule.completedDates, todayKey],
+    [schedule.completedDates, schedule.streakDaysOfWeek, schedule.streakMode, studyDayKey],
   );
   const examDaysLeft = computeDaysUntilExam(schedule.targetExamDate, todayKey);
   const upcomingJlptPresets = useMemo(() => getUpcomingJlptPresets(todayKey), [todayKey]);
@@ -166,8 +179,9 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     setSyncedUserId(user?.id);
     const latestDate = getLocalDateKey();
     setSchedule(loadStudySchedule(latestDate, user?.id));
-    setTodayOnlineSeconds(getTodayOnlineSeconds(latestDate, user?.id));
+    setTodayOnlineSeconds(getTodayOnlineSeconds(undefined, user?.id));
     setTotalOnlineSeconds(getTotalOnlineSeconds(loadOnlineTimeMap(user?.id)));
+    setTimezoneChoice(getSavedTimezone(user?.id) ?? '');
   }
 
   useEffect(() => {
@@ -199,7 +213,7 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     const unsubSession = onActiveSessionUserChange((uid) => {
       const latestDate = getLocalDateKey();
       setSchedule(loadStudySchedule(latestDate, uid));
-      setTodayOnlineSeconds(getTodayOnlineSeconds(latestDate, uid));
+      setTodayOnlineSeconds(getTodayOnlineSeconds(undefined, uid));
       setTotalOnlineSeconds(getTotalOnlineSeconds(loadOnlineTimeMap(uid)));
     });
 
@@ -208,10 +222,12 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
 
     const rolloverTimer = window.setInterval(() => {
       const latestDateKey = getLocalDateKey();
+      const latestStudyDay = getStudyDay(new Date(), getUserTimezone());
+      setStudyDayKey(latestStudyDay);
+      setTodayOnlineSeconds(getTodayOnlineSeconds(latestStudyDay));
       setTodayKey((prev) => {
         if (prev !== latestDateKey) {
           setSchedule(loadStudySchedule(latestDateKey));
-          setTodayOnlineSeconds(getTodayOnlineSeconds(latestDateKey));
         }
         return latestDateKey;
       });
@@ -271,7 +287,8 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
       studyWeekdays:
         updated.streakDaysOfWeek.length > 0 ? updated.streakDaysOfWeek : ALL_SEVEN_DAYS,
       dailyMinutesTarget: rmState.fixedDailyMinutesTarget || 15,
-      lastCompletedDate: updated.completedDates.includes(todayKey) ? todayKey : null,
+      // Tính lại: todayKey trong state còn là ngày cũ ngay sau khi đổi múi giờ
+      lastCompletedDate: updated.completedDates.includes(getLocalDateKey()) ? getLocalDateKey() : null,
     };
 
     let permission = getBrowserNotificationPermission();
@@ -301,6 +318,19 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
     if (toastMsg) {
       toast({ title: toastMsg, tone: 'success' });
     }
+  };
+
+  const handleTimezoneChange = async (value: string) => {
+    saveTimezone(value || null, user?.id);
+    setTimezoneChoice(value);
+    const today = getLocalDateKey();
+    setTodayKey(today);
+    setStudyDayKey(getStudyDay(new Date(), value || browserTimezone));
+    setFormDate((date) => (date < today ? today : date));
+    setTodayOnlineSeconds(
+      getTodayOnlineSeconds(getStudyDay(new Date(), value || browserTimezone), user?.id),
+    );
+    await applyUpdate({ timezone: value || browserTimezone }, 'Đã đổi múi giờ');
   };
 
   const handleAllowNotifications = async () => {
@@ -413,9 +443,42 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
   };
 
   const handleCompleteStudyToday = async () => {
-    const updated = await recordStudyCompletion(todayKey, user?.id);
+    const updated = await recordStudyCompletion(studyDayKey, user?.id);
     setSchedule(updated);
     toast({ title: 'Đã ghi nhận hôm nay bạn đã học. Giữ chuỗi tốt lắm!', tone: 'success' });
+  };
+
+  const handleSelectStreakMode = async (nextMode: StreakGoalMode) => {
+    if (nextMode === schedule.streakMode) return;
+    const nextDays =
+      nextMode === 'every_day'
+        ? [...ALL_SEVEN_DAYS]
+        : schedule.streakDaysOfWeek.length > 0 && schedule.streakDaysOfWeek.length < 7
+          ? schedule.streakDaysOfWeek
+          : [1, 2, 3, 4, 5];
+    await applyUpdate(
+      { streakMode: nextMode, streakDaysOfWeek: nextDays },
+      nextMode === 'every_day'
+        ? 'Đã chọn chuỗi mỗi ngày (được nghỉ 1 ngày/tuần)'
+        : 'Đã chọn chuỗi theo ngày tự chọn',
+      false,
+    );
+  };
+
+  const handleToggleStreakWeekday = async (day: number) => {
+    const exists = schedule.streakDaysOfWeek.includes(day);
+    if (exists && schedule.streakDaysOfWeek.length <= 1) {
+      toast({ title: 'Cần chọn ít nhất 1 ngày học trong tuần.', tone: 'warning' });
+      return;
+    }
+    const nextDays = exists
+      ? schedule.streakDaysOfWeek.filter((d) => d !== day)
+      : [...schedule.streakDaysOfWeek, day];
+    await applyUpdate(
+      { streakMode: 'custom_weekly', streakDaysOfWeek: nextDays },
+      undefined,
+      false,
+    );
   };
 
   const content = (
@@ -479,6 +542,24 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
             )}
           </div>
         </Notice>
+      )}
+
+      {user && (
+        <Field label="Múi giờ" htmlFor="study-timezone">
+          <Select
+            id="study-timezone"
+            wrapperClassName="sm:max-w-sm"
+            value={timezoneChoice}
+            onChange={(e) => void handleTimezoneChange(e.target.value)}
+          >
+            <option value="">Theo thiết bị ({browserTimezone})</option>
+            {timezones.map((zone) => (
+              <option key={zone} value={zone}>
+                {zone}
+              </option>
+            ))}
+          </Select>
+        </Field>
       )}
 
       {/* Time slots */}
@@ -701,10 +782,15 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-sm font-semibold text-fg">Chuỗi ngày học &amp; mục tiêu JLPT</h3>
           {user && (
-            <Badge tone={streakStats.completedToday ? 'success' : 'sakura'}>
-              <Flame className="size-3.5 shrink-0" aria-hidden />
-              Chuỗi {streakStats.currentStreak} ngày
-            </Badge>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {streakStats.isRestDayToday && !streakStats.completedToday && (
+                <Badge tone="primary">Hôm nay nghỉ</Badge>
+              )}
+              <Badge tone={streakStats.completedToday ? 'success' : streakStats.isRestDayToday ? 'neutral' : 'sakura'}>
+                <Flame className="size-3.5 shrink-0" aria-hidden />
+                Chuỗi {streakStats.currentStreak} ngày
+              </Badge>
+            </div>
           )}
         </div>
 
@@ -724,6 +810,71 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
                 value={`${streakStats.totalCompletedDays} ngày`}
                 hint={formatOnlineDurationVi(totalOnlineSeconds)}
               />
+            </div>
+
+            {/* Flexible streak mode selector */}
+            <div className="space-y-3 rounded-xl border border-line bg-surface-2 p-3 sm:p-4">
+              <span className="block text-sm font-medium text-fg">Chế độ tính chuỗi</span>
+              <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Chế độ tính chuỗi">
+                {(
+                  [
+                    {
+                      value: 'every_day' as const,
+                      title: 'Hằng ngày',
+                      desc: 'Nghỉ tối đa 1 ngày mỗi tuần (T2–CN) không mất chuỗi.',
+                    },
+                    {
+                      value: 'custom_weekly' as const,
+                      title: 'Theo ngày tự chọn',
+                      desc: 'Chỉ tính chuỗi các ngày đã chọn; ngày khác là ngày nghỉ.',
+                    },
+                  ] as const
+                ).map((option) => {
+                  const active = schedule.streakMode === option.value;
+                  return (
+                    <button
+                      key={option.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => void handleSelectStreakMode(option.value)}
+                      className={`flex flex-col gap-0.5 rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                        active
+                          ? 'border-primary bg-primary-soft text-fg'
+                          : 'border-line bg-surface text-fg hover:border-line-strong'
+                      }`}
+                    >
+                      <span className="text-sm font-semibold text-fg">{option.title}</span>
+                      <span className="text-xs text-muted">{option.desc}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {schedule.streakMode === 'custom_weekly' && (
+                <div className="space-y-1.5">
+                  <span className="text-xs font-medium text-muted">Ngày tính chuỗi trong tuần</span>
+                  <div className="grid grid-cols-7 gap-1" role="group" aria-label="Ngày tính chuỗi trong tuần">
+                    {ALL_DAYS_ORDERED.map((item) => {
+                      const selected = schedule.streakDaysOfWeek.includes(item.day);
+                      return (
+                        <Button
+                          key={item.day}
+                          type="button"
+                          size="sm"
+                          variant={selected ? 'primary' : 'secondary'}
+                          aria-pressed={selected}
+                          aria-label={item.fullLabel}
+                          onClick={() => void handleToggleStreakWeekday(item.day)}
+                          className="px-0"
+                        >
+                          {item.shortLabel}
+                        </Button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="space-y-2 rounded-xl border border-line bg-surface-2 p-3 sm:p-4">
@@ -747,7 +898,11 @@ export const StudyScheduleCard: React.FC<{ embedded?: boolean }> = ({ embedded =
                 <p className="text-xs text-muted">
                   {streakStats.completedToday
                     ? '✓ Hôm nay đã được tính vào chuỗi.'
-                    : `Học thêm ${onlineRemainingSeconds} giây để giữ chuỗi.`}
+                    : streakStats.isRestDayToday
+                      ? 'Hôm nay nghỉ — chuỗi của bạn vẫn được giữ nguyên.'
+                      : streakStats.restDayUsedThisWeek
+                        ? `Học thêm ${onlineRemainingSeconds} giây để giữ chuỗi (đã dùng 1 ngày nghỉ tuần này).`
+                        : `Học thêm ${onlineRemainingSeconds} giây để giữ chuỗi.`}
                 </p>
                 {!streakStats.completedToday && (
                   <Button

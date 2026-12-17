@@ -1,7 +1,8 @@
-import { LogIn, PlayCircle, UserPlus } from 'lucide-react';
-import { useEffect, useState, type FormEvent } from 'react';
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { LogIn, PlayCircle, Timer, UserPlus } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { GoogleSignInButton } from '../components/auth/LoginRequiredState';
+import { CommunityStatsBar } from '../components/home/CommunityStatsBar';
 import {
   Button,
   Card,
@@ -12,11 +13,14 @@ import {
   PageHeader,
   Tabs,
 } from '../components/ui';
+import { FLOW_SCENE_MEDIA } from '../config/flowSceneMedia';
 import { useAuth } from '../context/auth-context';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import {
   consumePostLoginRedirect,
   savePostLoginRedirect,
 } from '../services/supabaseClient';
+import { startQuickTrial } from '../services/srs/demoTrial';
 import type { AccountRole } from '../store/slices/authSlice';
 
 type AuthMode = 'login' | 'register';
@@ -39,6 +43,21 @@ const resolvePostAuthRoute = (role?: AccountRole, requestedFrom?: string): strin
   return '/';
 };
 
+/**
+ * Chuyển người vừa đăng nhập tới trang họ muốn vào. Đọc đích bằng consumePostLoginRedirect (đọc xong là xóa) nên
+ * phải làm trong effect và chỉ một lần: đặt ở lúc render thì bản dev render hai lần, lần sau đọc ra rỗng.
+ */
+function PostAuthRedirect({ role, from }: { role?: AccountRole; from?: string }) {
+  const navigate = useNavigate();
+  const done = useRef(false);
+  useEffect(() => {
+    if (done.current) return;
+    done.current = true;
+    navigate(resolvePostAuthRoute(role, from ?? consumePostLoginRedirect() ?? undefined), { replace: true });
+  }, [navigate, role, from]);
+  return null;
+}
+
 export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
   const {
     user,
@@ -48,6 +67,7 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
     signUpWithEmail,
     startDemo,
   } = useAuth();
+  const reducedMotion = useReducedMotion();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectState = location.state as { from?: string; requireLogin?: boolean } | null;
@@ -68,10 +88,10 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
   const [formError, setFormError] = useState<string | null>(null);
   const [infoNotice, setInfoNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [quickStarting, setQuickStarting] = useState(false);
 
   if (user) {
-    const targetFrom = redirectState?.from ?? consumePostLoginRedirect() ?? undefined;
-    return <Navigate to={resolvePostAuthRoute(user.role, targetFrom)} replace />;
+    return <PostAuthRedirect role={user.role} from={redirectState?.from} />;
   }
 
   const switchMode = (nextMode: AuthMode) => {
@@ -146,16 +166,51 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
 
   return (
     <PageContainer size="sm" className="py-2">
-      <PageHeader
-        breadcrumbs={[
-          { label: 'Trang chủ', to: '/' },
-          { label: mode === 'login' ? 'Đăng nhập' : 'Đăng ký' },
-        ]}
-        title={mode === 'login' ? 'Đăng nhập tài khoản' : 'Đăng ký tài khoản mới'}
-        description="Lưu tiến độ học tập, lộ trình cá nhân và lịch sử làm bài của bạn."
-      />
+      <div className="animate-stage-enter mb-4 rounded-2xl border border-line bg-glass-pill px-4 py-3.5 shadow-card backdrop-blur-md">
+        <PageHeader
+          className="mb-0 md:mb-0"
+          breadcrumbs={[
+            { label: 'Trang chủ', to: '/' },
+            { label: mode === 'login' ? 'Đăng nhập' : 'Đăng ký' },
+          ]}
+          title={mode === 'login' ? 'Đăng nhập tài khoản' : 'Đăng ký tài khoản mới'}
+          description="Lưu tiến độ học tập, lộ trình cá nhân và lịch sử làm bài của bạn."
+        />
+      </div>
+
+      {FLOW_SCENE_MEDIA.authBanner.hasAsset && (
+        <div
+          aria-hidden
+          className="animate-stage-enter relative mb-3.5 h-24 overflow-hidden rounded-2xl border border-line bg-glass shadow-card sm:h-28"
+        >
+          {!reducedMotion && (FLOW_SCENE_MEDIA.authBanner.mp4Url || FLOW_SCENE_MEDIA.authBanner.webmUrl) ? (
+            <video
+              poster={FLOW_SCENE_MEDIA.authBanner.posterUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="h-full w-full object-cover object-[center_44%]"
+            >
+              {FLOW_SCENE_MEDIA.authBanner.webmUrl && (
+                <source src={FLOW_SCENE_MEDIA.authBanner.webmUrl} type="video/webm" />
+              )}
+              {FLOW_SCENE_MEDIA.authBanner.mp4Url && (
+                <source src={FLOW_SCENE_MEDIA.authBanner.mp4Url} type="video/mp4" />
+              )}
+            </video>
+          ) : FLOW_SCENE_MEDIA.authBanner.posterUrl ? (
+            <img
+              src={FLOW_SCENE_MEDIA.authBanner.posterUrl}
+              alt=""
+              className="h-full w-full object-cover object-[center_44%]"
+            />
+          ) : null}
+        </div>
+      )}
 
       <div className="grid gap-4">
+        <CommunityStatsBar />
         <Card padding="lg" className="space-y-4">
           <Tabs
             items={[
@@ -278,6 +333,21 @@ export function AuthPage({ initialMode = 'login' }: AuthPageProps) {
               label="Tiếp tục với Google"
               onErrorMessage={(msg) => setFormError(msg)}
             />
+
+            <Button
+              type="button"
+              variant="soft"
+              size="lg"
+              fullWidth
+              loading={quickStarting}
+              leftIcon={<Timer className="size-4" aria-hidden />}
+              onClick={() => {
+                setQuickStarting(true);
+                void startQuickTrial(startDemo).catch(() => setQuickStarting(false));
+              }}
+            >
+              Học thử 5 phút
+            </Button>
 
             <Button
               type="button"

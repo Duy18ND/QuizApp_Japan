@@ -22,6 +22,7 @@ import {
 } from './stageRoadmapService';
 import { supabase } from './supabaseClient';
 import type { XlsxCell } from '../utils/xlsxWriter';
+import { runCloudWrite } from './supabaseResult';
 
 const SYNC_DELAY_MS = 4000;
 export const NOTE_MAX_LENGTH = 500;
@@ -240,12 +241,12 @@ export async function removeRoadmapMember(code: string, userId: string): Promise
 /** Part of resetting an account's learning data. */
 export async function clearAllRoadmapReports(userId: string): Promise<void> {
   clearLessonResults(userId);
-  if (!supabase || !isSupabaseAccountUuid(userId)) return;
-  try {
-    await supabase.from('shared_roadmap_members').delete().eq('user_id', userId);
-  } catch {
-    // Offline: the learner can still stop sending from the roadmap page
-  }
+  const sb = supabase;
+  if (!sb || !isSupabaseAccountUuid(userId)) return;
+  // Offline: the learner can still stop sending from the roadmap page
+  await runCloudWrite('roadmap reports reset', () =>
+    sb.from('shared_roadmap_members').delete().eq('user_id', userId),
+  );
 }
 
 export interface RoadmapMember {

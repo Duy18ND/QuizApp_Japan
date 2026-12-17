@@ -7,6 +7,7 @@ import {
   onActiveSessionUserChange,
 } from './sessionScope';
 import { supabase } from './supabaseClient';
+import { runCloudWrite } from './supabaseResult';
 
 export const QUIZ_HISTORY_STORAGE_KEY = 'nihonmaster_quiz_history';
 const QUIZ_HISTORY_SYNC_EVENT = 'nihonmaster:quiz-history-sync';
@@ -162,28 +163,31 @@ export async function recordQuizAttempt(
   saveQuizHistory(combined, effectiveUid);
   void recordStudyCompletion(undefined, effectiveUid);
 
-  if (supabase && isSupabaseAccountUuid(effectiveUid)) {
-    try {
-      await supabase.from('quiz_attempts').insert({
-        id: record.id,
-        user_id: effectiveUid,
-        quiz_type: record.quizType,
-        level: record.level,
-        score: record.score,
-        total_questions: record.totalQuestions,
-        duration_seconds: record.durationSeconds,
-        mistakes_json: record.mistakesJson,
-        created_at: record.createdAt,
-      });
-      if (overflowIds.length > 0) {
-        await supabase
-          .from('quiz_attempts')
-          .delete()
-          .eq('user_id', effectiveUid)
-          .in('id', overflowIds);
-      }
-    } catch (err) {
-      console.warn('Could not persist quiz attempt to Supabase:', err);
+  const sb = supabase;
+  if (sb && isSupabaseAccountUuid(effectiveUid)) {
+    await runCloudWrite(
+      'quiz attempt',
+      () =>
+        sb.from('quiz_attempts').insert({
+          id: record.id,
+          user_id: effectiveUid,
+          quiz_type: record.quizType,
+          level: record.level,
+          score: record.score,
+          total_questions: record.totalQuestions,
+          duration_seconds: record.durationSeconds,
+          mistakes_json: record.mistakesJson,
+          created_at: record.createdAt,
+        }),
+      { key: `${effectiveUid}|quiz:${record.id}`, duplicateIsSuccess: true },
+    );
+    if (overflowIds.length > 0) {
+      // Dọn lịch sử cũ: lần làm bài sau sẽ dọn lại, không cần báo người dùng
+      await runCloudWrite(
+        'quiz history trim',
+        () => sb.from('quiz_attempts').delete().eq('user_id', effectiveUid).in('id', overflowIds),
+        { notify: false },
+      );
     }
   }
 

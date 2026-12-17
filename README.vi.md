@@ -1,5 +1,7 @@
 # Nihongo 問 — Web học tiếng Nhật JLPT N5–N3 cho người Việt
 
+[![CI](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml)
+
 [日本語](README.md) | [English](README.en.md)
 
 Ứng dụng học tiếng Nhật gồm lộ trình học hằng ngày, luyện viết Kanji, bài tập ngữ pháp, đề thi thử dạng JLPT và mini-game. Tiến độ đồng bộ giữa máy tính và điện thoại. Gia sư có thể gửi bài tự soạn cho học viên và, khi học viên đồng ý, theo dõi tiến độ của từng người.
