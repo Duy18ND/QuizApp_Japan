@@ -232,12 +232,16 @@ const readNote = (row: Record<string, unknown>): TutorNote => ({
   at: typeof row.tutor_note_at === 'string' ? row.tutor_note_at : '',
 });
 
-/** The server ran the member SQL before notes were added to it. */
-const isMissingNoteColumn = (error: { code?: string; message?: string }): boolean =>
-  error.code === '42703' || /tutor_note/.test(error.message ?? '');
+/** The server ran the member SQL before notes (or tutor reminders) were added to it. */
+const isMissingColumn = (error: { code?: string; message?: string }): boolean =>
+  error.code === '42703' || /tutor_note|allow_tutor_nudges/.test(error.message ?? '');
+
+/** null = the server has no reminder column yet (add_tutor_nudges.sql not run). */
+const readAllowNudges = (row: Record<string, unknown>): boolean | null =>
+  typeof row.allow_tutor_nudges === 'boolean' ? row.allow_tutor_nudges : null;
 
 export type Membership =
-  | { status: 'member'; report: LearnerReport; note: TutorNote }
+  | { status: 'member'; report: LearnerReport; note: TutorNote; allowNudges: boolean | null }
   | { status: 'none' }
   /** Offline, or the server has no member table yet. */
   | { status: 'unavailable' };
@@ -252,11 +256,12 @@ export async function getMyMembership(code: string, userId: string): Promise<Mem
         .eq('code', code)
         .eq('user_id', userId)
         .maybeSingle<Record<string, unknown>>();
-    let { data, error } = await query('report, tutor_note, tutor_note_at');
-    if (error && isMissingNoteColumn(error)) ({ data, error } = await query('report'));
+    let { data, error } = await query('report, tutor_note, tutor_note_at, allow_tutor_nudges');
+    if (error && isMissingColumn(error)) ({ data, error } = await query('report, tutor_note, tutor_note_at'));
+    if (error && isMissingColumn(error)) ({ data, error } = await query('report'));
     if (error) return { status: 'unavailable' };
     return data
-      ? { status: 'member', report: sanitizeReport(data.report), note: readNote(data) }
+      ? { status: 'member', report: sanitizeReport(data.report), note: readNote(data), allowNudges: readAllowNudges(data) }
       : { status: 'none' };
   } catch {
     return { status: 'unavailable' };
@@ -321,12 +326,16 @@ export interface RoadmapMember {
   updatedAt: string;
   report: LearnerReport;
   note: TutorNote;
+  /** The learner accepts reminders from the author (FR-76). */
+  allowNudges: boolean;
 }
 
 export interface MemberList {
   members: RoadmapMember[];
   /** False until the server has the note columns. */
   notes: boolean;
+  /** False until the server has the reminder table (add_tutor_nudges.sql). */
+  nudges: boolean;
 }
 
 export async function listRoadmapMembers(code: string): Promise<MemberList | null> {
@@ -339,11 +348,17 @@ export async function listRoadmapMembers(code: string): Promise<MemberList | nul
         .eq('code', code)
         .order('updated_at', { ascending: false })
         .returns<Record<string, unknown>[]>();
+    const base = 'user_id, display_name, report, updated_at';
     let notes = true;
-    let { data, error } = await query('user_id, display_name, report, updated_at, tutor_note, tutor_note_at');
-    if (error && isMissingNoteColumn(error)) {
+    let nudges = true;
+    let { data, error } = await query(`${base}, tutor_note, tutor_note_at, allow_tutor_nudges`);
+    if (error && isMissingColumn(error)) {
+      nudges = false;
+      ({ data, error } = await query(`${base}, tutor_note, tutor_note_at`));
+    }
+    if (error && isMissingColumn(error)) {
       notes = false;
-      ({ data, error } = await query('user_id, display_name, report, updated_at'));
+      ({ data, error } = await query(base));
     }
     if (error || !data) return null;
     const members = data.map((row) => ({
@@ -352,8 +367,9 @@ export async function listRoadmapMembers(code: string): Promise<MemberList | nul
       updatedAt: String(row.updated_at ?? ''),
       report: sanitizeReport(row.report),
       note: readNote(row),
+      allowNudges: readAllowNudges(row) ?? false,
     }));
-    return { members, notes };
+    return { members, notes, nudges };
   } catch {
     return null;
   }

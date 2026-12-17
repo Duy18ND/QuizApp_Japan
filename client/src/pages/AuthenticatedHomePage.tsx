@@ -16,6 +16,7 @@ import { CommunityReviewsSection } from '../components/home/CommunityReviewsSect
 import { CommunityStatsBar } from '../components/home/CommunityStatsBar';
 import { SkillTile, type SkillTileProps } from '../components/home/SkillTile';
 import { TodaySessionCard } from '../components/home/TodaySessionCard';
+import { TutorNudgeBanner } from '../components/home/TutorNudgeBanner';
 import { WeeklyRecapCard } from '../components/home/WeeklyRecapCard';
 import {
   ensureUnifiedStudySchedule,
@@ -634,6 +635,7 @@ export const AuthenticatedHomePage: React.FC = () => {
           </Badge>
         </div>
       </section>
+      <TutorNudgeBanner key={user.id} userId={user.id} />
       <CommunityStatsBar />
       <TodaySessionCard
         userId={user.id}

@@ -8,9 +8,11 @@ import webpush from 'npm:web-push@3.6.7';
 import {
   buildReminderMessage,
   pickTimezone,
+  selectNudgesToPush,
   shouldSendEvening,
   shouldSendNow,
   studyDayOf,
+  type PendingTutorNudge,
 } from './message.ts';
 
 // Provided by the Supabase Edge Runtime: keeps a background task alive after the response.
@@ -79,6 +81,10 @@ interface Activity {
 }
 
 type LocalParts = ReturnType<typeof getLocalParts>;
+
+/** Nhắc của gia sư cũ hơn mức này thì không gửi Push nữa (vẫn đánh dấu đã xử lý). */
+const NUDGE_MAX_AGE_MS = 12 * 60 * 60 * 1000;
+const NUDGE_BATCH = 500;
 
 /** The first notification of a slot still goes out if the cron run is up to this late. */
 const SLOT_CATCH_UP_MINUTES = 30;
@@ -502,6 +508,7 @@ async function handleRequest(req: Request): Promise<Response> {
   let slotSentCount = 0;
   let prunedCount = 0;
   let skippedCount = 0;
+  const prunedIds = new Set<string>();
 
   // Opening the app on any device of the user counts (phone, laptop…).
   const lastAppOpenByUser = new Map<string, number>();
@@ -690,6 +697,7 @@ async function handleRequest(req: Request): Promise<Response> {
 
     if (subscriptionGone) {
       await supabase.from('user_push_subscriptions').delete().eq('id', row.id);
+      prunedIds.add(row.id);
       prunedCount += 1;
       continue;
     }
@@ -711,7 +719,102 @@ async function handleRequest(req: Request): Promise<Response> {
     }
   }
 
-  return jsonResponse({ ok: true, sentCount, slotSentCount, prunedCount, skippedCount });
+  const activeSubs = prunedIds.size > 0 ? subs.filter((row) => !prunedIds.has(row.id)) : subs;
+  const nudgeResult = await pushTutorNudges(supabase, activeSubs, baseUrl, now);
+  prunedCount += nudgeResult.nudgePrunedCount;
+
+  return jsonResponse({
+    ok: true,
+    sentCount,
+    slotSentCount,
+    prunedCount,
+    skippedCount,
+    nudgeSentCount: nudgeResult.nudgeSentCount,
+    nudgeCount: nudgeResult.nudgeCount,
+  });
+}
+
+/**
+ * D) Gia sư nhắc học viên (FR-76): gửi Push cho nhắc có pushed_at null, mỗi học viên 1 thông báo,
+ * bỏ qua nếu học viên đã tắt nhắc sau khi gia sư bấm, rồi đánh dấu pushed_at kể cả khi học viên
+ * không bật Push (họ vẫn thấy lời nhắc trong app).
+ * Chưa chạy add_tutor_nudges.sql thì bảng chưa có: bỏ qua, không làm hỏng lượt quét.
+ */
+async function pushTutorNudges(
+  supabase: ReturnType<typeof createClient>,
+  subs: PushRow[],
+  baseUrl: string,
+  now: Date,
+): Promise<{ nudgeSentCount: number; nudgeCount: number; nudgePrunedCount: number }> {
+  const { data, error } = await supabase
+    .from('tutor_nudges')
+    .select('id, learner_id, code, study_day, created_at')
+    .is('pushed_at', null)
+    .order('created_at', { ascending: true })
+    .limit(NUDGE_BATCH);
+  if (error) {
+    console.warn('load tutor_nudges failed (add_tutor_nudges.sql not run?)', error.message);
+    return { nudgeSentCount: 0, nudgeCount: 0, nudgePrunedCount: 0 };
+  }
+  const nudges = (data ?? []) as PendingTutorNudge[];
+  if (nudges.length === 0) return { nudgeSentCount: 0, nudgeCount: 0, nudgePrunedCount: 0 };
+
+  // Kiểm tra lại allow_tutor_nudges phòng học viên vừa tắt nhắc trước khi cron chạy
+  const learnerIds = [...new Set(nudges.map((nudge) => nudge.learner_id))];
+  const { data: memberRows, error: memberErr } = await supabase
+    .from('shared_roadmap_members')
+    .select('code, user_id, allow_tutor_nudges')
+    .in('user_id', learnerIds)
+    .eq('allow_tutor_nudges', true);
+  if (memberErr) {
+    console.error('load shared_roadmap_members for nudges failed', memberErr.message);
+    return { nudgeSentCount: 0, nudgeCount: 0, nudgePrunedCount: 0 };
+  }
+  const allowedKeys = new Set<string>(
+    ((memberRows ?? []) as Array<{ code: string; user_id: string }>).map(
+      (row) => `${row.code}:${row.user_id}`,
+    ),
+  );
+
+  const subsByUser = new Map<string, PushRow[]>();
+  for (const row of subs) {
+    const list = subsByUser.get(row.user_id) ?? [];
+    list.push(row);
+    subsByUser.set(row.user_id, list);
+  }
+
+  // Mỗi học viên 1 thông báo. Nhắc quá cũ (cron dừng lâu) hoặc đã tắt nhắc chỉ đánh dấu, không gửi.
+  const learners = selectNudgesToPush(nudges, allowedKeys, now.getTime(), NUDGE_MAX_AGE_MS);
+
+  let nudgeSentCount = 0;
+  let nudgePrunedCount = 0;
+  for (const [learnerId, nudge] of learners) {
+    for (const row of subsByUser.get(learnerId) ?? []) {
+      try {
+        const result = await sendPush(webpush, row, {
+          title: '📣 Gia sư nhắc bạn',
+          body: 'Hôm nay học 10 phút nhé.',
+          url: `${baseUrl}/#/`,
+          tag: `nihongo-nudge-${nudge.study_day}`,
+        });
+        if (result === 'sent') nudgeSentCount += 1;
+        if (result === 'gone') {
+          await supabase.from('user_push_subscriptions').delete().eq('id', row.id);
+          nudgePrunedCount += 1;
+        }
+      } catch (pushErr: unknown) {
+        console.error('nudge push failed', row.id, pushErr);
+      }
+    }
+  }
+
+  const { error: markErr } = await supabase
+    .from('tutor_nudges')
+    .update({ pushed_at: now.toISOString() })
+    .in('id', nudges.map((nudge) => nudge.id));
+  if (markErr) console.error('mark tutor_nudges failed', markErr.message);
+
+  return { nudgeSentCount, nudgeCount: nudges.length, nudgePrunedCount };
 }
 
 Deno.serve(async (req) => {

@@ -146,10 +146,33 @@ test('luồng gia sư ↔ học viên: tạo lộ trình + bài tự soạn, chi
     await membersModal.getByRole('button', { name: 'Lưu nhận xét' }).click();
     await expect(tutorPage.getByText('Đã lưu nhận xét')).toBeVisible();
 
+    // Gia sư bấm Nhắc (FR-76): tối đa 1 lần/ngày nên nút chuyển sang "Đã nhắc"
+    await membersModal.getByRole('button', { name: `Nhắc ${LEARNER_USER.displayName}` }).click();
+    await expect(membersModal.getByRole('button', { name: `Đã nhắc ${LEARNER_USER.displayName}` })).toBeDisabled();
+    expect(server.nudges).toHaveLength(1);
+
     // 4. Học viên tải lại trang Lộ trình → thấy nhận xét của gia sư
     await learnerPage.reload();
     await expect(learnerPage.getByText('Nhận xét của gia sư')).toBeVisible();
     await expect(learnerPage.getByText(noteText)).toBeVisible();
+    const nudgeSwitch = learnerPage.getByRole('switch', { name: 'Nhận nhắc từ gia sư' });
+    await expect(nudgeSwitch).toHaveAttribute('aria-checked', 'true');
+
+    // Học viên mở Trang chủ → thấy lời nhắc của gia sư, đóng được
+    await learnerPage.goto('#/');
+    const nudgeBanner = learnerPage.getByRole('region', { name: 'Nhắc học từ gia sư' });
+    await expect(nudgeBanner.getByText('Gia sư nhắc: hôm nay học 10 phút nhé')).toBeVisible();
+    await expect(nudgeBanner.getByText('Lớp N5 Gia sư')).toBeVisible();
+    await nudgeBanner.getByRole('button', { name: 'Đóng lời nhắc của gia sư' }).click();
+    await expect(nudgeBanner).toBeHidden();
+
+    // Học viên tắt nhắc → gia sư tải lại thấy "Đã tắt nhắc"
+    await learnerPage.goto('#/roadmap');
+    await nudgeSwitch.click();
+    await expect(nudgeSwitch).toHaveAttribute('aria-checked', 'false');
+    expect(server.members.get(`${rawCode}:${LEARNER_USER.id}`)?.allow_tutor_nudges).toBe(false);
+    await membersModal.getByRole('button', { name: 'Tải lại' }).click();
+    await expect(membersModal.getByText('Đã tắt nhắc')).toBeVisible();
 
     // 5. Gia sư tải file .xlsx và xác nhận header ZIP ("PK")
     const [download] = await Promise.all([

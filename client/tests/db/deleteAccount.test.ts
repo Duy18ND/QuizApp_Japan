@@ -16,6 +16,7 @@ const FILES = [
   'migrations_manual/add_srs_tables.sql',
   'migrations_manual/add_smart_reminder_columns.sql',
   'migrations_manual/add_client_errors.sql',
+  'migrations_manual/add_tutor_nudges.sql',
 ];
 
 const CODE_A = 'AAAAAAAA';
@@ -73,6 +74,9 @@ async function createRealDatabase() {
     -- A học lộ trình của B, B học lộ trình của A
     insert into shared_roadmap_members (code, user_id, display_name) values
       ('${CODE_B}', '${A}', 'A'), ('${CODE_A}', '${B}', 'B');
+    -- mỗi gia sư nhắc học viên của mình một lần
+    insert into tutor_nudges (code, learner_id, tutor_id, study_day) values
+      ('${CODE_B}', '${A}', '${B}', current_date), ('${CODE_A}', '${B}', '${A}', current_date);
     -- mỗi người bấm "hữu ích" cho cả hai đánh giá, kể cả của chính mình
     insert into app_review_votes (review_id, user_id)
       select r.id, u.id from app_reviews r cross join auth.users u where u.id in ('${A}', '${B}');
@@ -120,7 +124,7 @@ describe('xóa tài khoản (FR-78)', () => {
     expect(setNull).toEqual(['audit_logs', 'client_errors']);
     expect(cascade).toEqual([
       'app_review_votes', 'app_reviews', 'profiles', 'quiz_attempts', 'shared_roadmap_members',
-      'shared_roadmaps', 'srs_cards', 'srs_review_logs', 'user_progress', 'user_push_subscriptions', 'user_reminders',
+      'shared_roadmaps', 'srs_cards', 'srs_review_logs', 'tutor_nudges', 'tutor_nudges', 'user_progress', 'user_push_subscriptions', 'user_reminders',
     ]);
     expect(foreignKeys).toHaveLength(setNull.length + cascade.length);
   });
@@ -143,12 +147,14 @@ describe('xóa tài khoản (FR-78)', () => {
 
     for (const fk of foreignKeys) expect([fk.table_name, await countOf(fk, A)]).toEqual([fk.table_name, 0]);
 
-    // B chỉ mất phần gắn với A: phiếu cho đánh giá của A, và báo cáo trong lộ trình A đã chia sẻ
+    // B chỉ mất phần gắn với A: phiếu cho đánh giá của A, báo cáo trong lộ trình A đã chia sẻ, và lời nhắc giữa hai người
     const after = new Map(await ofB());
     expect(after.get('app_review_votes')).toBe(1);
     expect(after.get('shared_roadmap_members')).toBe(0);
+    expect(after.get('tutor_nudges')).toBe(0);
+    const linkedToA = new Set(['app_review_votes', 'shared_roadmap_members', 'tutor_nudges']);
     for (const [table, count] of before) {
-      if (table !== 'app_review_votes' && table !== 'shared_roadmap_members') {
+      if (!linkedToA.has(table)) {
         expect([table, after.get(table)]).toEqual([table, count]);
       }
     }

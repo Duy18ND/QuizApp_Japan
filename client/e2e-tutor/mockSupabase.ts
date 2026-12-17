@@ -28,6 +28,15 @@ export interface StoredMemberRow {
   updated_at: string;
   tutor_note: string;
   tutor_note_at: string | null;
+  allow_tutor_nudges: boolean;
+}
+
+export interface StoredNudgeRow {
+  code: string;
+  learner_id: string;
+  tutor_id: string;
+  study_day: string;
+  created_at: string;
 }
 
 export const TUTOR_USER: MockUser = {
@@ -170,6 +179,7 @@ export interface MockSupabaseServer {
   readonly users: Map<string, MockUser>;
   readonly sharedRoadmaps: Map<string, StoredSharedRoadmap>;
   readonly members: Map<string, StoredMemberRow>;
+  readonly nudges: StoredNudgeRow[];
   readonly blockedExternalUrls: string[];
   handleSupabaseRoute(route: Route, fallbackUser: MockUser): Promise<void>;
 }
@@ -185,6 +195,7 @@ export function createMockSupabaseServer(initialUsers: MockUser[] = [TUTOR_USER,
   }
   const sharedRoadmaps = new Map<string, StoredSharedRoadmap>();
   const members = new Map<string, StoredMemberRow>();
+  const nudges: StoredNudgeRow[] = [];
   const blockedExternalUrls: string[] = [];
   let codeSeq = 0;
 
@@ -314,6 +325,7 @@ export function createMockSupabaseServer(initialUsers: MockUser[] = [TUTOR_USER,
           updated_at: now,
           tutor_note: prev?.tutor_note ?? '',
           tutor_note_at: prev?.tutor_note_at ?? null,
+          allow_tutor_nudges: prev?.allow_tutor_nudges ?? true,
         });
         await jsonReply(route, 200, true);
         return;
@@ -336,6 +348,45 @@ export function createMockSupabaseServer(initialUsers: MockUser[] = [TUTOR_USER,
         }
         prev.tutor_note = noteText;
         prev.tutor_note_at = new Date().toISOString();
+        await jsonReply(route, 200, true);
+        return;
+      }
+
+      // Gia sư nhắc học viên (FR-76): cùng quy tắc với add_tutor_nudges.sql
+      if (rpcName === 'send_tutor_nudge') {
+        const code = typeof body.p_code === 'string' ? body.p_code : '';
+        const learnerId = typeof body.p_user_id === 'string' ? body.p_user_id : '';
+        if (sharedRoadmaps.get(code)?.owner_id !== caller.id) {
+          await jsonReply(route, 400, { code: '42501', message: 'not roadmap owner' });
+          return;
+        }
+        const member = members.get(`${code}:${learnerId}`);
+        if (!member) {
+          await jsonReply(route, 400, { code: 'P0002', message: 'not a member' });
+          return;
+        }
+        if (!member.allow_tutor_nudges) {
+          await jsonReply(route, 400, { code: '42501', message: 'nudges disabled' });
+          return;
+        }
+        const studyDay = new Date().toISOString().slice(0, 10);
+        if (nudges.some((n) => n.code === code && n.learner_id === learnerId && n.study_day === studyDay)) {
+          await jsonReply(route, 400, { code: '54000', message: 'already nudged today' });
+          return;
+        }
+        nudges.push({ code, learner_id: learnerId, tutor_id: caller.id, study_day: studyDay, created_at: new Date().toISOString() });
+        await jsonReply(route, 200, true);
+        return;
+      }
+
+      if (rpcName === 'set_tutor_nudges') {
+        const code = typeof body.p_code === 'string' ? body.p_code : '';
+        const member = members.get(`${code}:${caller.id}`);
+        if (!member || typeof body.p_allow !== 'boolean') {
+          await jsonReply(route, 200, false);
+          return;
+        }
+        member.allow_tutor_nudges = body.p_allow;
         await jsonReply(route, 200, true);
         return;
       }
@@ -408,6 +459,12 @@ export function createMockSupabaseServer(initialUsers: MockUser[] = [TUTOR_USER,
             if (row.owner_id !== caller.id) continue;
             if (codeFilter && code !== codeFilter) continue;
             sharedRoadmaps.delete(code);
+            for (const [memberKey, member] of members.entries()) {
+              if (member.code === code) members.delete(memberKey);
+            }
+            for (let i = nudges.length - 1; i >= 0; i -= 1) {
+              if (nudges[i].code === code) nudges.splice(i, 1);
+            }
             deleted.push({ code });
           }
           await respondPostgrestRows(route, deleted);
@@ -442,6 +499,9 @@ export function createMockSupabaseServer(initialUsers: MockUser[] = [TUTOR_USER,
             if (codeFilter && row.code !== codeFilter) continue;
             if (userFilter && row.user_id !== userFilter) continue;
             members.delete(key);
+            for (let i = nudges.length - 1; i >= 0; i -= 1) {
+              if (nudges[i].code === row.code && nudges[i].learner_id === row.user_id) nudges.splice(i, 1);
+            }
             deleted.push({ code: row.code, user_id: row.user_id });
           }
           await respondPostgrestRows(route, deleted);
@@ -457,6 +517,22 @@ export function createMockSupabaseServer(initialUsers: MockUser[] = [TUTOR_USER,
           .filter((row) => (!userFilter || row.user_id === userFilter))
           .sort((a, b) => b.updated_at.localeCompare(a.updated_at))
           .map((row) => ({ ...row }));
+        await respondPostgrestRows(route, matched);
+        return;
+      }
+
+      if (table === 'tutor_nudges') {
+        // RLS: học viên chỉ đọc nhắc gửi cho mình khi vẫn đang bật nhận nhắc
+        const sinceRaw = url.searchParams.get('created_at');
+        const since = sinceRaw?.startsWith('gte.') ? sinceRaw.slice(4) : '';
+        const matched = nudges
+          .filter((row) => {
+            if (row.learner_id !== caller.id) return false;
+            if (since && row.created_at < since) return false;
+            return members.get(`${row.code}:${row.learner_id}`)?.allow_tutor_nudges === true;
+          })
+          .sort((a, b) => b.created_at.localeCompare(a.created_at))
+          .map((row) => ({ code: row.code, created_at: row.created_at }));
         await respondPostgrestRows(route, matched);
         return;
       }
@@ -477,6 +553,7 @@ export function createMockSupabaseServer(initialUsers: MockUser[] = [TUTOR_USER,
     users,
     sharedRoadmaps,
     members,
+    nudges,
     blockedExternalUrls,
     handleSupabaseRoute,
   };

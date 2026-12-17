@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   getMyMembership,
   joinSharedRoadmap,
@@ -6,8 +6,9 @@ import {
   type Membership,
   type TutorNote,
 } from '../../services/roadmapReportService';
+import { setTutorNudgesAllowed } from '../../services/sharedRoadmapService';
 import type { CustomRoadmapConfig } from '../../services/stageRoadmapService';
-import { Badge, Button, Modal, Notice, useToast } from '../ui';
+import { Badge, Button, Modal, Notice, Switch, useToast } from '../ui';
 
 interface LearnerShareControlProps {
   /** An imported roadmap with a short code. Give the component key={plan.id}. */
@@ -22,7 +23,17 @@ export function LearnerShareControl({ plan, userId }: LearnerShareControlProps) 
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<TutorNote | null>(null);
+  /** null = the server has no reminder column yet. */
+  const [allowNudges, setAllowNudges] = useState<boolean | null>(null);
+  const mountedRef = useRef(true);
   const code = plan.sharedCode;
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!code) return;
@@ -31,6 +42,7 @@ export function LearnerShareControl({ plan, userId }: LearnerShareControlProps) 
       if (cancelled) return;
       setStatus(membership.status);
       setNote(membership.status === 'member' && membership.note.text ? membership.note : null);
+      setAllowNudges(membership.status === 'member' ? membership.allowNudges : null);
     });
     return () => {
       cancelled = true;
@@ -42,12 +54,18 @@ export function LearnerShareControl({ plan, userId }: LearnerShareControlProps) 
   const join = async () => {
     setBusy(true);
     const result = await joinSharedRoadmap(userId, plan);
-    setBusy(false);
-    setConfirmOpen(false);
+    if (!mountedRef.current) return;
     if (result === 'saved') {
+      const membership = await getMyMembership(code, userId);
+      if (!mountedRef.current) return;
+      setBusy(false);
+      setConfirmOpen(false);
       setStatus('member');
+      setAllowNudges(membership.status === 'member' ? membership.allowNudges : null);
       return;
     }
+    setBusy(false);
+    setConfirmOpen(false);
     toast({
       title:
         result === 'own'
@@ -59,15 +77,26 @@ export function LearnerShareControl({ plan, userId }: LearnerShareControlProps) 
     });
   };
 
+  const toggleNudges = async (next: boolean) => {
+    setBusy(true);
+    const saved = await setTutorNudgesAllowed(code, next);
+    setBusy(false);
+    if (saved) setAllowNudges(next);
+    else toast({ title: 'Chưa lưu được, thử lại sau', tone: 'warning' });
+  };
+
   const leave = async () => {
     setBusy(true);
     const left = await removeRoadmapMember(code, userId);
+    if (!mountedRef.current) return;
     setBusy(false);
     if (left) {
       setStatus('none');
       setNote(null);
+      setAllowNudges(null);
+    } else {
+      toast({ title: 'Chưa ngừng được, thử lại sau', tone: 'warning' });
     }
-    else toast({ title: 'Chưa ngừng được, thử lại sau', tone: 'warning' });
   };
 
   if (status === 'member') {
@@ -79,6 +108,15 @@ export function LearnerShareControl({ plan, userId }: LearnerShareControlProps) 
             Ngừng gửi
           </Button>
         </div>
+        {allowNudges !== null && (
+          <Switch
+            className="basis-full sm:max-w-xs"
+            label="Nhận nhắc từ gia sư"
+            checked={allowNudges}
+            disabled={busy}
+            onChange={(next) => void toggleNudges(next)}
+          />
+        )}
         {note && (
           <Notice tone="info" className="basis-full">
             <p className="text-xs font-bold text-fg">

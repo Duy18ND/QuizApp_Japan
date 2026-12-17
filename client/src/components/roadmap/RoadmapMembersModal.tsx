@@ -11,6 +11,7 @@ import {
 import { findOwnShareCode, formatShortShareCode } from '../../services/sharedRoadmapService';
 import { buildXlsx, downloadBlob } from '../../utils/xlsxWriter';
 import { Badge, Button, Modal, Notice, Textarea, useToast } from '../ui';
+import { TutorNudgeButton } from './TutorNudgeButton';
 import { TutorRegularityTable } from './TutorRegularityTable';
 
 interface RoadmapMembersModalProps {
@@ -22,7 +23,7 @@ interface RoadmapMembersModalProps {
 
 type View =
   | { status: 'loading' | 'unshared' | 'error' }
-  | { status: 'ready'; code: string; members: RoadmapMember[]; notes: boolean };
+  | { status: 'ready'; code: string; members: RoadmapMember[]; notes: boolean; nudges: boolean };
 
 const stageLabel = (key: string): string =>
   key.startsWith('kana-') ? `Kana ${key.slice(6)}` : `Màn ${key.slice(1)}`;
@@ -199,7 +200,16 @@ export function RoadmapMembersModal({ planId, planName, userId, onClose }: Roadm
 
           {view.members.length === 0 && <p className="text-sm text-muted">Chưa có học viên.</p>}
 
-          {view.members.length > 0 && <TutorRegularityTable members={view.members} />}
+          {view.members.length > 0 && (
+            <TutorRegularityTable
+              members={view.members}
+              renderAction={
+                view.nudges
+                  ? (member) => <TutorNudgeButton key={`${member.userId}:${member.allowNudges}`} code={view.code} member={member} />
+                  : undefined
+              }
+            />
+          )}
 
           {missed.length > 0 && (
             <section className="space-y-1.5 rounded-xl border border-line bg-surface-2/55 p-3">

@@ -131,3 +131,32 @@ export function pickTimezone(chosen: boolean | null | undefined, savedZone: stri
   const ordered = chosen ? [saved, device] : [device, saved];
   return ordered.find(isValidTimezone) ?? FALLBACK_TIMEZONE;
 }
+
+/** Một dòng tutor_nudges chưa gửi Push (FR-76). */
+export interface PendingTutorNudge {
+  id: number;
+  learner_id: string;
+  code: string;
+  study_day: string;
+  created_at: string;
+}
+
+/**
+ * Lọc nhắc của gia sư cần gửi Push (FR-76): bỏ nhắc quá hạn, bỏ học viên đã tắt nhắc (`allow_tutor_nudges = false`),
+ * và gộp tối đa 1 thông báo cho mỗi học viên trong cùng lượt quét.
+ */
+export function selectNudgesToPush(
+  nudges: readonly PendingTutorNudge[],
+  allowedMemberKeys: ReadonlySet<string>,
+  nowMs: number,
+  maxAgeMs: number,
+): Map<string, PendingTutorNudge> {
+  const learners = new Map<string, PendingTutorNudge>();
+  for (const nudge of nudges) {
+    if (!allowedMemberKeys.has(`${nudge.code}:${nudge.learner_id}`)) continue;
+    const createdMs = Date.parse(nudge.created_at);
+    if (!Number.isFinite(createdMs) || nowMs - createdMs > maxAgeMs) continue;
+    if (!learners.has(nudge.learner_id)) learners.set(nudge.learner_id, nudge);
+  }
+  return learners;
+}
