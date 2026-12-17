@@ -11,7 +11,7 @@ Người xem: nhà tuyển dụng Nhật và người học tiếng Nhật. Quay
 | 5 | 0:36–0:48 | Mở Lịch học / đặt ngày thi JLPT mục tiêu quá gấp → hiện cảnh báo thiếu phút/ngày → bấm nút gợi ý tăng phút 1 chạm | 試験日から逆算し、1日の学習量を提案 | Tính ngược từ ngày thi, gợi ý phút/ngày 1 chạm |
 | 6 | 0:48–1:02 | Vào Lộ trình học (`/roadmap`), đổi mức 60 phút (tự chia nhiều phiên ngắn), mở Màn 1 xem 4 chặng học | 45〜120分は短いセッションに自動分割 | Học dài tự chia nhiều phiên ngắn dễ theo |
 | 7 | 1:02–1:14 | Về Trang chủ (tài khoản thật): dừng ở thẻ "Phiên hôm nay" + thẻ "Tổng kết tuần" (Chủ nhật) & chuỗi linh hoạt | 今日の学習と週次ふりかえりを1画面に | Phiên hôm nay & tổng kết tuần trên một màn hình |
-| 8 | 1:14–1:24 | (Cắt nhanh desktop) Mở Lộ trình riêng → Chia sẻ mã ngắn 8 ký tự cho học viên / xem bảng tiến độ & nút xuất `.xlsx` | 講師が自作教材を共有・進捗確認 | Gia sư chia sẻ bài bằng mã 8 ký tự & xuất Excel |
+| 8 | 1:14–1:24 | (Cắt nhanh desktop) Mở Lộ trình riêng → Chia sẻ mã ngắn 8 ký tự cho học viên / xem bảng "học đều", bấm "Nhắc" học viên & nút xuất `.xlsx` | 講師が自作教材を共有・学習継続確認とリマインド | Gia sư chia sẻ mã 8 ký tự, xem bảng học đều, nhắc học & xuất Excel |
 
 Chữ cuối (`1:24–1:30`), nền trơn: **"Nihongo 問 v2.0"** kèm **"JLPT N5–N3 · FSRS · Offline PWA · Tutor Sync"**.
 
@@ -21,6 +21,5 @@ Chữ cuối (`1:24–1:30`), nền trơn: **"Nihongo 問 v2.0"** kèm **"JLPT N
 - Bật hiển thị điểm chạm, tắt thông báo hệ thống thừa khỏi khung hình.
 
 ## Không nói trong video (app chưa làm hoặc chưa mở)
-- Không nói bảng "học đều" và nút nhắc học viên cho gia sư (`FR-75`, `FR-76` — đang chờ kiểm chứng `G1`).
 - Không nói nội dung N2/N1 đã hoàn thiện (hiện chỉ có khung).
 - Không nói nhắc thông báo tổng kết Chủ nhật tự đẩy qua Push (hiện hiển thị thẻ trên Trang chủ vào Chủ nhật).
