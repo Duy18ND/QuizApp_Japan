@@ -143,6 +143,7 @@ describe('buildTodaySessionPlan', () => {
       newCount: 0,
       nextLesson: null,
       estimatedMinutes: 0,
+      session: null,
     });
     expect(isTodaySessionDone(plan)).toBe(true);
     expect(formatTodaySessionSummary(plan)).toBe('');

@@ -2,7 +2,7 @@ import React from 'react';
 import { Chip, Field, Input } from '../ui';
 import { cn } from '../../lib/cn';
 import { ALL_DAYS_ORDERED } from '../../services/notificationService';
-import { DAILY_PACE_PRESETS, type DailyMinutesTarget } from '../../services/stageRoadmapService';
+import { DAILY_PACE_PRESETS, getDailySessions, type DailyMinutesTarget } from '../../services/stageRoadmapService';
 
 const DAY_PRESETS = [
   { label: 'Cả tuần', days: [1, 2, 3, 4, 5, 6, 0] },
@@ -19,11 +19,24 @@ interface SchedulePickerProps {
   onMinutesChange: (minutes: DailyMinutesTarget, recommendedStages: number) => void;
   /** Show "N buổi" under each pace; off for hand-built plans whose session count is fixed */
   showStageCount?: boolean;
+  /** Số buổi của từng mức, khi khác bảng mặc định (lộ trình chuẩn học dở từ trước) */
+  stagesFor?: (minutes: DailyMinutesTarget) => number;
   startDate: string;
   onStartDateChange: (date: string) => void;
   weekdays: number[];
   onWeekdaysChange: (days: number[]) => void;
 }
+
+/** Above 30 minutes a day is split into short sessions. */
+const SessionsHint: React.FC<{ minutes: DailyMinutesTarget }> = ({ minutes }) => {
+  const sessions = getDailySessions(minutes);
+  if (sessions.count === 1) return null;
+  return (
+    <p className="text-xs text-muted tabular">
+      Mỗi ngày {sessions.count} phiên × {sessions.minutes} phút
+    </p>
+  );
+};
 
 /** Minutes per day, start date and study days — shared by roadmap creation and settings. */
 export const SchedulePicker: React.FC<SchedulePickerProps> = ({
@@ -31,6 +44,7 @@ export const SchedulePicker: React.FC<SchedulePickerProps> = ({
   minutes,
   onMinutesChange,
   showStageCount = true,
+  stagesFor,
   startDate,
   onStartDateChange,
   weekdays,
@@ -42,12 +56,13 @@ export const SchedulePicker: React.FC<SchedulePickerProps> = ({
       <div className="grid grid-cols-5 gap-1.5">
         {DAILY_PACE_PRESETS.map((preset) => {
           const selected = minutes === preset.minutes;
+          const stages = stagesFor?.(preset.minutes) ?? preset.stages;
           return (
             <button
               key={preset.minutes}
               type="button"
               aria-pressed={selected}
-              onClick={() => onMinutesChange(preset.minutes, preset.stages)}
+              onClick={() => onMinutesChange(preset.minutes, stages)}
               className={cn(
                 'flex cursor-pointer flex-col items-center rounded-lg border py-2 transition-colors',
                 selected
@@ -56,11 +71,12 @@ export const SchedulePicker: React.FC<SchedulePickerProps> = ({
               )}
             >
               <span className="text-sm font-bold tabular">{preset.minutes}p</span>
-              {showStageCount && <span className="text-[11px] text-muted tabular">{preset.stages} buổi</span>}
+              {showStageCount && <span className="text-[11px] text-muted tabular">{stages} buổi</span>}
             </button>
           );
         })}
       </div>
+      <SessionsHint minutes={minutes} />
     </div>
 
     <Field label="Ngày bắt đầu" htmlFor={`${idPrefix}-start`}>

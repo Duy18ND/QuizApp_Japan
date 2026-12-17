@@ -45,6 +45,9 @@ import {
   calculateRoadmapForecast,
   createDefaultCustomConfig,
   getRecommendedFixedStageCount,
+  DAILY_MINUTES_OPTIONS,
+  formatDailyMinutesOption,
+  getDailySessions,
   getStageCountForDailyMinutes,
   STAGE_SKILL_META,
   type CurriculumTaskPreset,
@@ -108,7 +111,6 @@ interface CreateRoadmapWizardModalProps {
 }
 
 const LEVELS: StudyLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
-const MINUTE_OPTIONS: DailyMinutesTarget[] = [10, 15, 20, 25, 30];
 const REPEAT_OPTIONS: RepeatMinutesOption[] = [5, 10, 15];
 const AI_STAGE_COUNTS = [3, 5, 7, 10, 15, 20];
 const WEEKDAY_PRESETS: ReadonlyArray<{ label: string; days: number[] }> = [
@@ -372,8 +374,9 @@ export const CreateRoadmapWizardModal: React.FC<CreateRoadmapWizardModalProps> =
         startDate: compStartDate,
         studyWeekdays: compWeekdays,
         todayKey,
+        sessionsPerDay: getDailySessions(compMinutes).count,
       }),
-    [nonEmptyCompStages.length, compStartDate, compWeekdays, todayKey],
+    [compMinutes, nonEmptyCompStages.length, compStartDate, compWeekdays, todayKey],
   );
 
   const aiGeneratedPrompt = useMemo(
@@ -422,6 +425,7 @@ export const CreateRoadmapWizardModal: React.FC<CreateRoadmapWizardModalProps> =
         startDate: quickConfig.startDate,
         studyWeekdays: quickConfig.studyWeekdays,
         todayKey,
+        sessionsPerDay: getDailySessions(quickConfig.dailyMinutesTarget).count,
       }),
     [quickConfig, todayKey],
   );
@@ -1158,9 +1162,9 @@ export const CreateRoadmapWizardModal: React.FC<CreateRoadmapWizardModalProps> =
                     value={compMinutes}
                     onChange={(e) => setCompMinutes(Number(e.target.value) as DailyMinutesTarget)}
                   >
-                    {MINUTE_OPTIONS.map((m) => (
+                    {DAILY_MINUTES_OPTIONS.map((m) => (
                       <option key={m} value={m}>
-                        {m} phút / ngày
+                        {formatDailyMinutesOption(m)}
                       </option>
                     ))}
                   </Select>
@@ -1342,9 +1346,9 @@ export const CreateRoadmapWizardModal: React.FC<CreateRoadmapWizardModalProps> =
                   onChange={(e) => setAiMinutes(Number(e.target.value) as DailyMinutesTarget)}
                   className="h-8 text-xs"
                 >
-                  {MINUTE_OPTIONS.map((m) => (
+                  {DAILY_MINUTES_OPTIONS.map((m) => (
                     <option key={m} value={m}>
-                      {m}p / ngày
+                      {formatDailyMinutesOption(m)}
                     </option>
                   ))}
                 </Select>

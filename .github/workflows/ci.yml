@@ -51,12 +51,15 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - run: npx playwright test -c playwright.tutor.config.ts
 
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: playwright-report
-          path: client/playwright-report
+          path: |
+            client/playwright-report
+            client/playwright-report-tutor
           retention-days: 7
 
   lighthouse:

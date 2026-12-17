@@ -12,7 +12,7 @@ import { isJlptDatasetLoaded } from '../jlptDatasetLoader';
 import { loadSavedKanjiIds } from '../kanjiBookmarkService';
 import {
   generateStageMap,
-  getRecommendedFixedStageCount,
+  getFixedStageCount,
   loadStageRoadmapState,
   type RoadmapStage,
   type UserStageRoadmapState,
@@ -107,7 +107,7 @@ export function completedLessonLinks(state: UserStageRoadmapState, snapshot: Cms
         snapshot,
         startDate: state.fixedStartDate,
         dailyMinutesTarget: state.fixedDailyMinutesTarget,
-        totalStages: getRecommendedFixedStageCount(level, textbookId, state.fixedDailyMinutesTarget),
+        totalStages: getFixedStageCount(level, textbookId, state),
       }),
     ),
     ...[...customPlans.values()].flatMap((plan) =>

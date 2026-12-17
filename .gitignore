@@ -14,8 +14,10 @@ dist-ssr
 
 # Test output
 client/e2e/.dist
+client/e2e-tutor/.dist
 client/test-results
 client/playwright-report
+client/playwright-report-tutor
 client/.lighthouseci
 
 # Editor directories and files

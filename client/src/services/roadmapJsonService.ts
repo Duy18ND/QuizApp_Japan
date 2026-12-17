@@ -14,6 +14,7 @@ import type {
   StageSkill,
   StageTask,
 } from './stageRoadmapService';
+import { getDailySessions } from './stageRoadmapService';
 import type { StudyLevel } from './userLevelService';
 import { resolveActiveVocabTextbook } from '../data/vocabTextbookMeta';
 
@@ -140,6 +141,8 @@ export function buildAiRoadmapPrompt(options: AiPromptBuilderOptions): string {
   const vocabPerStage = Math.max(3, Math.min(20, Math.round(options.vocabPerStage || 6)));
   const quizzesPerStage = Math.max(3, Math.min(15, Math.round(options.quizzesPerStage || 5)));
 
+  const sessions = getDailySessions(options.dailyMinutesTarget);
+
   const requiredParts: string[] = [];
   if (options.includeVocab) {
     requiredParts.push(`- "vocab": đúng ${vocabPerStage} từ vựng mỗi Màn (có kanji, hiragana, meaning tiếng Việt, example tiếng Nhật).`);
@@ -234,6 +237,9 @@ export function buildAiRoadmapPrompt(options: AiPromptBuilderOptions): string {
     `- Trình độ: JLPT ${options.level}`,
     `- Tổng số Màn (buổi học): đúng ${stageCount} Màn (stageNumber từ 1 đến ${stageCount})`,
     `- Thời lượng mục tiêu mỗi ngày: ${options.dailyMinutesTarget} phút`,
+    ...(sessions.count > 1
+      ? [`- Mỗi ngày học ${sessions.count} Màn: mỗi Màn là một phiên ngắn khoảng ${sessions.minutes} phút`]
+      : []),
     ...(requiredParts.length > 0 ? requiredParts : ['- Mỗi Màn có ít nhất 5 từ vựng và 4 câu quiz.']),
     ...(options.extraNotes?.trim() ? [`- Ghi chú thêm của tôi: ${options.extraNotes.trim()}`] : []),
     ``,
@@ -298,15 +304,16 @@ function sanitizeLevel(raw: unknown, fallback: StudyLevel): StudyLevel {
 
 function sanitizeMinutes(raw: unknown): DailyMinutesTarget {
   const n = Number(raw);
-  if (n === 10 || n === 15 || n === 20 || n === 25 || n === 30) return n;
-  if (Number.isFinite(n)) {
-    if (n <= 12) return 10;
-    if (n <= 17) return 15;
-    if (n <= 22) return 20;
-    if (n <= 27) return 25;
-    return 30;
-  }
-  return 15;
+  if (!Number.isFinite(n)) return 15;
+  if (n <= 12) return 10;
+  if (n <= 17) return 15;
+  if (n <= 22) return 20;
+  if (n <= 27) return 25;
+  if (n <= 37) return 30;
+  if (n <= 52) return 45;
+  if (n <= 75) return 60;
+  if (n <= 105) return 90;
+  return 120;
 }
 
 function sanitizeWeekdays(raw: unknown): number[] {

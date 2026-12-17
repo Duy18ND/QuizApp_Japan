@@ -16,6 +16,7 @@ import { CommunityReviewsSection } from '../components/home/CommunityReviewsSect
 import { CommunityStatsBar } from '../components/home/CommunityStatsBar';
 import { SkillTile, type SkillTileProps } from '../components/home/SkillTile';
 import { TodaySessionCard } from '../components/home/TodaySessionCard';
+import { WeeklyRecapCard } from '../components/home/WeeklyRecapCard';
 import {
   ensureUnifiedStudySchedule,
   formatUnifiedReminderButtonLabel,
@@ -62,9 +63,10 @@ import {
   calculateRoadmapForecast,
   formatMmSs,
   generateStageMap,
+  getDailySessions,
   getActiveStageForMap,
   getEffectiveReminderSettings,
-  getRecommendedFixedStageCount,
+  getFixedStageCount,
   hasCompletedStageToday,
   loadStageRoadmapState,
   STAGE_ROADMAP_SYNC_EVENT,
@@ -258,11 +260,7 @@ export const AuthenticatedHomePage: React.FC = () => {
           snapshot: cmsSnapshot,
           startDate: stageRoadmapState.fixedStartDate,
           dailyMinutesTarget: stageRoadmapState.fixedDailyMinutesTarget,
-          totalStages: getRecommendedFixedStageCount(
-            activeLevel,
-            targetBookId,
-            stageRoadmapState.fixedDailyMinutesTarget,
-          ),
+          totalStages: getFixedStageCount(activeLevel, targetBookId, stageRoadmapState),
           studyWeekdays: stageRoadmapState.fixedStudyWeekdays,
           includeKanaStarter: stageRoadmapState.fixedIncludeKanaStarter,
         });
@@ -279,6 +277,7 @@ export const AuthenticatedHomePage: React.FC = () => {
       startDate: isCustom && cfg ? cfg.startDate : stageRoadmapState.fixedStartDate,
       studyWeekdays: effective.studyWeekdays,
       completedToday,
+      sessionsPerDay: getDailySessions(effective.dailyMinutesTarget).count,
     });
 
     return {
@@ -300,6 +299,7 @@ export const AuthenticatedHomePage: React.FC = () => {
       stages: stageMapSummary.stages,
       completedStages: stageRoadmapState.completedStages,
       completedTaskIds: stageRoadmapState.completedTaskIds,
+      sessionsPerDay: getDailySessions(stageMapSummary.dailyTargetMinutes).count,
     };
   }, [stageMapSummary, stageRoadmapState.completedStages, stageRoadmapState.completedTaskIds]);
 
@@ -641,6 +641,13 @@ export const AuthenticatedHomePage: React.FC = () => {
         snapshot={cmsSnapshot}
         streakDays={streakStats.currentStreak}
         completedStreakToday={streakStats.completedToday}
+      />
+      <WeeklyRecapCard
+        key={user.id}
+        userId={user.id}
+        completedDates={schedule.completedDates}
+        streakMode={schedule.streakMode}
+        streakDaysOfWeek={schedule.streakDaysOfWeek}
       />
       {grammarQuizOpen && (
         <Suspense fallback={null}>

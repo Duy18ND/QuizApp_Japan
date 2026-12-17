@@ -15,11 +15,15 @@ import type {
 import type { CmsSnapshot } from '../adminCmsService';
 import { getLocalDateKey } from '../notificationService';
 import {
+  countStagesDoneOn,
   generateStageMap,
-  getRecommendedFixedStageCount,
+  getDailySessions,
+  getEffectiveReminderSettings,
+  getFixedStageCount,
   loadStageRoadmapState,
   type RoadmapStage,
   type StageCompletionRecord,
+  type UserStageRoadmapState,
 } from '../stageRoadmapService';
 import type { StudyLevel } from '../userLevelService';
 
@@ -38,6 +42,8 @@ export interface TodayRoadmapInput {
   todayKey?: string;
   /** Ghi đè trạng thái đã hoàn thành chặng hôm nay; mặc định suy ra từ `completedStages` khớp `queue.day`. */
   completedToday?: boolean;
+  /** Số Màn mỗi ngày; mặc định 1. */
+  sessionsPerDay?: number;
 }
 
 function resolveNextLesson(
@@ -48,7 +54,7 @@ function resolveNextLesson(
 
   const doneToday =
     roadmap.completedToday ??
-    Object.values(roadmap.completedStages).some((record) => record.completedDate === todayKey);
+    countStagesDoneOn(roadmap.completedStages, todayKey) >= (roadmap.sessionsPerDay ?? 1);
   if (doneToday) return null;
 
   const nextStage = roadmap.stages.find((stage) => !roadmap.completedStages[stage.id]);
@@ -70,6 +76,13 @@ function resolveNextLesson(
   };
 }
 
+function resolveSession(roadmap: TodayRoadmapInput, todayKey: string): TodaySessionPlan['session'] {
+  const doneToday = countStagesDoneOn(roadmap.completedStages, todayKey);
+  const remaining = roadmap.stages.filter((stage) => !roadmap.completedStages[stage.id]).length;
+  const total = Math.min(roadmap.sessionsPerDay ?? 1, doneToday + remaining);
+  return total > 1 ? { current: doneToday + 1, total } : null;
+}
+
 /**
  * Tính kế hoạch "Phiên hôm nay" từ hàng đợi thẻ và lộ trình hiện có.
  * - Thẻ ôn (relearn + overdue + dueToday): ~10 giây/thẻ.
@@ -83,7 +96,8 @@ export function buildTodaySessionPlan(
 ): TodaySessionPlan {
   const reviewCount = queue.relearn.length + queue.overdue.length + queue.dueToday.length;
   const newCount = queue.fresh.length;
-  const nextLesson = resolveNextLesson(roadmap, roadmap?.todayKey ?? queue.day);
+  const todayKey = roadmap?.todayKey ?? queue.day;
+  const nextLesson = resolveNextLesson(roadmap, todayKey);
 
   const totalSeconds =
     reviewCount * SECONDS_PER_REVIEW_CARD +
@@ -97,6 +111,7 @@ export function buildTodaySessionPlan(
     newCount,
     nextLesson,
     estimatedMinutes,
+    session: roadmap && nextLesson ? resolveSession(roadmap, todayKey) : null,
   };
 }
 
@@ -128,6 +143,8 @@ export interface LoadTodayRoadmapOptions {
   studyLevel: StudyLevel | null;
   studyTextbookId?: string | null;
   snapshot: CmsSnapshot;
+  /** Dựng từ trạng thái này thay vì trạng thái đã lưu (để thử trước một thay đổi). */
+  state?: UserStageRoadmapState;
 }
 
 /**
@@ -138,7 +155,7 @@ export function loadTodayRoadmapInput(
   options: LoadTodayRoadmapOptions,
 ): TodayRoadmapInput | null {
   const { userId, studyLevel, studyTextbookId, snapshot } = options;
-  const roadmapState = loadStageRoadmapState(userId);
+  const roadmapState = options.state ?? loadStageRoadmapState(userId);
   const isCustom = roadmapState.activeMode === 'custom' && Boolean(roadmapState.customConfig);
   const cfg = roadmapState.customConfig;
 
@@ -179,11 +196,7 @@ export function loadTodayRoadmapInput(
           snapshot,
           startDate: roadmapState.fixedStartDate,
           dailyMinutesTarget: roadmapState.fixedDailyMinutesTarget,
-          totalStages: getRecommendedFixedStageCount(
-            activeLevel,
-            targetBookId,
-            roadmapState.fixedDailyMinutesTarget,
-          ),
+          totalStages: getFixedStageCount(activeLevel, targetBookId, roadmapState),
           studyWeekdays: roadmapState.fixedStudyWeekdays,
           includeKanaStarter: roadmapState.fixedIncludeKanaStarter,
         });
@@ -193,5 +206,6 @@ export function loadTodayRoadmapInput(
     completedStages: roadmapState.completedStages,
     completedTaskIds: roadmapState.completedTaskIds,
     todayKey: getLocalDateKey(),
+    sessionsPerDay: getDailySessions(getEffectiveReminderSettings(roadmapState).dailyMinutesTarget).count,
   };
 }

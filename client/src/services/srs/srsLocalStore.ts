@@ -279,6 +279,17 @@ export function openSrsStore(userId: string): Promise<SrsSyncStore> {
   return store;
 }
 
+/** Xóa hẳn kho thẻ của một tài khoản trên máy này. Tab khác đang mở kho sẽ tự đóng (onversionchange). */
+export async function deleteSrsStore(userId: string): Promise<void> {
+  openStores.delete(userId);
+  if (typeof indexedDB === 'undefined') return;
+  await new Promise<void>((resolve) => {
+    const request = indexedDB.deleteDatabase(`${DB_PREFIX}${userId}`);
+    // onblocked: trình duyệt tự xóa nốt khi kết nối cuối cùng đóng
+    request.onsuccess = request.onerror = request.onblocked = () => resolve();
+  });
+}
+
 // ---------------------------------------------------------------- Chấm thẻ
 
 /**

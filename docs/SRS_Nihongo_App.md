@@ -4,13 +4,13 @@
 | Thông tin tài liệu | Chi tiết |
 | :--- | :--- |
 | **Tên dự án** | **Nihongo 問** (`nihongo-mon` / `Quizz_App_NiHon`) |
-| **Phiên bản tài liệu** | `v2.2` (Số liệu thật của `v1.0.0` + Kế hoạch 14 tuần: `v1.1` → `v1.2` → `v2.0`) |
-| **Ngày cập nhật** | `15/12/2026` |
+| **Phiên bản tài liệu** | `v2.3` (Đồng bộ số liệu thật `v1.2.0` trên `main` và `v2.0` + nợ kỹ thuật `T74`–`T75` trên `develop`) |
+| **Ngày cập nhật** | `17/12/2026` |
 | **Chuẩn áp dụng** | ISO/IEC/IEEE 29148 & IEEE 830 |
 | **Mô hình thực hiện** | Dự án cá nhân — **tôi chịu trách nhiệm toàn bộ**: ý tưởng, đặc tả, thiết kế, duyệt code, CSDL/RLS, kiểm thử, deploy và vận hành. Code và nội dung được viết với sự hỗ trợ của công cụ AI (Claude Code, Gemini) — xem mục 9.1 |
 | **Lộ trình phát triển tiếp theo** | **14 tuần: 14/12/2026 – 21/03/2027** (Đợt 0 → `v1.1` → `v1.2` → `v2.0` → nợ kỹ thuật; nghỉ Tết 01–14/02/2027) |
 | **Bản triển khai trực tuyến** | https://duy18nd.github.io/QuizApp_Japan/ |
-| **Kiến trúc cốt lõi** | React 19 + TypeScript 6 + Vite 8 + Tailwind CSS v4 + Redux Toolkit + Supabase (PostgreSQL 16 bảng, dự kiến 19 bảng ở `v2.0`; Auth, RLS, RPC, Deno Edge Functions) + PWA Web Push |
+| **Kiến trúc cốt lõi** | React 19 + TypeScript 6 + Vite 8 + Tailwind CSS v4 + Redux Toolkit + Supabase (PostgreSQL 19 bảng, 21 hàm SQL/RPC/Trigger, 100% RLS, Auth, 2 Deno Edge Functions) + PWA Offline & Web Push |
 | **Tài liệu đi kèm** | [SRS_Nihongo_App.docx](./SRS_Nihongo_App.docx) · [Nihongo_Project_Management.xlsx](./Nihongo_Project_Management.xlsx) · [DESIGN.md](../DESIGN.md) · [schema.sql](../supabase/schema.sql) |
 
 ---
@@ -23,6 +23,7 @@
 | `v2.0` | `10/12/2026` | Chủ dự án (Tôi) | **Đồng bộ hoàn chỉnh bản phát hành `v1.0.0`** (Chế độ Dùng thử Demo Mode, hệ sinh thái Gia sư & Chia sẻ lộ trình `shared_roadmaps` / `shared_roadmap_members`, xuất `.xlsx` không thư viện, 57 test tự động Vitest/PGlite + Playwright E2E + CI/CD) và **đặc tả trọn bộ kế hoạch 2 tháng `v2.0.0`**: Hệ thống Lặp lại Ngắt quãng **SRS/FSRS-5** (`srs_cards`, `srs_review_logs`, `/review`), tái cấu trúc `StageRoadmapPage.tsx`, và mở rộng kiểm thử tự động lên 90+ test. |
 | `v2.1` | `10/12/2026` | Chủ dự án | Soát lại với git và code: sửa số trang (28 trang tải lười), số tệp/dòng, gỡ FR-38 (đã bỏ ngày 26/11), sửa mô tả CI và việc dùng AI. Chốt định vị (người đi làm bận 10–20 phút/ngày + gia sư tự do, mục 1.2). Thay kế hoạch 8 tuần bằng kế hoạch 14 tuần (`FR-59` – `FR-81`); đổi thiết kế đồng bộ SRS sang "lịch sử ôn là dữ liệu gốc". |
 | `v2.2` | `15/12/2026` | Chủ dự án | Thêm mục 9.4: tiến độ `FR-59` – `FR-67` kèm liên kết commit GitHub; Đợt 0 và `v1.1` đã làm xong phần code (T39–T57), còn T47 và T58. |
+| `v2.3` | `17/12/2026` | Chủ dự án | Đồng bộ đầy đủ mốc phát hành `v1.2.0` (`main`) và toàn bộ `v2.0` + nợ kỹ thuật (`FR-68`–`FR-81`, `T59`–`T75`) trên `develop`: cập nhật số liệu thật (`322` tệp nguồn, `29` trang tải lười, `19` bảng DB, `21` hàm SQL, `2` Edge Functions, `39` tệp Vitest / `645` passed, `20` lượt E2E + E2E gia sư + Lighthouse CI) và trạng thái DoD `v2.0`. |
 
 ---
 
@@ -142,22 +143,22 @@ Mini-game, xuất PDF, thi thử và tra từ được giữ nhưng không phả
 
 ## 2. Mô tả Tổng quan Hệ thống & Số liệu Kiểm chứng (Overall Description)
 
-### 2.1 Quy mô Mã nguồn, Học liệu & Kiểm thử thực tế (`v1.0.0` Verified Metrics)
-Số liệu đo trực tiếp trên kho mã nguồn `client/src`, `supabase/seed.json` và bộ test tự động tại thời điểm `10/12/2026`:
+### 2.1 Quy mô Mã nguồn, Học liệu & Kiểm thử thực tế (`v1.0.0` → `v2.0` Verified Metrics)
+Số liệu đo trực tiếp trên kho mã nguồn `client/src`, `supabase/`, và bộ test tự động (`10/12/2026` cho `v1.0.0` và `17/12/2026` trên `develop` cho `v2.0`):
 
-| Chỉ số | Giá trị thực tế (`v1.0.0`) | Mục tiêu `v2.0` (03/2027) | Ghi chú kiểm chứng |
+| Chỉ số | Thực tế `v1.0.0` (10/12) | Thực tế `v2.0` (17/12) | Ghi chú kiểm chứng |
 | :--- | ---: | ---: | :--- |
-| **Tệp mã nguồn (`client/src`)** | **265 tệp** | — | ~105.900 dòng `.ts/.tsx` (`78` components, `34` tệp trong `pages/`, `29` services, `75` data, `21` utils, `8` store, `7` hooks, `7` types) |
-| **Trang tải lười (lazy pages)** | **28 trang** | **29 trang** | Đếm `lazy(` trong `client/src/App.tsx`; thêm `/review` ở `v1.1` |
-| **Học phần (`units`)** | **97 học phần** | 97 học phần | N5: 43 · N4: 28 · N3: 24 · N2: 1 · N1: 1 |
-| **Từ vựng (`vocabularies`)** | **2.034 từ** | 2.034 từ | N5: 884 · N4: 560 · N3: 590 (4 bộ giáo trình tham khảo) |
-| **Chữ Hán (`kanjis`)** | **513 chữ** | 513 chữ | N5: 112 · N4: 177 · N3: 177 · N2: 23 · N1: 24 |
-| **Mẫu ngữ pháp (`grammar_rules`)** | **185 mẫu** | 185 mẫu | N5: 90 · N4: 48 · N3: 47 |
-| **Ngân hàng câu hỏi JLPT** | **470 câu** | 470 câu | N5: 161 · N4: 141 · N3: 168 (ghép 18 Full Test, 18 Mini Test, 12 NAT-TEST) |
-| **Bảng PostgreSQL (Supabase)** | **16 bảng** | **19 bảng** | Thêm `srs_review_logs`, `srs_cards` và `client_errors` ở `v1.2` |
-| **Hàm SQL / Trigger / RPC** | **14 hàm** | **~19 hàm** | Thêm trigger đếm lượt luyện, RPC ghi lịch sử ôn theo lô, tóm tắt thẻ đến hạn, ghi lỗi, xóa tài khoản |
-| **Edge Function (Deno)** | **1 hàm** | **1 hàm (nâng cấp)** | `send-study-reminders` bổ sung đếm thẻ SRS sắp quên |
-| **Kiểm thử tự động (Automated)** | **57 Vitest + 3 E2E (× 2 thiết bị)** | **≥ 90 Vitest + E2E học thử, SRS, gia sư** | Bổ sung test lõi (ngữ pháp, chấm điểm JLPT, gộp đồng bộ), lịch ôn, DB SRS |
+| **Tệp mã nguồn (`client/src`)** | **265 tệp** | **322 tệp** | Đếm `.ts/.tsx` trong `client/src` (đã tách `StageRoadmapPage.tsx` `2.958` → `448` dòng thành 13 module + 4 hook) |
+| **Trang tải lười (lazy pages)** | **28 trang** | **29 trang** | Đếm `lazy(` trong `client/src/App.tsx` (thêm `/review` ở `v1.1`, tách `HomePage` khách & `AuthenticatedHomePage`) |
+| **Học phần (`units`)** | **97 học phần** | **97 học phần** | N5: 43 · N4: 28 · N3: 24 · N2: 1 · N1: 1 |
+| **Từ vựng (`vocabularies`)** | **2.034 từ** | **2.034 từ** | N5: 884 · N4: 560 · N3: 590 (4 bộ giáo trình tham khảo) |
+| **Chữ Hán (`kanjis`)** | **513 chữ** | **513 chữ** | N5: 112 · N4: 177 · N3: 177 · N2: 23 · N1: 24 |
+| **Mẫu ngữ pháp (`grammar_rules`)** | **185 mẫu** | **185 mẫu** | N5: 90 · N4: 48 · N3: 47 |
+| **Ngân hàng câu hỏi JLPT** | **470 câu** | **470 câu** | N5: 161 · N4: 141 · N3: 168 (ghép 18 Full Test, 18 Mini Test, 12 NAT-TEST; nạp lười `data-jlpt`) |
+| **Bảng PostgreSQL (Supabase)** | **16 bảng** | **19 bảng** | `16` trong `schema.sql` + `srs_review_logs`, `srs_cards`, `client_errors` (100% bật RLS trên Supabase thật) |
+| **Hàm SQL / Trigger / RPC** | **14 hàm** | **21 hàm** | Đếm hàm `public.*` duy nhất trong `schema.sql` + `migrations_manual/*.sql` |
+| **Edge Function (Deno)** | **1 hàm** | **2 hàm** | `send-study-reminders` (v10, `CRON_SECRET`, đếm thẻ đến hạn) · `delete-account` (v1, xóa sạch tài khoản) |
+| **Kiểm thử tự động (Automated)** | **57 Vitest + 3 E2E (× 2)** | **645 Vitest (`39` tệp) + 20 E2E + Tutor E2E** | `30` tệp unit + `9` tệp PGlite DB (`2` expected fail ở `conjugator.ts`); `10` kịch bản E2E × 2 thiết bị + `1` luồng gia sư 2 trình duyệt + Lighthouse CI |
 
 ### 2.2 Bối cảnh Hệ thống & Phụ thuộc Ngoài
 - **Static Frontend Hosting:** Triển khai hoàn toàn tĩnh trên **GitHub Pages** (`HashRouter`), không có máy chủ Node/Java riêng nên toàn bộ kiểm soát quyền phải đặt ở tầng **PostgreSQL RLS & RPC `SECURITY DEFINER`**.
@@ -712,38 +713,48 @@ Prompt cho từng task nằm trong tệp `docs/Nihongo_AI_Prompts_v2.md` (lưu c
 
 > Tổng: **37 task (`T39` – `T75`) · 191 giờ** (~16 giờ/tuần trong 12 tuần làm việc, không tính Tết). Chi tiết từng task, model AI phụ trách và trạng thái theo dõi trong [Nihongo_Project_Management.xlsx](./Nihongo_Project_Management.xlsx) (sheet `Tính năng`, `Task theo tuần`, `Kế hoạch tuần`).
 
-### 9.4 Tiến độ thực hiện (cập nhật 15/12/2026)
+### 9.4 Tiến độ thực hiện (cập nhật 17/12/2026)
 
-Đối chiếu từng yêu cầu với commit trên nhánh `develop` của https://github.com/Duy18ND/QuizApp_Japan (bấm số commit để xem thay đổi). Mỗi dòng ứng với một mục trong 5.13, 5.14 hoặc 5.17.
+Đối chiếu từng yêu cầu với commit trên nhánh `develop` / `main` của https://github.com/Duy18ND/QuizApp_Japan (bấm số commit để xem thay đổi). Mỗi dòng ứng với một mục trong 5.13–5.17.
 
 | Yêu cầu | Nội dung | Task | Trạng thái | Commit |
 | :--- | :--- | :---: | :--- | :--- |
-| **FR-59** | Đếm số liệu cộng đồng chính xác | T44 | Đã làm; SQL đã chạy trên Supabase thật 15/12 | [`be1a119`](https://github.com/Duy18ND/QuizApp_Japan/commit/be1a1196156511ca9f93232929d2aacd09758f6b) |
-| **FR-60** | Thanh số liệu cộng đồng ở đầu trang | T45 | Đã làm | [`f7fd49f`](https://github.com/Duy18ND/QuizApp_Japan/commit/f7fd49f5c8062f00b0d49cc37ded3cc852cb58af) |
-| **FR-77** | Báo lỗi khi ghi Supabase thất bại | T41 | Đã làm | [`6ed6667`](https://github.com/Duy18ND/QuizApp_Japan/commit/6ed66673672ddcacdbe16534f60e8fb0e348b9b0) |
-| **FR-79** | `CRON_SECRET` bắt buộc cho lịch nhắc học | T42 | Đã làm; chưa deploy | [`c58f875`](https://github.com/Duy18ND/QuizApp_Japan/commit/c58f8752c4c58153fb0c355c6eca88000d22fbe3) |
-| **FR-81** | Test lõi (gộp dữ liệu, chấm JLPT, sinh bài ngữ pháp), `npm audit` | T43, T46 | Đã làm | [`0dfd26e`](https://github.com/Duy18ND/QuizApp_Japan/commit/0dfd26eacdc8d783e5e5ea3815632d6207e82372), [`8536b74`](https://github.com/Duy18ND/QuizApp_Japan/commit/8536b74d6e8611b60b839df9b3d91c3069ac5da4), [`f6c9b2a`](https://github.com/Duy18ND/QuizApp_Japan/commit/f6c9b2aa3089c5b8e7a4c0c364adc966f29716ae), [`f8d172d`](https://github.com/Duy18ND/QuizApp_Japan/commit/f8d172d4bc6810710628638058ca934436bf5c42) |
-| **FR-64** | Lõi lịch ôn FSRS (`srsEngine`) | T48, T49 | Đã làm | [`e89e590`](https://github.com/Duy18ND/QuizApp_Japan/commit/e89e590652f6199a968fc26cc1fff414217f4551) |
-| **FR-65** | Ngày học đổi lúc 4:00 theo múi giờ người dùng | T50 | Đã làm | [`68e66ce`](https://github.com/Duy18ND/QuizApp_Japan/commit/68e66ce0a75349b936add330edca1c656c8fc1e6) |
-| **FR-66** | Kho thẻ cục bộ, tự nạp thẻ, hàng đợi mỗi ngày | T51 | Đã làm | [`49881ac`](https://github.com/Duy18ND/QuizApp_Japan/commit/49881ac60bfee9248ba7834d4ee77afd40e53b8a) |
-| **FR-67** | Màn `/review` và "Phiên hôm nay" | T52, T53 | Đã làm | [`d0cd6c4`](https://github.com/Duy18ND/QuizApp_Japan/commit/d0cd6c41129ad935514406266eeb856d8668569a), [`f5cec0b`](https://github.com/Duy18ND/QuizApp_Japan/commit/f5cec0bf27deb23c6b811837505ab2b254b46c67), [`1a58c51`](https://github.com/Duy18ND/QuizApp_Japan/commit/1a58c51124d7f469559fdc26d91372b3ee37724d) |
-| **FR-61** | Nút "Học thử 5 phút" vào 12 thẻ N5 mẫu | T54 | Đã làm | [`ba62f6c`](https://github.com/Duy18ND/QuizApp_Japan/commit/ba62f6c1060950351cf03a785f05cf90f9a5b099) |
-| **FR-62** | Giữ tiến độ dùng thử khi tạo tài khoản | T55 | Đã làm; chưa thử với Supabase thật | [`ea865d0`](https://github.com/Duy18ND/QuizApp_Japan/commit/ea865d067c66fce70bbe6a7b6ec45a3f8c4384f5) |
-| **FR-63** | Thẻ mời đăng nhập ở màn tổng kết | T56 | Đã làm | [`894662b`](https://github.com/Duy18ND/QuizApp_Japan/commit/894662bee2617dacb8e3b08eb1356d96d27f7037) |
-| **FR-61 – FR-63, FR-67** | E2E luồng học thử → ôn tập → tạo tài khoản | T57 | Đã làm; 12 E2E xanh | [`894662b`](https://github.com/Duy18ND/QuizApp_Japan/commit/894662bee2617dacb8e3b08eb1356d96d27f7037) |
+| **FR-59** | Đếm số liệu cộng đồng chính xác | T44 | Hoàn thành; SQL đã chạy Supabase thật 15/12, phát hành `v1.2.0` | [`be1a119`](https://github.com/Duy18ND/QuizApp_Japan/commit/be1a1196156511ca9f93232929d2aacd09758f6b) |
+| **FR-60** | Thanh số liệu cộng đồng ở đầu trang | T45 | Hoàn thành (`v1.2.0`) | [`f7fd49f`](https://github.com/Duy18ND/QuizApp_Japan/commit/f7fd49f5c8062f00b0d49cc37ded3cc852cb58af) |
+| **FR-77** | Báo lỗi khi ghi Supabase thất bại + bảng `client_errors` & tab Admin | T41, T63 | Hoàn thành; SQL & RLS chạy thật 17/12 (`v1.2.0`) | [`6ed6667`](https://github.com/Duy18ND/QuizApp_Japan/commit/6ed66673672ddcacdbe16534f60e8fb0e348b9b0), [`16923ac`](https://github.com/Duy18ND/QuizApp_Japan/commit/16923ac62ad698bfb54b19d7310f95a2e1f781e4), [`1638719`](https://github.com/Duy18ND/QuizApp_Japan/commit/1638719c8f85e0532d991f63b7c9ce5f590bb77c) |
+| **FR-79** | `CRON_SECRET` bắt buộc cho lịch nhắc học | T42 | Hoàn thành; đã deploy Edge Function v10, smoke-test `401` | [`c58f875`](https://github.com/Duy18ND/QuizApp_Japan/commit/c58f8752c4c58153fb0c355c6eca88000d22fbe3) |
+| **FR-64** | Lõi lịch ôn FSRS (`srsEngine`) | T48, T49 | Hoàn thành (`v1.2.0`) | [`e89e590`](https://github.com/Duy18ND/QuizApp_Japan/commit/e89e590652f6199a968fc26cc1fff414217f4551) |
+| **FR-65** | Ngày học đổi lúc 4:00 theo múi giờ người dùng | T50 | Hoàn thành (`v1.2.0`) | [`68e66ce`](https://github.com/Duy18ND/QuizApp_Japan/commit/68e66ce0a75349b936add330edca1c656c8fc1e6) |
+| **FR-66** | Kho thẻ cục bộ, tự nạp thẻ, hàng đợi mỗi ngày | T51 | Hoàn thành (`v1.2.0`) | [`49881ac`](https://github.com/Duy18ND/QuizApp_Japan/commit/49881ac60bfee9248ba7834d4ee77afd40e53b8a) |
+| **FR-67** | Màn `/review` và "Phiên hôm nay" | T52, T53 | Hoàn thành (`v1.2.0`) | [`d0cd6c4`](https://github.com/Duy18ND/QuizApp_Japan/commit/d0cd6c41129ad935514406266eeb856d8668569a), [`f5cec0b`](https://github.com/Duy18ND/QuizApp_Japan/commit/f5cec0bf27deb23c6b811837505ab2b254b46c67), [`1a58c51`](https://github.com/Duy18ND/QuizApp_Japan/commit/1a58c51124d7f469559fdc26d91372b3ee37724d) |
+| **FR-61** | Nút "Học thử 5 phút" vào 12 thẻ N5 mẫu | T54 | Hoàn thành (`v1.2.0`) | [`ba62f6c`](https://github.com/Duy18ND/QuizApp_Japan/commit/ba62f6c1060950351cf03a785f05cf90f9a5b099) |
+| **FR-62** | Giữ tiến độ dùng thử khi tạo tài khoản | T55 | Hoàn thành (`v1.2.0`, đã kiểm thử bản preview) | [`ea865d0`](https://github.com/Duy18ND/QuizApp_Japan/commit/ea865d067c66fce70bbe6a7b6ec45a3f8c4384f5) |
+| **FR-63** | Thẻ mời đăng nhập ở màn tổng kết + E2E học thử/ôn tập | T56, T57 | Hoàn thành (`v1.2.0`) | [`894662b`](https://github.com/Duy18ND/QuizApp_Japan/commit/894662bee2617dacb8e3b08eb1356d96d27f7037) |
+| **FR-68** | Lưu lịch sử ôn lên cloud (`srs_review_logs`, `srs_cards`), đồng bộ đa thiết bị & offline queue | T59, T60 | Hoàn thành; SQL & RLS chạy thật 17/12 (`v1.2.0`) | [`f9be71d`](https://github.com/Duy18ND/QuizApp_Japan/commit/f9be71d23315071a5f8498f19dbda33cb2d708b6), [`0126392`](https://github.com/Duy18ND/QuizApp_Japan/commit/012639281b89aa13508d68df719b6754fc885b34) |
+| **FR-69** | Học offline bằng Service Worker (`asset-manifest.json`) + E2E `offline.spec.ts` | T61 | Hoàn thành (`v1.2.0`) | [`768f6f2`](https://github.com/Duy18ND/QuizApp_Japan/commit/768f6f26e6c85d9fb733f9dbf593862d8b095ed9) |
+| **FR-70** | Thông báo thông minh theo thẻ đến hạn & múi giờ (`add_smart_reminder_columns.sql`) | T62 | Hoàn thành; SQL + Edge Function v10 đang chạy thật (`v1.2.0`) | [`79b7f5f`](https://github.com/Duy18ND/QuizApp_Japan/commit/79b7f5f67baf0043c396c12495494b9bb23942fb) |
+| **FR-71** | Chuỗi học linh hoạt: nghỉ 1 ngày/tuần, `custom_weekly`, sửa lỗi 0:00–4:00 | T64 | Hoàn thành (`v1.2.0`) | [`3062d64`](https://github.com/Duy18ND/QuizApp_Japan/commit/3062d6451685fd2f95c21cbccff0fe7f45004805), [`69f591b`](https://github.com/Duy18ND/QuizApp_Japan/commit/69f591b8f28fbd1a8c31a352427369e528878fe0) |
+| **FR-72** | Lộ trình tính ngược từ ngày thi (`examPlanner.ts`), gợi ý phút/ngày + E2E | T66 | Hoàn thành trên `develop` | [`8db3342`](https://github.com/Duy18ND/QuizApp_Japan/commit/8db334258081f1e2872d8d8f36ffd9fd0d54752a) |
+| **FR-73** | Thời lượng 45–120 phút/ngày chia nhiều phiên ngắn + khóa test 10/20/30p | T67 | Hoàn thành trên `develop` | [`f386bde`](https://github.com/Duy18ND/QuizApp_Japan/commit/f386bdec2496d1ae1132186b56a90b29c965475f), [`65eecd3`](https://github.com/Duy18ND/QuizApp_Japan/commit/65eecd38e85b8e910eea0f02766ef0d8b3b4a5c2), [`612326a`](https://github.com/Duy18ND/QuizApp_Japan/commit/612326a4c66015d9d038e66891d0d284bf28fa0f) |
+| **FR-74** | Thẻ tổng kết tuần vào Chủ nhật (`WeeklyRecapCard`) | T71 | Hoàn thành trên `develop` (nhắc push Chủ nhật để sau) | [`1a8a456`](https://github.com/Duy18ND/QuizApp_Japan/commit/1a8a45679f18dd85a907385a3442639413d55a93) |
+| **FR-75, FR-76** | Bảng "học đều" & nút nhắc học viên cho gia sư | T68, T69 | Chưa làm — chờ kết quả phỏng vấn `G1` (`T47`) | — |
+| **FR-78, NFR-17** | Người dùng tự xóa tài khoản và toàn bộ dữ liệu (`delete-account` Edge Function + PGlite) | T70 | Đã deploy production + 4/4 smoke test; chờ xóa thử 1 tài khoản phụ | [`3b0fb96`](https://github.com/Duy18ND/QuizApp_Japan/commit/3b0fb9674596261a62b7f90f7111d42fccf229d8), [`7f1aeca`](https://github.com/Duy18ND/QuizApp_Japan/commit/7f1aeca6533316bb08783bd308d98f7c7e3e8dce), [`ddcca55`](https://github.com/Duy18ND/QuizApp_Japan/commit/ddcca55eac8c027cdd3e4f4a54969caa4df96061) |
+| **FR-80** | Viết E2E hành vi rồi tách `StageRoadmapPage.tsx` (`2.958` → `448` dòng, cả 19 tệp `< 450` dòng) | T74 | Hoàn thành trên `develop` (review chéo `Gemini 4 Carbon High`) | [`9a7953f`](https://github.com/Duy18ND/QuizApp_Japan/commit/9a7953f2a17cb406bcd6e5208de16e8e9905b0d0), [`5c87e56`](https://github.com/Duy18ND/QuizApp_Japan/commit/5c87e56106e6752f98699e79559492943994d38c) |
+| **FR-81** | Test lõi (`deviceSyncMerge`, JLPT 180, ngữ pháp), `npm audit`, Lighthouse CI + badge, E2E gia sư 2 trình duyệt | T43, T46, T72, T75 | Hoàn thành trên `develop` (`CI #50007261080` xanh 3/3) | [`0dfd26e`](https://github.com/Duy18ND/QuizApp_Japan/commit/0dfd26eacdc8d783e5e5ea3815632d6207e82372), [`8536b74`](https://github.com/Duy18ND/QuizApp_Japan/commit/8536b74d6e8611b60b839df9b3d91c3069ac5da4), [`f6c9b2a`](https://github.com/Duy18ND/QuizApp_Japan/commit/f6c9b2aa3089c5b8e7a4c0c364adc966f29716ae), [`f8d172d`](https://github.com/Duy18ND/QuizApp_Japan/commit/f8d172d4bc6810710628638058ca934436bf5c42), [`5465aee`](https://github.com/Duy18ND/QuizApp_Japan/commit/5465aeea348856a206cf99f7d6592bcaf9dcf78d), [`fc5c396`](https://github.com/Duy18ND/QuizApp_Japan/commit/fc5c396b3f8772028823bd1c331a6f1e4b67e59b) |
 
-Kiểm thử tại 15/12/2026: 341 Vitest (22 tệp) + 6 kịch bản E2E chạy trên 2 thiết bị (12 lượt), `npm run lint` và `npx tsc -b` sạch.
+Kiểm thử tại 17/12/2026 (`develop` `5c87e56`, `CI #50007261080` xanh 3/3): **`645` Vitest passed** (`39` tệp: `30` unit + `9` PGlite DB; `2` expected fail ở `conjugator.ts`), **`10` kịch bản E2E × 2 thiết bị (`20` lượt)**, **`1` luồng E2E gia sư 2 trình duyệt** (`playwright.tutor.config.ts`), **Lighthouse CI**, `npm run lint` (`0` lỗi/`0` cảnh báo trên `375` tệp) và `npx tsc -b` sạch.
 
-Chưa làm: T47 (phỏng vấn G1, G2), T58 (tự dùng 3 ngày, phát hành `v1.1.0`, video demo), FR-68 và các FR của `v1.2` trở đi.
-
-DoD `v1.1` (mục 10.3), phần riêng của bản: phiên ôn demo bằng bàn phím đã có E2E; test 1.000 chuỗi lịch ôn xanh; mục "học thử → tạo tài khoản không mất tiến độ" mới kiểm bằng unit test và E2E tới bước lưu bản chụp, còn chờ thử với tài khoản Supabase thật.
+Còn lại ngoài code: `T47` (phỏng vấn `G1`/`G2` quyết định `T68`–`T69`), test tay xóa 1 tài khoản phụ (`T70`), kiểm thử thêm PWA/Push trên điện thoại thật HTTPS, quay video demo (`T58`/`T73`) và chốt tag phát hành `v2.0.0`.
 
 ---
 
 ## 10. Quản trị Rủi ro, Triển khai CI/CD & Tiêu chí Nghiệm thu (Risks, CI/CD & DoD)
 
 ### 10.1 Quy trình CI/CD & Kiểm thử Tự động (`.github/workflows/ci.yml` & `deploy.yml`)
-1. **Nhánh `develop` & Pull Request vào `main` (`ci.yml`):** Tự động cài Node 22 → chạy `npm run lint` (`oxlint`) → `npx tsc -b` (kiểm tra kiểu gồm cả test) → `npm test` (`vitest run`: Unit + PGlite PostgreSQL) → `npm run test:e2e` (Playwright Chromium trên bản build không kết nối CSDL thật).
+1. **Nhánh `develop` & Pull Request vào `main` (`ci.yml`):** Chạy 3 job song song/chuỗi trên Node 22:
+   - `check`: `npm run lint` (`oxlint`), `npx tsc -b` (gồm cả test), `npm test` (`vitest run`: Unit + PGlite PostgreSQL).
+   - `e2e`: `npm run test:e2e` (Playwright Desktop + Mobile không kết nối CSDL thật) và `npx playwright test -c playwright.tutor.config.ts` (luồng gia sư ↔ học viên 2 trình duyệt với Supabase giả lập).
+   - `lighthouse`: `npm run build` rồi đo hiệu năng & trợ năng bằng `@lhci/cli@0.15.1`.
 2. **Triển khai chính thức (`deploy.yml` khi push lên `main`):** Chạy `npm run lint` và `npm test` (không chạy E2E — E2E đã chạy ở `ci.yml` trước khi merge) rồi build production với 3 secrets (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_VAPID_PUBLIC_KEY`) và đẩy `./client/dist` lên GitHub Pages (có cơ chế retry sau 20 giây nếu gặp lỗi 5xx tạm thời).
 3. **Giữ kết nối Supabase (`supabase-keepalive.yml`):** Tự động ping định kỳ tránh Supabase Free Tier tự tạm dừng dự án sau 7 ngày không hoạt động.
 
@@ -764,13 +775,13 @@ DoD `v1.1` (mục 10.3), phần riêng của bản: phiên ôn demo bằng bàn 
 | **RSK-11** | Google OAuth bị chặn trong WebView Zalo/Messenger; iOS ngắt Web Push | Trung bình | Hướng dẫn mở trình duyệt ngoài; `EdgeRuntime.waitUntil()`. |
 ### 10.3 Tiêu chí Nghiệm thu mỗi Bản phát hành (Definition of Done)
 **Áp dụng cho mọi bản (`v1.1`, `v1.2`, `v2.0`):**
-- [ ] Các FR của bản đó đạt tiêu chí nghiệm thu; không hồi quy `FR-01` – `FR-58`.
-- [ ] `npm run lint`, `npx tsc -b`, `npm test`, `npm run test:e2e` xanh trên GitHub Actions.
-- [ ] Migration mới chạy 2 lần liên tiếp trên PGlite không lỗi; tôi đã chạy lên Supabase thật.
-- [ ] Tôi tự dùng bản mới 3 ngày trên điện thoại và máy tính.
-- [ ] Cập nhật `CHANGELOG.md`, README 3 ngôn ngữ (nếu có thay đổi người dùng thấy) và file Excel; tạo tag git.
+- [x] Các FR trong phạm vi bản (`v1.1`–`v1.2` trên `main`; `FR-72`, `FR-73`, `FR-74`, `FR-78`, `FR-80`, `FR-81` trên `develop`) đạt tiêu chí nghiệm thu; không hồi quy `FR-01` – `FR-58`. *(Riêng `FR-75`, `FR-76` giữ sau cổng `G1`.)*
+- [x] `npm run lint`, `npx tsc -b`, `npm test`, `npm run test:e2e` + `playwright.tutor.config.ts` + Lighthouse CI xanh trên GitHub Actions (`CI #50007261080`).
+- [x] Migration mới chạy 2 lần liên tiếp trên PGlite không lỗi; đã chạy và kiểm RLS lên Supabase thật (`15/12` & `17/12`).
+- [ ] Tôi tự dùng bản `v2.0` trên điện thoại và máy tính trước khi chốt release (và test tay xóa 1 tài khoản phụ `T70`).
+- [ ] Cập nhật `CHANGELOG.md`, README 3 ngôn ngữ *(đã xong bản `2.0.0` trên `develop`)*, file Excel, quay video demo và gắn tag `v2.0.0` trên `main`.
 
 **Riêng từng bản:**
-- [ ] `v1.1`: phiên 10 thẻ demo hoàn thành bằng bàn phím; học thử → tạo tài khoản không mất tiến độ; test 1.000 chuỗi lịch ôn xanh.
-- [ ] `v1.2`: tắt mạng vẫn ôn được và đồng bộ lại khi có mạng; Web Push hiển thị đúng số thẻ trên Android và iOS PWA.
-- [ ] `v2.0`: xóa tài khoản không để lại dữ liệu; Lighthouse CI chạy trong `ci.yml`; ≥ 90 test Vitest.
+- [x] `v1.1`: phiên 12 thẻ demo hoàn thành bằng bàn phím; học thử → tạo tài khoản không mất tiến độ; test 1.000 chuỗi lịch ôn xanh (`v1.2.0` đã phát hành).
+- [x] `v1.2`: tắt mạng vẫn ôn được và đồng bộ lại khi có mạng (`offline.spec.ts`); Web Push hiển thị đúng số thẻ qua Edge Function v10 *(còn kiểm thêm trên điện thoại thật HTTPS)*.
+- [ ] `v2.0`: xóa tài khoản không để lại dữ liệu *(đã qua PGlite + deploy `delete-account` + 4/4 smoke test, còn xóa thử 1 tài khoản phụ thật)*; Lighthouse CI chạy trong `ci.yml` *(xong)*; ≥ 90 test Vitest *(đạt `645` passed)*.

@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 import { LoginRequiredState } from '../components/auth/LoginRequiredState';
+import { DeleteAccountCard } from '../components/settings/DeleteAccountCard';
 import { StudyScheduleCard } from '../components/settings/StudyScheduleCard';
 import { useAuth } from '../context/auth-context';
 import { cn } from '../lib/cn';
@@ -31,7 +32,7 @@ import {
 } from '../components/ui';
 
 export const SettingsPage: React.FC = () => {
-  const { user, studyLevel, studyTextbookId, updateStudyLevel, signOut } = useAuth();
+  const { user, studyLevel, studyTextbookId, updateStudyLevel, signOut, isDemo, isSupabaseConfigured } = useAuth();
   const { theme, setTheme } = useTheme();
   const { toast } = useToast();
 
@@ -208,6 +209,8 @@ export const SettingsPage: React.FC = () => {
           </Button>
         </Card>
       )}
+
+      {user && !isDemo && isSupabaseConfigured && <DeleteAccountCard userId={user.id} />}
     </PageContainer>
   );
 };

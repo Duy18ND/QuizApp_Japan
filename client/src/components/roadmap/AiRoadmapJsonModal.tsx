@@ -23,10 +23,12 @@ import {
   useToast,
 } from '../ui';
 import type { CustomLesson } from '../../services/customStudioService';
-import type {
-  CurriculumTaskPreset,
-  CustomRoadmapConfig,
-  DailyMinutesTarget,
+import {
+  DAILY_MINUTES_OPTIONS,
+  formatDailyMinutesOption,
+  type CurriculumTaskPreset,
+  type CustomRoadmapConfig,
+  type DailyMinutesTarget,
 } from '../../services/stageRoadmapService';
 import {
   buildAiRoadmapPrompt,
@@ -58,7 +60,6 @@ interface AiRoadmapJsonModalProps {
 
 const LEVELS: StudyLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const STAGE_COUNT_PRESETS = [3, 5, 7, 10, 15, 20, 30];
-const MINUTE_OPTIONS: DailyMinutesTarget[] = [10, 15, 20, 25, 30];
 
 export const AiRoadmapJsonModal: React.FC<AiRoadmapJsonModalProps> = ({
   open,
@@ -424,9 +425,9 @@ export const AiRoadmapJsonModal: React.FC<AiRoadmapJsonModalProps> = ({
                   value={dailyMinutes}
                   onChange={(e) => setDailyMinutes(Number(e.target.value) as DailyMinutesTarget)}
                 >
-                  {MINUTE_OPTIONS.map((m) => (
+                  {DAILY_MINUTES_OPTIONS.map((m) => (
                     <option key={m} value={m}>
-                      {m} phút / ngày
+                      {formatDailyMinutesOption(m)}
                     </option>
                   ))}
                 </Select>

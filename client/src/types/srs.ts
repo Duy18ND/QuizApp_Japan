@@ -176,4 +176,6 @@ export interface TodaySessionPlan {
   newCount: number;
   nextLesson: NextLesson | null;
   estimatedMinutes: number;
+  /** Phiên đang chờ học trong ngày ("Phiên 1/3"); null khi ngày chỉ có một phiên hoặc đã học đủ. */
+  session: { current: number; total: number } | null;
 }

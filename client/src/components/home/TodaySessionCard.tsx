@@ -181,7 +181,7 @@ export const TodaySessionCard: React.FC<TodaySessionCardProps> = ({
         </span>
         <div className="min-w-0 space-y-0.5">
           <p className="text-xs font-semibold tracking-wide text-primary-fg uppercase">
-            Phiên hôm nay
+            {plan.session ? `Phiên ${plan.session.current}/${plan.session.total}` : 'Phiên hôm nay'}
           </p>
           <h2
             id="today-session-heading"

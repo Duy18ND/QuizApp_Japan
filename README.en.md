@@ -4,11 +4,11 @@
 
 [日本語](README.md) | [Tiếng Việt](README.vi.md)
 
-A study app that combines a daily study roadmap, kanji stroke practice, grammar exercises, JLPT-style mock tests and mini-games. Progress syncs between PC and phone. Tutors can hand out their own material to learners and, with each learner's consent, follow their progress.
+A study app that combines a daily study roadmap, FSRS spaced-repetition reviews, kanji stroke practice, grammar exercises, JLPT-style mock tests and mini-games. Reviews work offline (PWA) and progress syncs between PC and phone. Tutors can hand out their own material to learners and, with each learner's consent, follow their progress.
 
 **Demo:** https://duy18nd.github.io/QuizApp_Japan/
 
-On the login screen, press "**Dùng thử, không cần tài khoản**" (try without an account) to use the study features right away. Progress made in the trial is not saved to the server.
+On the login screen, press "**Dùng thử, không cần tài khoản**" (try without an account) or "**Học thử 5 phút**" (12 sample N5 SRS cards) to start studying right away. If you create an account afterwards, you can carry over your trial progress without duplicates.
 
 > The interface is in Vietnamese because the target users are Vietnamese learners of Japanese.
 
@@ -28,14 +28,15 @@ On the login screen, press "**Dùng thử, không cần tài khoản**" (try wit
 
 | Item | Details |
 | :--- | :--- |
-| Type | Solo project (Sept–Dec 2026, about 120 commits) |
+| Type | Solo project (Sept–Dec 2026, about 170 commits) |
 | My role | Planning, requirements (SRS), UI design, frontend, database design, testing, deployment, operation |
 | Users | Vietnamese-speaking learners of Japanese (N5–N3) and their tutors |
 | Setup | React SPA (GitHub Pages) + Supabase (PostgreSQL, Auth, Edge Function) |
 
 ## Features
 
-- **Study roadmap**: adjusts the amount of vocabulary, kanji, grammar and quiz questions to a daily study time of 10–30 minutes. Stages unlock one after another.
+- **Spaced-repetition (SRS/FSRS) & offline reviews**: `/review` powered by `ts-fsrs` for vocabulary, kanji and grammar (keyboard shortcuts `Space` and `1`–`4`), a 4:00 AM local study-day cutoff, flexible streaks (1 rest day per week without breaking the streak), and a Sunday weekly recap card. A Service Worker caches app assets for offline study and syncs queued logs when back online.
+- **Study roadmap**: adjusts vocabulary, kanji, grammar and quiz workload to a daily target of 10–120 minutes (45–120 min splits into multiple short sessions) and computes recommended daily minutes backwards from a target exam date. Stages unlock one after another.
 - **Practice by area**: vocabulary (flashcards, quizzes), grammar (rule-based question generator, review of wrong answers), kanji (3 stroke-practice modes), reading and listening (read aloud with the Web Speech API).
 - **JLPT-style mock tests (N5–N3)**: 18 full papers, 18 mini tests and 12 NAT-TEST-style papers. Timed, scored out of 180 with the pass marks per section.
 - **6 mini-games**: XP and belt ranks to keep learners coming back.
@@ -43,7 +44,7 @@ On the login screen, press "**Dùng thử, không cần tài khoản**" (try wit
   - Share a custom roadmap and its questions with an 8-character code or a link.
   - Learners press "update" to get the latest version; their own progress is kept.
   - Only if a learner agrees, the tutor sees cleared stages, quiz and mini-game scores and wrong answers, can download them as Excel, and can leave a comment per learner.
-- **Also**: select Japanese text anywhere to look it up, PDF export of study material, Web Push study reminders (PWA), admin panel with 3 permission levels.
+- **Also**: select Japanese text anywhere to look it up, PDF export of study material, smart due-card Web Push study reminders (PWA), self-service account & full data deletion, and an admin panel with 3 permission levels plus a client error log tab.
 
 ## Engineering highlights
 
@@ -72,46 +73,53 @@ On the login screen, press "**Dùng thử, không cần tài khoản**" (try wit
    - Problem: iOS cuts the network request as soon as the app is closed, so test notifications could get lost. The Japanese font package also shipped the old `.woff` format and made the build larger.
    - Solution: the Edge Function sends in the background with `EdgeRuntime.waitUntil()` and stops reminders based on when the app was last opened. A Vite plugin keeps only `.woff2`.
    - Files: `supabase/functions/send-study-reminders/index.ts`, `client/vite.config.ts`
-7. **Trial mode without sign-up**
-   - Nothing is created on the server; the data stays in that browser tab. Added so that reviewers can try the app immediately.
-   - File: `client/src/context/AuthContext.tsx`
+7. **Trial mode without sign-up, with progress carry-over**
+   - Nothing is created on the server; the data stays in that browser tab. If the learner creates an account afterwards, a 7-day snapshot lets them merge their trial progress cleanly without duplicates.
+   - Files: `client/src/context/AuthContext.tsx`, `client/src/services/demoCarryOver.ts`
+8. **Event-sourced FSRS sync and offline PWA**
+   - Problem: reviewing offline on two devices can overwrite next-due timestamps and corrupt spaced-repetition schedules.
+   - Solution: review logs with UUIDs (`srs_review_logs`) are stored append-only, synced in deduplicated batches of 500 via `submit_srs_reviews`, and card schedules are deterministically replayed from the log. The Service Worker reads `asset-manifest.json` so `/review` works without a network connection.
+   - Files: `client/src/services/srs/srsEngine.ts`, `client/src/services/srs/srsSyncService.ts`, `client/public/sw.js`, `supabase/migrations_manual/add_srs_tables.sql`
 
 ## Tech stack
 
 | Area | Technology |
 | :--- | :--- |
-| Frontend | React 19, TypeScript 6, Vite 8, Tailwind CSS v4, Redux Toolkit (6 slices), React Router v7 (HashRouter, 28 lazy-loaded pages) |
-| Backend | Supabase (PostgreSQL with 16 tables, RLS, RPC, Auth: email / Google, Deno Edge Function) |
-| Browser APIs | hanzi-writer (strokes), Web Speech API (read aloud), Intl.Segmenter (word split), Service Worker and Web Push |
-| Testing | Vitest, PGlite, Playwright |
+| Frontend | React 19, TypeScript 6, Vite 8, Tailwind CSS v4, Redux Toolkit (6 slices), React Router v7 (HashRouter, 29 lazy-loaded pages), `ts-fsrs` |
+| Backend | Supabase (PostgreSQL with 19 tables, 21 SQL/RPC functions, RLS, Auth: email / Google, 2 Deno Edge Functions: `send-study-reminders`, `delete-account`) |
+| Browser APIs | IndexedDB (local SRS store), hanzi-writer (strokes), Web Speech API (read aloud), Intl.Segmenter (word split), Service Worker (offline cache and Web Push) |
+| Testing | Vitest, PGlite, Playwright, Lighthouse CI |
 | CI/CD | GitHub Actions → GitHub Pages |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    Client["React SPA + PWA<br/>(GitHub Pages)"] -->|"Email / Google OAuth"| Auth["Supabase Auth"]
-    Client -->|"REST + JWT (RLS)"| DB["PostgreSQL<br/>16 tables"]
-    Client -->|"RPC: share codes, learner reports, tutor comments"| DB
+    Client["React SPA + Offline PWA<br/>(GitHub Pages)"] -->|"Email / Google OAuth"| Auth["Supabase Auth"]
+    Client -->|"REST + JWT (RLS)"| DB["PostgreSQL<br/>19 tables"]
+    Client -->|"RPC: SRS sync, share codes, learner reports, error logs"| DB
+    Client -->|"Self-service deletion"| DelEdge["Edge Function<br/>delete-account"]
+    DelEdge -->|"Delete all user data"| Auth
     Cron["External cron<br/>(x-cron-secret)"] -->|"scheduled call"| Edge["Edge Function<br/>send-study-reminders"]
-    Edge -->|"Web Push (VAPID)"| Client
+    Edge -->|"Due-card count → Web Push (VAPID)"| Client
 ```
 
 ## Tests and CI
 
 | Kind | Tool | What it covers |
 | :--- | :--- | :--- |
-| Unit | Vitest | Share code encoding and import, rejection of bad codes, learner report totals and size limit, contents of the Excel file |
-| Database | Vitest + PGlite | RLS and RPC permissions, share code limits, tutor comments, migrations that can run twice without breaking |
-| E2E | Playwright | Opens the main pages in trial mode (desktop and phone). The build has no backend, so it never touches the real database |
-| CI | GitHub Actions | On push to `develop` and on PRs to `main`: lint, type check, all tests. On push to `main`: tests, then deploy |
+| Unit | Vitest | FSRS scheduling (1,000 seeded sequences), daily queue, exam-date planner, flexible streaks, multi-device merge, JLPT 180 scoring, grammar generator, share codes, Excel output, roadmap helpers (30 files) |
+| Database | Vitest + PGlite | RLS and RPC permissions, batch SRS sync, PII-scrubbed/rate-limited `client_errors`, full account deletion with last `SUPER_ADMIN` protection, 4:00 AM study-day SQL parity across 4 timezones (9 files) |
+| E2E | Playwright | 10 scenarios covering trial, review, offline, exam plan and roadmap on desktop and mobile (20 runs), plus a 2-browser tutor ↔ learner flow with a mocked Supabase backend |
+| CI | GitHub Actions | On push to `develop` and on PRs to `main`: lint, type check, all Vitest, all Playwright suites and Lighthouse CI. On push to `main`: tests, then deploy |
 
 ```bash
 cd client
-npm run lint        # oxlint
+npm run lint        # oxlint (0 errors)
 npx tsc -b          # type check, including tests
-npm test            # Vitest: unit + database (57 tests)
+npm test            # Vitest: unit + database (39 files, 645 passed)
 npm run test:e2e    # Playwright (first time: npx playwright install chromium)
+npx playwright test -c playwright.tutor.config.ts  # 2-browser tutor ↔ learner E2E
 ```
 
 ## How it was built, and use of AI
@@ -138,14 +146,13 @@ npm run dev   # http://localhost:5173/QuizApp_Japan/
 
 - Without any Supabase setup, the study features work in trial mode.
 - For sign-in and sync, copy `client/.env.example` to `client/.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-- For a new Supabase project, run `supabase/schema.sql`. For an existing one, run `supabase/migrations_manual/add_shared_roadmaps.sql`, then `add_roadmap_members.sql`.
+- For a new Supabase project, run `supabase/schema.sql`, then apply the incremental migrations in `supabase/migrations_manual/` (`add_community_counters.sql`, `add_srs_tables.sql`, `add_smart_reminder_columns.sql`, `add_client_errors.sql`), and deploy both Edge Functions (`send-study-reminders`, `delete-account`).
 
 ## Known limits and next steps
 
 - N2 and N1 material is only a skeleton so far.
 - Listening audio uses the Web Speech API, so the voice depends on the device.
-- E2E tests for the tutor features (with a mocked backend) are not in the repository yet.
-- `StageRoadmapPage.tsx` (about 2,900 lines) should be split further.
+- Tutor regularity table and learner nudge notifications (FR-75, FR-76) are deferred pending tutor validation interviews.
 
 ## License
 

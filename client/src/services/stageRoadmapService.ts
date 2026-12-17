@@ -31,7 +31,9 @@ import {
 } from '../data/vocabTextbooks';
 
 export type RoadmapMode = 'fixed' | 'custom';
-export type DailyMinutesTarget = 10 | 15 | 20 | 25 | 30;
+/** Số phút của một phiên (một Màn). */
+export type SessionMinutes = 10 | 15 | 20 | 25 | 30;
+export type DailyMinutesTarget = SessionMinutes | 45 | 60 | 90 | 120;
 export type RepeatMinutesOption = 5 | 10 | 15;
 export type TotalStagesOption = 10 | 20 | 30 | 35 | 40 | 45 | 60;
 
@@ -42,11 +44,41 @@ export const DAILY_PACE_PRESETS: ReadonlyArray<{
   hint: string;
 }> = [
   { minutes: 10, stages: 60, label: '10p / ngày', hint: '60 buổi · Học nhẹ' },
-  { minutes: 15, stages: 45, label: '15p / ngày', hint: '45 buổi · Đều đặn' },
-  { minutes: 20, stages: 40, label: '20p / ngày', hint: '40 buổi · Cân bằng' },
-  { minutes: 25, stages: 35, label: '25p / ngày', hint: '35 buổi · Chuẩn nhanh' },
-  { minutes: 30, stages: 30, label: '30p / ngày', hint: '30 buổi · Chuyên sâu' },
+  { minutes: 15, stages: 60, label: '15p / ngày', hint: '60 buổi · Đều đặn' },
+  { minutes: 20, stages: 60, label: '20p / ngày', hint: '60 buổi · Cân bằng' },
+  { minutes: 25, stages: 60, label: '25p / ngày', hint: '60 buổi · Chuẩn nhanh' },
+  { minutes: 30, stages: 60, label: '30p / ngày', hint: '60 buổi · Chuyên sâu' },
+  { minutes: 45, stages: 60, label: '45p / ngày', hint: '60 buổi · 3 phiên × 15p' },
+  { minutes: 60, stages: 60, label: '60p / ngày', hint: '60 buổi · 3 phiên × 20p' },
+  { minutes: 90, stages: 60, label: '90p / ngày', hint: '60 buổi · 6 phiên × 15p' },
+  { minutes: 120, stages: 60, label: '120p / ngày', hint: '60 buổi · 6 phiên × 20p' },
 ];
+
+export const DAILY_MINUTES_OPTIONS: readonly DailyMinutesTarget[] = DAILY_PACE_PRESETS.map((p) => p.minutes);
+
+/** Trên 30 phút thì chia ngày học thành nhiều phiên ngắn, mỗi phiên là một Màn. */
+export function getDailySessions(minutes: DailyMinutesTarget): { count: number; minutes: SessionMinutes } {
+  switch (minutes) {
+    case 45:
+      return { count: 3, minutes: 15 };
+    case 60:
+      return { count: 3, minutes: 20 };
+    case 90:
+      return { count: 6, minutes: 15 };
+    case 120:
+      return { count: 6, minutes: 20 };
+    default:
+      return { count: 1, minutes };
+  }
+}
+
+/** "20 phút / ngày", "60 phút / ngày (3 phiên × 20)" */
+export function formatDailyMinutesOption(minutes: DailyMinutesTarget): string {
+  const sessions = getDailySessions(minutes);
+  return sessions.count > 1
+    ? `${minutes} phút / ngày (${sessions.count} phiên × ${sessions.minutes})`
+    : `${minutes} phút / ngày`;
+}
 
 export function getStageCountForDailyMinutes(minutes: DailyMinutesTarget): TotalStagesOption {
   const preset = DAILY_PACE_PRESETS.find((p) => p.minutes === minutes);
@@ -54,7 +86,7 @@ export function getStageCountForDailyMinutes(minutes: DailyMinutesTarget): Total
 }
 
 export interface PaceWorkloadConfig {
-  minutes: DailyMinutesTarget;
+  minutes: SessionMinutes;
   /** Number of vocab cards learned in a stage session */
   vocabCount: number;
   /** Number of Kanji characters learned in a stage session */
@@ -82,7 +114,7 @@ export interface PaceWorkloadConfig {
   phaseMinutes: readonly [number, number, number, number];
 }
 
-export const PACE_WORKLOAD_MAP: Record<DailyMinutesTarget, PaceWorkloadConfig> = {
+export const PACE_WORKLOAD_MAP: Record<SessionMinutes, PaceWorkloadConfig> = {
   10: {
     minutes: 10,
     vocabCount: 5,
@@ -166,7 +198,7 @@ export const PACE_WORKLOAD_MAP: Record<DailyMinutesTarget, PaceWorkloadConfig> =
 };
 
 export function getPaceWorkload(minutes?: number): PaceWorkloadConfig {
-  return PACE_WORKLOAD_MAP[sanitizeDailyTarget(minutes)];
+  return PACE_WORKLOAD_MAP[getDailySessions(sanitizeDailyTarget(minutes)).minutes];
 }
 
 function scaleTasksToDailyTarget(tasks: StageTask[], targetMinutes: number): StageTask[] {
@@ -217,7 +249,7 @@ export interface RoadmapStage {
   title: string;
   theme: string;
   scheduledDate: string; // YYYY-MM-DD
-  minOnlineMinutes: DailyMinutesTarget;
+  minOnlineMinutes: SessionMinutes;
   tasks: StageTask[];
 }
 
@@ -279,6 +311,8 @@ export interface UserStageRoadmapState {
   activeMode: RoadmapMode;
   fixedStartDate: string;
   fixedDailyMinutesTarget: DailyMinutesTarget;
+  /** 1: lộ trình chuẩn học dở từ trước, giữ số Màn cũ. 2 (hoặc trống): kiểu mới. */
+  fixedPlanVersion?: 1 | 2;
   fixedReminderTime: string;
   fixedRepeatIntervalMinutes: RepeatMinutesOption;
   fixedStudyWeekdays?: number[];
@@ -312,6 +346,8 @@ export const STAGE_ROADMAP_SYNC_EVENT = 'nihonmaster:stage-roadmap-sync';
 export { DAILY_STAGE_ACTIVITY_SYNC_EVENT };
 
 const STORAGE_KEY_PREFIX = 'nihonmaster_stage_roadmap_v1:';
+/** Lần cuối làm mỗi kỹ năng, để phiên sau trong ngày không tính việc của phiên trước. Chỉ ở máy này. */
+const SKILL_LAST_DONE_KEY_PREFIX = 'nihonmaster_stage_skill_last_v1:';
 const DAILY_ACTIVITY_KEY_PREFIX = 'nihonmaster_daily_stage_activity_v1:';
 const ALL_WEEKDAYS = [1, 2, 3, 4, 5, 6, 0];
 const DEFAULT_SKILLS: StageSkill[] = [
@@ -349,8 +385,7 @@ function sanitizeDateStr(raw: unknown, fallback: string): string {
 
 function sanitizeDailyTarget(raw: unknown): DailyMinutesTarget {
   const n = Number(raw);
-  if (n === 10 || n === 15 || n === 20 || n === 25 || n === 30) return n;
-  return 25;
+  return DAILY_MINUTES_OPTIONS.find((minutes) => minutes === n) ?? 25;
 }
 
 function sanitizeRepeatInterval(raw: unknown): RepeatMinutesOption {
@@ -373,6 +408,7 @@ export function createDefaultStageRoadmapState(todayKey = getLocalDateKey()): Us
     activeMode: 'fixed',
     fixedStartDate: todayKey,
     fixedDailyMinutesTarget: 25,
+    fixedPlanVersion: 2,
     fixedReminderTime: '20:00',
     fixedRepeatIntervalMinutes: 10,
     fixedStudyWeekdays: [...ALL_WEEKDAYS],
@@ -402,6 +438,29 @@ export function getRecommendedFixedStageCount(
     return 30;
   }
   return 20;
+}
+
+/**
+ * Số Màn của lộ trình chuẩn đang học dở từ trước: nhiều phút hơn thì ít Màn hơn, nên không đi hết giáo trình.
+ * Giữ nguyên cho họ; lộ trình mới dùng DAILY_PACE_PRESETS.
+ */
+const LEGACY_FIXED_STAGE_COUNTS: Partial<Record<DailyMinutesTarget, TotalStagesOption>> = { 15: 45, 20: 40, 25: 35, 30: 30 };
+
+export function getFixedStageCount(
+  level: StudyLevel,
+  textbookId: string | null | undefined,
+  state: Pick<UserStageRoadmapState, 'fixedDailyMinutesTarget' | 'fixedPlanVersion'>,
+): TotalStagesOption {
+  const minutes = state.fixedDailyMinutesTarget;
+  return (
+    (state.fixedPlanVersion === 1 ? LEGACY_FIXED_STAGE_COUNTS[minutes] : undefined) ??
+    getRecommendedFixedStageCount(level, textbookId, minutes)
+  );
+}
+
+/** Đã học gì trên lộ trình chuẩn chưa (Màn đã xong hoặc việc đã tích). */
+function hasFixedProgress(completedStageIds: string[], completedTaskIds: string[]): boolean {
+  return [...completedStageIds, ...completedTaskIds].some((id) => id.startsWith('fixed-'));
 }
 
 export function createDefaultCustomConfig(
@@ -445,11 +504,7 @@ export function cloneFixedRoadmapToCustom(options: {
   preservedCount: number;
 } {
   const { state, level, textbookId, bookShortTitle } = options;
-  const totalStages = getRecommendedFixedStageCount(
-    level,
-    textbookId,
-    state.fixedDailyMinutesTarget,
-  );
+  const totalStages = getFixedStageCount(level, textbookId, state);
   const cloneId = `custom-clone-${Date.now().toString(36)}`;
   const levelLower = level.toLowerCase();
   const fixedPrefix = `fixed-${levelLower}-${textbookId}-`;
@@ -686,8 +741,13 @@ export function sanitizeStageRoadmapState(
     }
   }
 
+  // Chưa có tiến độ thì đổi sang kiểu mới không mất gì; đã học dở mà chưa ghi phiên bản là lộ trình cũ
+  const fixedPlanVersion =
+    hasFixedProgress(Object.keys(completedStages), completedTaskIds) && obj.fixedPlanVersion !== 2 ? 1 : 2;
+
   return {
     activeMode: obj.activeMode === 'custom' && activeCustom ? 'custom' : 'fixed',
+    fixedPlanVersion,
     fixedStartDate: sanitizeDateStr(obj.fixedStartDate, todayKey),
     fixedDailyMinutesTarget: sanitizeDailyTarget(obj.fixedDailyMinutesTarget),
     fixedReminderTime: sanitizeTimeStr(obj.fixedReminderTime, '20:00'),
@@ -792,8 +852,15 @@ export function mergeStageRoadmapStates(
   const activeId = newer.activeCustomRoadmapId ?? older.activeCustomRoadmapId;
   const active = customRoadmaps.find((c) => c.id === activeId) ?? customRoadmaps[0] ?? null;
 
+  // Một bên đang học dở kiểu cũ thì giữ kiểu cũ: bên kia có thể chỉ là máy mới chưa tải dữ liệu
+  const keepsLegacy = [older, newer].some(
+    (state) =>
+      state.fixedPlanVersion === 1 && hasFixedProgress(Object.keys(state.completedStages), state.completedTaskIds),
+  );
+
   return sanitizeStageRoadmapState({
     ...newer,
+    fixedPlanVersion: keepsLegacy ? 1 : newer.fixedPlanVersion,
     customRoadmaps,
     customConfig: active,
     activeCustomRoadmapId: active?.id ?? null,
@@ -954,6 +1021,8 @@ export function recordDailyStageSkillActivity(
   const owner = userId || 'guest';
   const key = `${DAILY_ACTIVITY_KEY_PREFIX}${owner}:${dateKey}`;
   try {
+    const lastDone = { ...loadSkillLastDone(userId), [skill]: new Date().toISOString() };
+    window.localStorage.setItem(`${SKILL_LAST_DONE_KEY_PREFIX}${owner}`, JSON.stringify(lastDone));
     const raw = window.localStorage.getItem(key);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     const existing = Array.isArray(parsed)
@@ -970,6 +1039,16 @@ export function recordDailyStageSkillActivity(
     );
   } catch {
     // Ignore storage errors
+  }
+}
+
+function loadSkillLastDone(userId?: string | null): Partial<Record<StageSkill, string>> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(`${SKILL_LAST_DONE_KEY_PREFIX}${userId || 'guest'}`);
+    return (asPlainObject(raw ? JSON.parse(raw) : null) ?? {}) as Partial<Record<StageSkill, string>>;
+  } catch {
+    return {};
   }
 }
 
@@ -1093,18 +1172,29 @@ export function loadDailyStageSkillActivities(
   }
 }
 
+const isBefore = (time: string | number, since?: string | null): boolean =>
+  Boolean(since) && new Date(time).getTime() <= new Date(since!).getTime();
+
 export function deriveAutoCompletedSkillsToday(options: {
   userId?: string | null;
   quizHistory: QuizHistoryAttemptEntry[];
   kanjiProgress: Record<string, KanjiProgressEntry>;
   todayKey?: string;
+  /** Chỉ tính việc làm sau thời điểm này (ISO); bỏ trống = cả ngày. */
+  since?: string | null;
 }): Set<StageSkill> {
   const todayKey = options.todayKey ?? getLocalDateKey();
-  const skills = new Set<StageSkill>(loadDailyStageSkillActivities(options.userId, todayKey));
+  const { since } = options;
+  const lastDone = since ? loadSkillLastDone(options.userId) : {};
+  const skills = new Set<StageSkill>(
+    loadDailyStageSkillActivities(options.userId, todayKey).filter(
+      (skill) => !since || (lastDone[skill] ?? '') > since,
+    ),
+  );
 
   for (const attempt of options.quizHistory) {
     const attemptDate = getLocalDateKey(new Date(attempt.createdAt));
-    if (attemptDate !== todayKey) continue;
+    if (attemptDate !== todayKey || isBefore(attempt.createdAt, since)) continue;
     const qt = (attempt.quizType || '').toLowerCase();
     const totalQ = Math.max(1, attempt.totalQuestions || 1);
     const accuracy = Math.max(0, attempt.score || 0) / totalQ;
@@ -1134,7 +1224,7 @@ export function deriveAutoCompletedSkillsToday(options: {
   for (const entry of Object.values(options.kanjiProgress)) {
     if (!entry?.lastPracticedAt) continue;
     const practicedDate = getLocalDateKey(new Date(entry.lastPracticedAt));
-    if (practicedDate === todayKey) {
+    if (practicedDate === todayKey && !isBefore(entry.lastPracticedAt, since)) {
       skills.add('kanji');
       break;
     }
@@ -1170,11 +1260,14 @@ export function hydrateStageRoadmapFromMetadata(
   if (stableJson(merged) !== stableJson(remote)) uploadStageRoadmap(userId);
 }
 
+/** Ngày học của từng Màn; `perDay` Màn liên tiếp chung một ngày. */
 function generateScheduledDates(
   startDate: string,
-  count: number,
+  stageCount: number,
   allowedWeekdays: number[],
+  perDay = 1,
 ): string[] {
+  const count = Math.ceil(stageCount / perDay);
   const allowed = new Set(
     allowedWeekdays.length > 0 ? allowedWeekdays : ALL_WEEKDAYS,
   );
@@ -1189,6 +1282,7 @@ function generateScheduledDates(
     cursor = addDaysToDateKey(cursor, 1);
     guard += 1;
   }
+  if (perDay > 1) return dates.flatMap((date) => Array<string>(perDay).fill(date)).slice(0, stageCount);
   return dates;
 }
 
@@ -1200,15 +1294,17 @@ export function computeStartDateToAlignStageWithToday(
   activeStageIndex: number,
   studyWeekdays: number[],
   todayKey = getLocalDateKey(),
+  sessionsPerDay = 1,
 ): string {
-  if (activeStageIndex <= 0) return todayKey;
+  const studyDaysBefore = Math.floor(activeStageIndex / sessionsPerDay);
+  if (studyDaysBefore <= 0) return todayKey;
   const allowed = new Set(
     studyWeekdays.length > 0 ? studyWeekdays : ALL_WEEKDAYS,
   );
   let cursor = todayKey;
-  let remainingSteps = activeStageIndex;
+  let remainingSteps = studyDaysBefore;
   let guard = 0;
-  while (remainingSteps > 0 && guard < activeStageIndex * 10 + 21) {
+  while (remainingSteps > 0 && guard < studyDaysBefore * 10 + 21) {
     cursor = addDaysToDateKey(cursor, -1);
     if (allowed.has(getWeekdayForDateKey(cursor))) {
       remainingSteps -= 1;
@@ -1329,7 +1425,6 @@ export function generateStageMap(options: {
     userId,
     snapshot,
     startDate,
-    dailyMinutesTarget,
     totalStages = 20,
     studyWeekdays = ALL_WEEKDAYS,
     skills = DEFAULT_SKILLS,
@@ -1337,6 +1432,9 @@ export function generateStageMap(options: {
     chunkTitles = {},
     includeKanaStarter = false,
   } = options;
+  // Từ đây xuống tính theo từng Màn = một phiên
+  const dailySessions = getDailySessions(options.dailyMinutesTarget);
+  const dailyMinutesTarget = dailySessions.minutes;
 
   const book = resolveActiveVocabTextbook(level, userId, textbookId);
   const levelLower = level.toLowerCase();
@@ -1362,6 +1460,7 @@ export function generateStageMap(options: {
     startDate,
     totalStages + kanaStageCount,
     studyWeekdays,
+    dailySessions.count,
   );
   const modePrefix =
     mode === 'custom'
@@ -2612,11 +2711,39 @@ export async function completeStageAndUnlockNext(options: {
   return saved;
 }
 
+/** Đã xong đủ số Màn của hôm nay (nhiều Màn khi ngày học chia thành nhiều phiên). */
 export function hasCompletedStageToday(
   state: UserStageRoadmapState,
   todayKey = getLocalDateKey(),
 ): boolean {
-  return Object.values(state.completedStages).some((rec) => rec.completedDate === todayKey);
+  const doneToday = countStagesDoneOn(state.completedStages, todayKey);
+  return doneToday >= getDailySessions(getEffectiveReminderSettings(state).dailyMinutesTarget).count;
+}
+
+export function countStagesDoneOn(
+  completedStages: Readonly<Record<string, StageCompletionRecord>>,
+  dateKey: string,
+): number {
+  return Object.values(completedStages).filter((rec) => rec.completedDate === dateKey).length;
+}
+
+/** Phiên đang học trong ngày và số phút online cần có để mở Màn kế. */
+export function getTodaySessionStatus(
+  state: UserStageRoadmapState,
+  todayKey = getLocalDateKey(),
+): { current: number; total: number; requiredMinutes: number; startedAfter: string | null } {
+  const sessions = getDailySessions(getEffectiveReminderSettings(state).dailyMinutesTarget);
+  const doneToday = Object.values(state.completedStages).filter((rec) => rec.completedDate === todayKey);
+  const current = Math.min(doneToday.length + 1, sessions.count);
+  return {
+    current,
+    total: sessions.count,
+    requiredMinutes: current * sessions.minutes,
+    startedAfter:
+      sessions.count > 1 && doneToday.length > 0
+        ? doneToday.map((rec) => rec.completedAt).sort()[doneToday.length - 1]
+        : null,
+  };
 }
 
 export function getEffectiveReminderSettings(state: UserStageRoadmapState): {
@@ -2710,6 +2837,7 @@ export function calculateRoadmapForecast(options: {
   studyWeekdays: number[];
   completedToday?: boolean;
   todayKey?: string;
+  sessionsPerDay?: number;
 }): RoadmapForecast {
   const {
     totalStages,
@@ -2718,6 +2846,7 @@ export function calculateRoadmapForecast(options: {
     studyWeekdays,
     completedToday = false,
     todayKey = getLocalDateKey(),
+    sessionsPerDay = 1,
   } = options;
   const safeDays = studyWeekdays.length > 0 ? studyWeekdays : ALL_WEEKDAYS;
   const remainingCount = Math.max(0, totalStages - completedCount);
@@ -2742,10 +2871,11 @@ export function calculateRoadmapForecast(options: {
         ? addDaysToDateKey(todayKey, 1)
         : todayKey;
 
-  const projectedDates = generateScheduledDates(effectiveAnchor, remainingCount, safeDays);
+  const remainingDays = Math.ceil(remainingCount / sessionsPerDay);
+  const projectedDates = generateScheduledDates(effectiveAnchor, remainingDays, safeDays);
   const finishDate =
-    projectedDates[projectedDates.length - 1] ?? addDaysToDateKey(effectiveAnchor, remainingCount - 1);
-  const estimatedWeeks = Math.max(1, Math.ceil(remainingCount / Math.max(1, safeDays.length)));
+    projectedDates[projectedDates.length - 1] ?? addDaysToDateKey(effectiveAnchor, remainingDays - 1);
+  const estimatedWeeks = Math.max(1, Math.ceil(remainingDays / Math.max(1, safeDays.length)));
 
   return {
     totalStages,

@@ -4,11 +4,11 @@
 
 [English](README.en.md) | [Tiếng Việt](README.vi.md)
 
-毎日の学習ロードマップ、漢字の書き順練習、文法問題、JLPT形式の模擬試験、ミニゲームを1つにまとめた学習アプリです。PCとスマートフォンで進捗を同期できます。講師が自作の教材を生徒に配り、生徒の同意を得たうえで学習状況を確認する機能もあります。
+毎日の学習ロードマップ、FSRSによる間隔反復（SRS）復習、漢字の書き順練習、文法問題、JLPT形式の模擬試験、ミニゲームを1つにまとめた学習アプリです。オフラインでも復習でき、PCとスマートフォンで進捗を同期できます。講師が自作の教材を生徒に配り、生徒の同意を得たうえで学習状況を確認する機能もあります。
 
 **デモ:** https://duy18nd.github.io/QuizApp_Japan/
 
-ログイン画面の「**Dùng thử, không cần tài khoản**」（登録なしで試す）を押すと、アカウントを作らずにすぐ学習機能を使えます。お試し中の進捗はサーバーに保存されません。
+ログイン画面の「**Dùng thử, không cần tài khoản**」（登録なしで試す）またはトップの「**Học thử 5 phút**」（N5の12枚サンプルカード）から、アカウントを作らずにすぐ学習を試せます。お試し後にアカウントを作成すると、復習履歴などの進捗を引き継ぐこともできます。
 
 > 画面はベトナム語です（対象ユーザーがベトナム人の日本語学習者のため）。
 
@@ -28,14 +28,15 @@
 
 | 項目 | 内容 |
 | :--- | :--- |
-| 開発形態 | 個人開発（2026年9月〜12月、約120コミット） |
+| 開発形態 | 個人開発（2026年9月〜12月、約170コミット） |
 | 担当 | 企画、要件定義（SRS）、画面設計、フロントエンド、DB設計、テスト、デプロイ、運用 |
 | 対象ユーザー | ベトナム語話者の日本語学習者（N5〜N3）と、その講師 |
 | 構成 | React SPA（GitHub Pages）＋ Supabase（PostgreSQL・認証・Edge Function） |
 
 ## 主な機能
 
-- **学習ロードマップ**: 1日の学習時間（10〜30分）に合わせて、語彙・漢字・文法・クイズの量を自動で調整します。ステージ制で、クリアすると次のステージに進めます。
+- **間隔反復（SRS/FSRS）復習とオフライン学習**: `ts-fsrs` を用いた復習画面 `/review`（単語・漢字・文法、キーボード操作対応）、現地時間4:00切り替えの学習日、週1日休んでも切れない柔軟な連続学習日数、日曜日の週次ふりかえりカード。Service Worker でオフライン復習に対応し、復帰時に復習ログをクラウドへ自動同期します。
+- **学習ロードマップ**: 1日の学習時間（10〜120分、45分以上は複数の短いセッションに自動分割）と試験日からの逆算計画に合わせて、語彙・漢字・文法・クイズの量を自動で調整します。ステージ制で、クリアすると次のステージに進めます。
 - **分野別の練習**: 語彙（フラッシュカード、クイズ）、文法（ルールベースの問題自動生成、間違えた問題の復習）、漢字（書き順練習3モード）、読解・聴解（Web Speech APIで読み上げ）。
 - **JLPT形式の模擬試験（N5〜N3）**: 本試験形式18回、ミニテスト18回、NAT-TEST形式12回。制限時間つきで、180点満点の合否判定（基準点を含む）を行います。
 - **ミニゲーム6種類**: XPと帯のランクで、学習の継続を促します。
@@ -43,7 +44,7 @@
   - 自作のロードマップと問題を、8文字の短いコードかリンクで共有できます。
   - 生徒は更新ボタンで最新版を受け取れます。生徒自身の進捗はそのまま残ります。
   - 生徒が同意した場合だけ、講師はクリア済みのステージ、クイズとミニゲームの点数、間違えた問題を確認できます。Excelでのダウンロードと、生徒ごとのコメント記入もできます。
-- **その他**: 画面上の日本語を選ぶとその場で辞書を表示、教材のPDF出力、Web Pushによる学習リマインダー（PWA）、3段階の権限を持つ管理画面。
+- **その他**: 画面上の日本語を選ぶとその場で辞書を表示、教材のPDF出力、期限カード数に応じたスマートWeb Pushリマインダー（PWA）、アカウントと全データの自己削除、クライアントエラー収集タブを備えた3段階権限の管理画面。
 
 ## 工夫した点
 
@@ -72,46 +73,53 @@
    - 課題: iOSではアプリを閉じた瞬間に通信が切れるため、テスト通知が届かないことがありました。また、日本語フォントのパッケージが古い `.woff` 形式も含んでいて、ビルドが大きくなっていました。
    - 対応: Edge Functionで `EdgeRuntime.waitUntil()` を使ってバックグラウンドで送信し、最後にアプリを開いた時刻をもとにリマインダーを止めます。Viteのプラグインで `.woff2` だけを残すようにしました。
    - ファイル: `supabase/functions/send-study-reminders/index.ts`、`client/vite.config.ts`
-7. **登録不要のお試しモード**
-   - サーバーには何も作らず、データはそのブラウザのタブの中だけに残ります。採用担当の方がすぐに操作できるように追加しました。
-   - ファイル: `client/src/context/AuthContext.tsx`
+7. **登録不要のお試しモードと進捗の引き継ぎ**
+   - サーバーには何も作らず、データはそのブラウザのタブの中だけに残ります。お試し後にアカウントを作成した場合は、スナップショット（7日間有効）から重複なく本番アカウントへ引き継げます。
+   - ファイル: `client/src/context/AuthContext.tsx`、`client/src/services/demoCarryOver.ts`
+8. **復習履歴を元データにしたオフラインSRS同期**
+   - 課題: 2台の端末がオフラインのまま復習すると、カードの次回日付を上書きし合ってスケジュールが壊れます。
+   - 対応: 復習ログ（UUID付き）を追記専用で保存し、オンライン復帰時に `submit_srs_reviews` RPCで500件単位に重複排除しながら送信、FSRS状態は履歴から決定論的に再計算します。あわせて `asset-manifest.json` ベースのPWAキャッシュで圏外でも復習できます。
+   - ファイル: `client/src/services/srs/srsEngine.ts`、`client/src/services/srs/srsSyncService.ts`、`client/public/sw.js`、`supabase/migrations_manual/add_srs_tables.sql`
 
 ## 技術スタック
 
 | 分類 | 技術 |
 | :--- | :--- |
-| フロントエンド | React 19、TypeScript 6、Vite 8、Tailwind CSS v4、Redux Toolkit（6 slice）、React Router v7（HashRouter、28画面を遅延読み込み） |
-| バックエンド | Supabase（PostgreSQL 16テーブル、RLS、RPC、Auth：メール／Google、Deno Edge Function） |
-| ブラウザAPI | hanzi-writer（書き順）、Web Speech API（読み上げ）、Intl.Segmenter（単語分割）、Service Worker・Web Push |
-| テスト | Vitest、PGlite、Playwright |
+| フロントエンド | React 19、TypeScript 6、Vite 8、Tailwind CSS v4、Redux Toolkit（6 slice）、React Router v7（HashRouter、29画面を遅延読み込み）、`ts-fsrs` |
+| バックエンド | Supabase（PostgreSQL 19テーブル・21関数、RLS、RPC、Auth：メール／Google、Deno Edge Function 2本：`send-study-reminders` / `delete-account`） |
+| ブラウザAPI | IndexedDB（SRSカード保管）、hanzi-writer（書き順）、Web Speech API（読み上げ）、Intl.Segmenter（単語分割）、Service Worker（オフラインキャッシュ・Web Push） |
+| テスト | Vitest、PGlite、Playwright、Lighthouse CI |
 | CI/CD | GitHub Actions → GitHub Pages |
 
 ## アーキテクチャ
 
 ```mermaid
 flowchart LR
-    Client["React SPA + PWA<br/>(GitHub Pages)"] -->|"メール / Google OAuth"| Auth["Supabase Auth"]
-    Client -->|"REST + JWT（RLSで制御）"| DB["PostgreSQL<br/>16テーブル"]
-    Client -->|"RPC：共有コード・学習レポート・講師コメント"| DB
+    Client["React SPA + Offline PWA<br/>(GitHub Pages)"] -->|"メール / Google OAuth"| Auth["Supabase Auth"]
+    Client -->|"REST + JWT（RLSで制御）"| DB["PostgreSQL<br/>19テーブル"]
+    Client -->|"RPC：SRS同期・共有コード・学習レポート・エラー記録"| DB
+    Client -->|"確認語句付き自己削除"| DelEdge["Edge Function<br/>delete-account"]
+    DelEdge -->|"全関連データ削除"| Auth
     Cron["外部Cron<br/>(x-cron-secret)"] -->|"定期実行"| Edge["Edge Function<br/>send-study-reminders"]
-    Edge -->|"Web Push（VAPID）"| Client
+    Edge -->|"期限カード数集計 → Web Push（VAPID）"| Client
 ```
 
 ## テストとCI
 
 | 種類 | ツール | 内容 |
 | :--- | :--- | :--- |
-| ユニットテスト | Vitest | 共有コードの変換と取り込み、不正なコードの拒否、学習レポートの集計とサイズ上限、Excelファイルの中身 |
-| DBテスト | Vitest + PGlite | RLSとRPCの権限、共有コードの上限、講師コメント、マイグレーションを2回実行しても壊れないこと |
-| E2Eテスト | Playwright | お試しモードで主要画面を開く（PCとスマートフォン）。バックエンドなしでビルドするため、本番DBには接続しません |
-| CI | GitHub Actions | `develop` へのpushと `main` へのPRで、Lint・型チェック・全テストを実行。`main` へのpushでは、テストのあとにデプロイ |
+| ユニットテスト | Vitest | FSRS（シード付き1,000系列）、日次キュー、試験日逆算、柔軟な連続学習、端末マージ、JLPT180点採点、文法問題生成、共有コード、Excel出力、ロードマップ補助（30ファイル） |
+| DBテスト | Vitest + PGlite | RLS・RPC権限、SRSバッチ同期、クライアントエラーのPII除去・レート制限、アカウント完全削除と最後の `SUPER_ADMIN` 保護、4タイムゾーンの4:00学習日一致（9ファイル） |
+| E2Eテスト | Playwright | お試し・復習・オフライン・試験日計画・ロードマップの10シナリオ × PC/モバイル（20実行）、さらにSupabaseモックを用いた講師↔生徒2ブラウザ連携テスト |
+| CI | GitHub Actions | `develop` へのpushと `main` へのPRで、Lint・型チェック・全Vitest・全Playwright・Lighthouse CIを実行。`main` へのpushでは、テストのあとにデプロイ |
 
 ```bash
 cd client
-npm run lint        # oxlint
+npm run lint        # oxlint（0件）
 npx tsc -b          # 型チェック（テストコードを含む）
-npm test            # Vitest：ユニット + DB（57件）
+npm test            # Vitest：ユニット + DB（39ファイル、645件成功）
 npm run test:e2e    # Playwright（初回のみ npx playwright install chromium）
+npx playwright test -c playwright.tutor.config.ts  # 講師↔生徒 2ブラウザE2E
 ```
 
 ## 開発の進め方とAIの活用
@@ -138,14 +146,13 @@ npm run dev   # http://localhost:5173/QuizApp_Japan/
 
 - Supabaseを設定しなくても、お試しモードで学習機能を使えます。
 - ログインと同期を使う場合は、`client/.env.example` をコピーして `client/.env` を作り、`VITE_SUPABASE_URL` と `VITE_SUPABASE_ANON_KEY` を設定します。
-- 新しいSupabaseプロジェクトでは `supabase/schema.sql` を実行します。既存のプロジェクトには `supabase/migrations_manual/add_shared_roadmaps.sql`、`add_roadmap_members.sql` の順に実行します。
+- 新しいSupabaseプロジェクトでは `supabase/schema.sql` のあとに `supabase/migrations_manual/` 内の追加マイグレーション（`add_community_counters.sql`、`add_srs_tables.sql`、`add_smart_reminder_columns.sql`、`add_client_errors.sql`）を適用し、Edge Function（`send-study-reminders`、`delete-account`）をデプロイします。
 
 ## 今後の課題
 
 - N2・N1の教材は、まだ骨組みだけです。
 - 聴解の音声はWeb Speech APIを使っているため、端末によって声が変わります。
-- 講師機能のE2Eテスト（バックエンドをモックするもの）は、まだリポジトリに入っていません。
-- `StageRoadmapPage.tsx`（約2,900行）をさらに分割します。
+- 講師向けの学習継続テーブルおよびリマインド送信機能（FR-75・FR-76）は、講師ヒアリングの結果を見て着手可否を判断します。
 
 ## ライセンス
 

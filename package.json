@@ -1,6 +1,6 @@
 {
   "name": "quizz_app_nihon",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "Japanese Vocabulary Learning App",
   "scripts": {
     "dev": "npm run dev --prefix client",

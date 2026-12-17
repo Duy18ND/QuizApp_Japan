@@ -21,5 +21,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["tests", "e2e", "vitest.config.ts", "playwright.config.ts"]
+  "include": ["tests", "e2e", "e2e-tutor", "vitest.config.ts", "playwright.config.ts", "playwright.tutor.config.ts"]
 }
