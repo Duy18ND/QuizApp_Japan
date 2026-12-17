@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resolveReviewContent } from '../../src/components/review/reviewContent';
 import { setInMemoryMistakes, setInMemoryUserProgress } from '../../src/services/cloudProgressWriter';
-import { getCurriculumSnapshotSync } from '../../src/services/curriculumStore';
+import { getCurriculumSnapshotSync, subscribeCurriculum } from '../../src/services/curriculumStore';
 import { isJlptDatasetLoaded } from '../../src/services/jlptDatasetLoader';
 import { reconcileEnrollment } from '../../src/services/srs/srsEnrollment';
 import { createMemoryStore } from '../../src/services/srs/srsLocalStore';
@@ -12,17 +12,21 @@ const NOW = new Date('2027-03-10T01:00:00.000Z');
 
 beforeEach(() => {
   const data = new Map<string, string>();
-  const localStorage = {
-    getItem: (k: string) => data.get(k) ?? null,
-    setItem: (k: string, v: string) => void data.set(k, v),
-    removeItem: (k: string) => void data.delete(k),
-    key: (i: number) => [...data.keys()][i] ?? null,
+  const sessionData = new Map<string, string>();
+  const makeStorage = (store: Map<string, string>) => ({
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => void store.set(k, v),
+    removeItem: (k: string) => void store.delete(k),
+    key: (i: number) => [...store.keys()][i] ?? null,
     get length() {
-      return data.size;
+      return store.size;
     },
-  };
+  });
+  const localStorage = makeStorage(data);
+  const sessionStorage = makeStorage(sessionData);
   vi.stubGlobal('localStorage', localStorage);
-  vi.stubGlobal('window', Object.assign(new EventTarget(), { localStorage }));
+  vi.stubGlobal('sessionStorage', sessionStorage);
+  vi.stubGlobal('window', Object.assign(new EventTarget(), { localStorage, sessionStorage }));
   setInMemoryMistakes(USER, []);
   setInMemoryUserProgress(USER, { starredWords: [], wrongWords: {} });
 });
@@ -32,11 +36,24 @@ afterEach(() => {
 });
 
 describe('lazy JLPT dataset loader & SRS enrollment guard', () => {
-  it('không nạp gói JLPT khi khởi tạo curriculumStore và khi nạp thẻ không có lỗi JLPT', async () => {
+  it('không nạp gói JLPT khi khởi tạo curriculumStore (kể cả khi sessionStorage còn cache jlptLoaded: true) và khi nạp thẻ không có lỗi JLPT', async () => {
     expect(isJlptDatasetLoaded()).toBe(false);
+    sessionStorage.setItem('nihonmaster_cms_hydrated_at_v1', String(Date.now()));
+    sessionStorage.setItem(
+      'nihonmaster_cms_snapshot_v1',
+      JSON.stringify({
+        source: 'supabase',
+        jlptLoaded: true,
+        units: [],
+        vocabularies: [{ id: 5001, level: 'N5', unitId: 1, wordNumber: 1, hiragana: 'あ', meaning: 'a', wordType: 'n' }],
+        kanjis: [],
+        grammars: [],
+        jlptQuestions: [],
+      }),
+    );
+
     const initial = getCurriculumSnapshotSync();
     expect(initial.jlptLoaded).toBe(false);
-    expect(initial.jlptQuestions).toEqual([]);
 
     setInMemoryUserProgress(USER, { starredWords: [5001], wrongWords: {} });
     const store = createMemoryStore();
@@ -45,8 +62,12 @@ describe('lazy JLPT dataset loader & SRS enrollment guard', () => {
     expect(isJlptDatasetLoaded()).toBe(false);
   });
 
-  it('tự động chờ nạp gói JLPT khi có câu sai JLPT trước khi tạo thẻ ôn', async () => {
+  it('tự động chờ nạp gói JLPT khi có câu sai JLPT trước khi tạo thẻ ôn và thông báo subscriber', async () => {
     expect(isJlptDatasetLoaded()).toBe(false);
+    let notified = 0;
+    const unsubscribe = subscribeCurriculum(() => {
+      notified += 1;
+    });
     const jlptMistake: GrammarMistake = {
       id: 'JLPT_KANJI_n5-kanji-1',
       grammarId: 'JLPT_KANJI',
@@ -60,8 +81,10 @@ describe('lazy JLPT dataset loader & SRS enrollment guard', () => {
 
     const store = createMemoryStore();
     await reconcileEnrollment(store, USER, NOW);
+    unsubscribe();
 
     expect(isJlptDatasetLoaded()).toBe(true);
+    expect(notified).toBeGreaterThan(0);
     const hydrated = getCurriculumSnapshotSync();
     expect(hydrated.jlptLoaded).toBe(true);
     expect(hydrated.jlptQuestions.length).toBeGreaterThan(0);

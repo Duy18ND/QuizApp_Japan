@@ -70,7 +70,9 @@ export function AdminDashboardPage({ defaultTab = 'units' }: AdminDashboardPageP
   const refreshAll = useCallback(async () => {
     setLoading(true);
     try {
-      await ensureJlptDatasetLoaded();
+      await ensureJlptDatasetLoaded().catch((error) => {
+        console.warn('Không tải được gói JLPT tĩnh cho Admin:', error);
+      });
       const [cms, countsRes, profCount] = await Promise.all([
         loadCmsSnapshot(),
         fetchSupabaseTableCounts(),
@@ -89,13 +91,18 @@ export function AdminDashboardPage({ defaultTab = 'units' }: AdminDashboardPageP
 
   useEffect(() => {
     let cancelled = false;
-    void ensureJlptDatasetLoaded().then(() =>
-      Promise.all([
-        loadCmsSnapshot(),
-        fetchSupabaseTableCounts(),
-        fetchSupabaseProfilesCount(),
-      ]),
-    ).then(([cms, countsRes, profCount]) => {
+    void ensureJlptDatasetLoaded()
+      .catch((error) => {
+        console.warn('Không tải được gói JLPT tĩnh cho Admin:', error);
+      })
+      .then(() =>
+        Promise.all([
+          loadCmsSnapshot(),
+          fetchSupabaseTableCounts(),
+          fetchSupabaseProfilesCount(),
+        ]),
+      )
+      .then(([cms, countsRes, profCount]) => {
       if (cancelled) return;
       setSnapshot(cms);
       if (countsRes.ok) {

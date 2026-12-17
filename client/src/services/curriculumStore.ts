@@ -48,7 +48,10 @@ function readSessionCachedSnapshot(): CmsSnapshot | null {
     if (!rawSnap) return null;
     const parsed = JSON.parse(rawSnap) as CmsSnapshot;
     if (!parsed || !Array.isArray(parsed.units) || !Array.isArray(parsed.vocabularies)) return null;
-    return parsed;
+    return {
+      ...parsed,
+      jlptLoaded: isJlptDatasetLoaded(),
+    };
   } catch {
     return null;
   }

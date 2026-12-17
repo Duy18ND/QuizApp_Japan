@@ -213,13 +213,17 @@ export async function reconcileEnrollment(
   userId: string,
   now = new Date(),
 ): Promise<{ added: number; updated: number }> {
+  const existing = await store.listCards();
   const hasJlptMistakes = getInMemoryMistakes(userId).some((mistake) =>
     mistake.grammarId.startsWith('JLPT_'),
   );
   if (hasJlptMistakes && !isJlptDatasetLoaded()) {
-    await ensureJlptCurriculumLoaded();
+    try {
+      await ensureJlptCurriculumLoaded();
+    } catch (error) {
+      console.warn('Không tải được dữ liệu JLPT khi nạp thẻ ôn:', error);
+    }
   }
-  const existing = await store.listCards();
   const changed = mergeEnrollment(existing, collectEnrollment(userId), now);
   if (changed.length > 0) await store.putCards(changed);
   const known = new Set(existing.map((card) => cardKeyToString(card.key)));
