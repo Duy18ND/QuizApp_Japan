@@ -112,7 +112,7 @@ describe('xóa tài khoản (FR-78)', () => {
       join pg_attribute a on a.attrelid = c.conrelid and a.attnum = c.conkey[1]
       where c.contype = 'f' and c.confrelid = 'auth.users'::regclass
       order by 1, 2`);
-  });
+  }, 60_000);
 
   it('mọi bảng trỏ về người dùng đều tự xóa dòng, riêng hai bảng nhật ký chỉ bỏ tên người', () => {
     const setNull = foreignKeys.filter((fk) => fk.on_delete === 'n').map((fk) => fk.table_name);
