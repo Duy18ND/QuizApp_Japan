@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Flame, Play } from 'lucide-react';
 import type { CmsSnapshot } from '../../services/adminCmsService';
+import { ensureJlptCurriculumLoaded } from '../../services/curriculumStore';
 import { getLocalDateKey } from '../../services/notificationService';
 import { buildDailyQueue } from '../../services/srs/dailyQueue';
 import { reconcileEnrollment } from '../../services/srs/srsEnrollment';
@@ -80,8 +81,27 @@ export const TodaySessionCard: React.FC<TodaySessionCardProps> = ({
     };
   }, [userId]);
 
+  const [jlptLoadFailed, setJlptLoadFailed] = useState(false);
+  const hasJlptCards = useMemo(
+    () => cards !== null && cards.some((card) => card.key.cardType === 'jlpt'),
+    [cards],
+  );
+  const waitingForJlpt = hasJlptCards && snapshot.jlptLoaded === false && !jlptLoadFailed;
+
+  useEffect(() => {
+    if (!waitingForJlpt) return;
+    let cancelled = false;
+    void ensureJlptCurriculumLoaded().catch((error) => {
+      console.warn('Không tải được dữ liệu JLPT cho Phiên hôm nay:', error);
+      if (!cancelled) setJlptLoadFailed(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [waitingForJlpt]);
+
   const { plan, newPaused } = useMemo(() => {
-    if (cards === null) return { plan: null, newPaused: false };
+    if (cards === null || waitingForJlpt) return { plan: null, newPaused: false };
     const playable = cards.filter((card) => Boolean(resolveReviewContent(card.key, snapshot)));
     const settings = loadSrsSettings(userId);
     const queue = buildDailyQueue(playable, settings, new Date());
@@ -89,7 +109,7 @@ export const TodaySessionCard: React.FC<TodaySessionCardProps> = ({
       plan: buildTodaySessionPlan(queue, roadmap ? { todayKey: getLocalDateKey(), ...roadmap } : null, settings),
       newPaused: queue.newPaused,
     };
-  }, [cards, roadmap, snapshot, userId]);
+  }, [cards, roadmap, snapshot, userId, waitingForJlpt]);
 
   if (!plan) {
     return (

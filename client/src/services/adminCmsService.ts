@@ -43,6 +43,7 @@ import {
   type MigrationProgressUpdate,
   type MigrationResult,
 } from './migrationService';
+import { isJlptDatasetLoaded } from './jlptDatasetLoader';
 import { supabase } from './supabaseClient';
 
 export const CMS_STORAGE_KEY = 'nihonmaster_admin_cms_v1';
@@ -54,6 +55,8 @@ const canWriteCloud = (actor: AuthUser | null): boolean => Boolean(supabase && a
 export interface CmsSnapshot extends ExistingCmsLookup {
   units: AdminUnitRecord[];
   source: 'supabase' | 'local';
+  /** False while the lazy static JLPT dataset chunk has not been loaded yet. */
+  jlptLoaded?: boolean;
   remoteError?: string;
 }
 
@@ -165,6 +168,7 @@ export function getCmsSnapshotSync(): CmsSnapshot {
   const overlay = loadLocalOverlay();
   return {
     source: 'local',
+    jlptLoaded: isJlptDatasetLoaded(),
     units: mergeByKey<string, AdminUnitRecord>(
       buildStaticUnits(),
       'id',
@@ -195,6 +199,26 @@ export function getCmsSnapshotSync(): CmsSnapshot {
       overlay.jlptOverrides,
       overlay.jlptDeletedIds,
     ),
+  };
+}
+
+export function hydrateStaticJlptIntoSnapshot(snap: CmsSnapshot): CmsSnapshot {
+  if (!isJlptDatasetLoaded() || snap.jlptLoaded !== false) return snap;
+  const overlay = loadLocalOverlay();
+  const existingOverrides: Record<string, AdminJlptRecord> = {};
+  for (const item of snap.jlptQuestions) {
+    existingOverrides[item.id] = item;
+  }
+  const merged = mergeByKey<string, AdminJlptRecord>(
+    buildStaticJlpt(),
+    'id',
+    { ...overlay.jlptOverrides, ...existingOverrides },
+    overlay.jlptDeletedIds,
+  );
+  return {
+    ...snap,
+    jlptQuestions: merged,
+    jlptLoaded: true,
   };
 }
 
@@ -296,6 +320,7 @@ export async function loadCmsSnapshot(): Promise<CmsSnapshot> {
 
     return {
       source: 'supabase',
+      jlptLoaded: local.jlptLoaded,
       units: baseUnits,
       vocabularies: baseVocabs,
       kanjis: baseKanjis,

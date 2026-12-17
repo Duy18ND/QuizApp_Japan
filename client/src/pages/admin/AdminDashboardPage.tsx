@@ -20,6 +20,7 @@ import {
   type CmsSnapshot,
 } from '../../services/adminCmsService';
 import { refreshCurriculumFromCloud } from '../../services/curriculumStore';
+import { ensureJlptDatasetLoaded } from '../../services/jlptDatasetLoader';
 import {
   fetchSupabaseProfilesCount,
   fetchSupabaseTableCounts,
@@ -69,6 +70,7 @@ export function AdminDashboardPage({ defaultTab = 'units' }: AdminDashboardPageP
   const refreshAll = useCallback(async () => {
     setLoading(true);
     try {
+      await ensureJlptDatasetLoaded();
       const [cms, countsRes, profCount] = await Promise.all([
         loadCmsSnapshot(),
         fetchSupabaseTableCounts(),
@@ -87,11 +89,13 @@ export function AdminDashboardPage({ defaultTab = 'units' }: AdminDashboardPageP
 
   useEffect(() => {
     let cancelled = false;
-    void Promise.all([
-      loadCmsSnapshot(),
-      fetchSupabaseTableCounts(),
-      fetchSupabaseProfilesCount(),
-    ]).then(([cms, countsRes, profCount]) => {
+    void ensureJlptDatasetLoaded().then(() =>
+      Promise.all([
+        loadCmsSnapshot(),
+        fetchSupabaseTableCounts(),
+        fetchSupabaseProfilesCount(),
+      ]),
+    ).then(([cms, countsRes, profCount]) => {
       if (cancelled) return;
       setSnapshot(cms);
       if (countsRes.ok) {

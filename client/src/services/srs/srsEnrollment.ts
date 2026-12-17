@@ -7,7 +7,8 @@ import type { GrammarMistake } from '../../types/grammar';
 import type { JLPTLevel } from '../../types/quiz';
 import type { CmsSnapshot } from '../adminCmsService';
 import { getInMemoryMistakes, getInMemoryUserProgress } from '../cloudProgressWriter';
-import { getCurriculumSnapshotSync, getLiveVocabForUnit } from '../curriculumStore';
+import { ensureJlptCurriculumLoaded, getCurriculumSnapshotSync, getLiveVocabForUnit } from '../curriculumStore';
+import { isJlptDatasetLoaded } from '../jlptDatasetLoader';
 import { loadSavedKanjiIds } from '../kanjiBookmarkService';
 import {
   generateStageMap,
@@ -212,6 +213,12 @@ export async function reconcileEnrollment(
   userId: string,
   now = new Date(),
 ): Promise<{ added: number; updated: number }> {
+  const hasJlptMistakes = getInMemoryMistakes(userId).some((mistake) =>
+    mistake.grammarId.startsWith('JLPT_'),
+  );
+  if (hasJlptMistakes && !isJlptDatasetLoaded()) {
+    await ensureJlptCurriculumLoaded();
+  }
   const existing = await store.listCards();
   const changed = mergeEnrollment(existing, collectEnrollment(userId), now);
   if (changed.length > 0) await store.putCards(changed);

@@ -64,7 +64,10 @@ export function AdminMigrationTester({
   actor,
   onRefresh,
 }: AdminMigrationTesterProps) {
-  const staticCounts = useMemo(() => getLocalStaticCounts(), []);
+  const staticCounts = useMemo(
+    () => (snapshot.jlptLoaded !== undefined ? getLocalStaticCounts() : getLocalStaticCounts()),
+    [snapshot.jlptLoaded],
+  );
   const [cloudCounts, setCloudCounts] = useState<StaticDatasetCounts | null>(null);
   const [cloudCountError, setCloudCountError] = useState<string | null>(null);
   const [checkingCounts, setCheckingCounts] = useState(false);

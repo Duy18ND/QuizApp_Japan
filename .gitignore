@@ -16,6 +16,7 @@ dist-ssr
 client/e2e/.dist
 client/test-results
 client/playwright-report
+client/.lighthouseci
 
 # Editor directories and files
 .vscode/*

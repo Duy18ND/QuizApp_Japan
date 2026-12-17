@@ -37,6 +37,7 @@ import { StageReadingTrainer } from '../components/roadmap/StageReadingTrainer';
 import { MasteryLengthPicker } from '../components/roadmap/MasteryLengthPicker';
 import { useAuth } from '../context/auth-context';
 import { useCurriculumSnapshot } from '../hooks/useCurriculumData';
+import { ensureJlptCurriculumLoaded } from '../services/curriculumStore';
 import { cn } from '../lib/cn';
 import { getPreferredVocabLevel, resolveActiveVocabTextbook } from '../data/vocabTextbooks';
 import { recordQuizAttempt } from '../services/quizHistoryService';
@@ -107,6 +108,10 @@ export const StageStudySessionPage: React.FC = () => {
   const navigate = useNavigate();
   const { user, studyLevel, studyTextbookId } = useAuth();
   const cmsSnapshot = useCurriculumSnapshot();
+
+  useEffect(() => {
+    void ensureJlptCurriculumLoaded();
+  }, []);
 
   const sessionMode = normalizeSessionMode(mode);
   const isJumpMode = searchParams.get('mode') === 'jump';

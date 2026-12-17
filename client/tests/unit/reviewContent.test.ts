@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { resolveReviewContent } from '../../src/components/review/reviewContent';
 import { getCmsSnapshotSync, type CmsSnapshot } from '../../src/services/adminCmsService';
+import { ensureJlptCurriculumLoaded } from '../../src/services/curriculumStore';
 import type { AdminJlptRecord } from '../../src/types/admin';
 
 const jlpt = (patch: Partial<AdminJlptRecord> & { id: string }): AdminJlptRecord => ({
@@ -118,7 +119,12 @@ describe('resolveReviewContent', () => {
 });
 
 describe('dữ liệu thật của app', () => {
-  const real = getCmsSnapshotSync();
+  let real: CmsSnapshot;
+
+  beforeAll(async () => {
+    await ensureJlptCurriculumLoaded();
+    real = getCmsSnapshotSync();
+  });
 
   it('mọi từ vựng, Kanji, ngữ pháp đều dựng được nội dung không rỗng', () => {
     for (const word of real.vocabularies) {
@@ -136,6 +142,7 @@ describe('dữ liệu thật của app', () => {
   });
 
   it('mọi câu JLPT đều dựng được, đáp án nằm trong danh sách lựa chọn', () => {
+    expect(real.jlptQuestions.length).toBeGreaterThan(0);
     const broken = real.jlptQuestions.filter((record) => {
       const content = resolveReviewContent({ cardType: 'jlpt', itemId: record.id }, real);
       return !content || content.kind !== 'jlpt' || !content.options[content.correctIndex];

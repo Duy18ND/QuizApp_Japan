@@ -1,6 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { setInMemoryMistakes, setInMemoryUserProgress } from '../../src/services/cloudProgressWriter';
 import {
+  ensureJlptCurriculumLoaded,
   getCurriculumSnapshotSync,
   getLiveGrammarBooks,
   getLiveJlptReadingPassages,
@@ -175,14 +176,20 @@ describe('mergeEnrollment', () => {
 describe('reconcileEnrollment', () => {
   const stages = fixedStages('N5', 'minna-n5');
   const grammar = snapshot.grammars[0];
-  const reading = getLiveJlptReadingPassages(snapshot, 'reading-short')[0].questions[0];
+  let fullSnapshot = snapshot;
+  let readingId = '';
+
+  beforeAll(async () => {
+    fullSnapshot = await ensureJlptCurriculumLoaded();
+    readingId = getLiveJlptReadingPassages(fullSnapshot, 'reading-short')[0].questions[0].id;
+  });
 
   function existingUser() {
     saveStageRoadmapState({ ...createDefaultStageRoadmapState('2027-03-01'), completedTaskIds: [stages[0].tasks[0].id] }, USER);
     setInMemoryUserProgress(USER, { starredWords: [5001, 99_999_999], wrongWords: {} });
     localStorage.setItem(`nihonmaster_saved_kanji_v1:${USER}`, JSON.stringify([snapshot.kanjis[0].id, 'đã-gỡ']));
     setInMemoryMistakes(USER, [
-      mistake(grammar.id, 'câu-1'), mistake(grammar.id, 'câu-2'), mistake('JLPT_READING_SHORT', reading.id), mistake('JLPT_VOCAB', 'đã-gỡ'),
+      mistake(grammar.id, 'câu-1'), mistake(grammar.id, 'câu-2'), mistake('JLPT_READING_SHORT', readingId), mistake('JLPT_VOCAB', 'đã-gỡ'),
     ]);
   }
 
@@ -191,7 +198,7 @@ describe('reconcileEnrollment', () => {
     const store = createMemoryStore();
     const first = await reconcileEnrollment(store, USER, NOW);
     const cards = await store.listCards();
-    const words = itemsOfLessonLink(stages[0].tasks[0].to, snapshot).length;
+    const words = itemsOfLessonLink(stages[0].tasks[0].to, fullSnapshot).length;
     expect(first).toEqual({ added: words + 3, updated: 0 }); // từ của bài + 1 Kanji + 1 mẫu ngữ pháp + 1 câu JLPT
     expect(cards).toHaveLength(words + 3);
     expect((await store.getCard(WORD))?.sources).toEqual(['star', 'roadmap']);
@@ -211,17 +218,18 @@ describe('reconcileEnrollment', () => {
 
   it('mục yếu đứng trước bài đã học', () => {
     existingUser();
-    const order = collectEnrollment(USER, snapshot).map((c) => c.source);
+    const order = collectEnrollment(USER, fullSnapshot).map((c) => c.source);
     expect(order.indexOf('mistake')).toBeLessThan(order.indexOf('star'));
     expect(order.lastIndexOf('star')).toBeLessThan(order.indexOf('roadmap'));
   });
 
   it('mọi câu đọc hiểu trong app đều nạp được', () => {
     const all = (['reading-short', 'reading-medium', 'reading-long'] as const).flatMap((m) =>
-      getLiveJlptReadingPassages(snapshot, m).flatMap((p) => p.questions.map((q) => q.id)),
+      getLiveJlptReadingPassages(fullSnapshot, m).flatMap((p) => p.questions.map((q) => q.id)),
     );
+    expect(all.length).toBeGreaterThan(0);
     setInMemoryMistakes(USER, all.map((id) => mistake('JLPT_READING_SHORT', id)));
-    expect(collectEnrollment(USER, snapshot)).toHaveLength(all.length);
+    expect(collectEnrollment(USER, fullSnapshot)).toHaveLength(all.length);
   });
 });
 

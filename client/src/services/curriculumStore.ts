@@ -1,15 +1,11 @@
 import { grammarBooks } from '../data/grammar';
-import {
-  getJLPTListeningItems,
-  getJLPTMcqQuestions,
-  getJLPTReadingPassages,
-  getJLPTStarQuestions,
-  type JLPTExamLevel,
-  type JLPTLevelFilter,
-  type JLPTListeningItem,
-  type JLPTMcqItem,
-  type JLPTReadingPassage,
-  type JLPTStarItem,
+import type {
+  JLPTExamLevel,
+  JLPTLevelFilter,
+  JLPTListeningItem,
+  JLPTMcqItem,
+  JLPTReadingPassage,
+  JLPTStarItem,
 } from '../data/jlpt/jlptDataset';
 import type { UnitMeta } from '../data/unitData';
 import type { AdminJlptRecord } from '../types/admin';
@@ -20,9 +16,16 @@ import type { VocabularyItem } from '../types/vocabulary';
 import {
   CMS_SYNC_EVENT,
   getCmsSnapshotSync,
+  hydrateStaticJlptIntoSnapshot,
   loadCmsSnapshot,
   type CmsSnapshot,
 } from './adminCmsService';
+import {
+  ensureJlptDatasetLoaded,
+  getJlptDatasetSync,
+  isJlptDatasetLoaded,
+  subscribeJlptDataset,
+} from './jlptDatasetLoader';
 import { supabase } from './supabaseClient';
 
 type Listener = () => void;
@@ -75,6 +78,9 @@ function ensureInitSnapshot(): CmsSnapshot {
   if (!currentSnapshot) {
     currentSnapshot = readSessionCachedSnapshot() ?? getCmsSnapshotSync();
   }
+  if (isJlptDatasetLoaded() && currentSnapshot.jlptLoaded === false) {
+    currentSnapshot = hydrateStaticJlptIntoSnapshot(currentSnapshot);
+  }
   return currentSnapshot;
 }
 
@@ -83,6 +89,12 @@ function emitChange(): void {
     fn();
   }
 }
+
+subscribeJlptDataset(() => {
+  if (!currentSnapshot || currentSnapshot.jlptLoaded !== false) return;
+  currentSnapshot = hydrateStaticJlptIntoSnapshot(currentSnapshot);
+  emitChange();
+});
 
 if (typeof window !== 'undefined') {
   window.addEventListener(CMS_SYNC_EVENT, () => {
@@ -110,16 +122,26 @@ export async function refreshCurriculumFromCloud(): Promise<CmsSnapshot> {
   if (cloudFetchInFlight) return cloudFetchInFlight;
   cloudFetchInFlight = loadCmsSnapshot()
     .then((snap) => {
-      currentSnapshot = snap;
+      const hydrated =
+        isJlptDatasetLoaded() && snap.jlptLoaded === false
+          ? hydrateStaticJlptIntoSnapshot(snap)
+          : snap;
+      currentSnapshot = hydrated;
       cloudHydratedOnce = true;
-      writeSessionCachedSnapshot(snap);
+      writeSessionCachedSnapshot(hydrated);
       emitChange();
-      return snap;
+      return hydrated;
     })
     .finally(() => {
       cloudFetchInFlight = null;
     });
   return cloudFetchInFlight;
+}
+
+export async function ensureJlptCurriculumLoaded(): Promise<CmsSnapshot> {
+  await ensureJlptDatasetLoaded();
+  const snap = ensureInitSnapshot();
+  return snap;
 }
 
 export function ensureCurriculumHydrated(): void {
@@ -330,8 +352,9 @@ export function getLiveJlptMcqQuestions(
   moduleId: 'kanji' | 'vocab' | 'grammar',
   levelFilter: JLPTLevelFilter = 'ALL',
 ): JLPTMcqItem[] {
+  const jlpt = getJlptDatasetSync();
   const staticMap = new Map(
-    getJLPTMcqQuestions(moduleId, 'ALL').map((item) => [item.id, item]),
+    (jlpt ? jlpt.getJLPTMcqQuestions(moduleId, 'ALL') : []).map((item) => [item.id, item]),
   );
   return snap.jlptQuestions
     .filter((q) => q.moduleId === moduleId && matchesJlptLevel(q.level, levelFilter))
@@ -355,7 +378,10 @@ export function getLiveJlptStarQuestions(
   snap: CmsSnapshot,
   levelFilter: JLPTLevelFilter = 'ALL',
 ): JLPTStarItem[] {
-  const staticMap = new Map(getJLPTStarQuestions('ALL').map((s) => [s.id, s]));
+  const jlpt = getJlptDatasetSync();
+  const staticMap = new Map(
+    (jlpt ? jlpt.getJLPTStarQuestions('ALL') : []).map((s) => [s.id, s]),
+  );
   return snap.jlptQuestions
     .filter((q) => q.moduleId === 'star' && matchesJlptLevel(q.level, levelFilter))
     .map((q) => {
@@ -397,7 +423,8 @@ export function getLiveJlptReadingPassages(
   moduleId: 'reading-short' | 'reading-medium' | 'reading-long',
   levelFilter: JLPTLevelFilter = 'ALL',
 ): JLPTReadingPassage[] {
-  const staticPassages = getJLPTReadingPassages(moduleId, 'ALL');
+  const jlpt = getJlptDatasetSync();
+  const staticPassages = jlpt ? jlpt.getJLPTReadingPassages(moduleId, 'ALL') : [];
   const cmsItems = snap.jlptQuestions.filter(
     (q) => q.moduleId === moduleId && matchesJlptLevel(q.level, levelFilter),
   );
@@ -461,7 +488,10 @@ export function getLiveJlptListeningItems(
   snap: CmsSnapshot,
   levelFilter: JLPTLevelFilter = 'ALL',
 ): JLPTListeningItem[] {
-  const staticMap = new Map(getJLPTListeningItems('ALL').map((l) => [l.id, l]));
+  const jlpt = getJlptDatasetSync();
+  const staticMap = new Map(
+    (jlpt ? jlpt.getJLPTListeningItems('ALL') : []).map((l) => [l.id, l]),
+  );
   return snap.jlptQuestions
     .filter((q) => q.moduleId === 'listening' && matchesJlptLevel(q.level, levelFilter))
     .map((q) => {

@@ -31,52 +31,55 @@ export default defineConfig({
     chunkSizeWarningLimit: 700,
     rolldownOptions: {
       output: {
-        manualChunks(id) {
-          const normalized = id.replace(/\\/g, '/');
-          if (normalized.includes('node_modules/')) {
-            if (
-              normalized.includes('/react/') ||
-              normalized.includes('/react-dom/') ||
-              normalized.includes('/react-router-dom/') ||
-              normalized.includes('/react-router/')
-            ) {
-              return 'vendor-react';
-            }
-            if (
-              normalized.includes('/@reduxjs/toolkit/') ||
-              normalized.includes('/react-redux/') ||
-              normalized.includes('/redux')
-            ) {
-              return 'vendor-state';
-            }
-            if (normalized.includes('/@supabase/')) return 'vendor-supabase';
-            if (normalized.includes('/lucide-react/')) return 'vendor-icons';
-            if (normalized.includes('/hanzi-writer/')) return 'vendor-hanzi';
-          }
-          if (
-            normalized.includes('/src/services/supabaseClient') ||
-            normalized.includes('/src/services/sessionScope') ||
-            normalized.includes('/src/services/deviceSyncEvents') ||
-            normalized.includes('/src/services/cloudProgressWriter') ||
-            normalized.includes('/src/services/notificationService') ||
-            normalized.includes('/src/services/userLevelService') ||
-            normalized.includes('/src/data/vocabTextbookMeta')
-          ) {
-            return 'vendor-supabase';
-          }
-          if (normalized.includes('/src/data/jlpt/')) return 'data-jlpt';
-          if (normalized.includes('/src/data/grammar/')) return 'data-grammar';
-          if (
-            normalized.includes('/src/data/n3/') ||
-            normalized.includes('/src/data/n4/') ||
-            normalized.includes('/src/data/n5/') ||
-            normalized.includes('/src/data/unitData') ||
-            normalized.includes('/src/data/index')
-          ) {
-            return 'data-vocab';
-          }
-          if (normalized.includes('/src/data/kanji/')) return 'data-kanji';
-          return undefined;
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor-react',
+              priority: 40,
+              test: /node_modules[\\/](react|react-dom|react-router-dom|react-router)[\\/]|vite[\\/]preload-helper/,
+            },
+            {
+              name: 'vendor-state',
+              priority: 40,
+              test: /node_modules[\\/](@reduxjs[\\/]toolkit|react-redux|redux)/,
+            },
+            {
+              name: 'vendor-icons',
+              priority: 40,
+              test: /node_modules[\\/]lucide-react[\\/]/,
+            },
+            {
+              name: 'vendor-hanzi',
+              priority: 40,
+              test: /node_modules[\\/]hanzi-writer[\\/]/,
+            },
+            {
+              name: 'vendor-supabase',
+              priority: 40,
+              test: /node_modules[\\/]@supabase[\\/]|[\\/]src[\\/](services[\\/](supabaseClient|sessionScope|deviceSyncEvents|cloudProgressWriter|notificationService|userLevelService|jlptDatasetLoader)|data[\\/]vocabTextbookMeta)/,
+            },
+            {
+              name: 'data-kanji',
+              priority: 30,
+              test: /[\\/]src[\\/]data[\\/]kanji[\\/]/,
+            },
+            {
+              name: 'data-vocab',
+              priority: 30,
+              test: /[\\/]src[\\/]data[\\/](n3[\\/]|n4[\\/]|n5[\\/]|unitData|index)/,
+            },
+            {
+              name: 'data-grammar',
+              priority: 30,
+              test: /[\\/]src[\\/]data[\\/]grammar[\\/]/,
+            },
+            {
+              name: 'data-jlpt',
+              priority: 10,
+              includeDependenciesRecursively: false,
+              test: /[\\/]src[\\/]data[\\/]jlpt[\\/](?!situationPackUtils)/,
+            },
+          ],
         },
       },
     },

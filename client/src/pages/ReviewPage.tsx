@@ -10,7 +10,8 @@ import { RATING_KEYS, flattenQueue, isShortcutTarget, shouldRequeue } from '../c
 import { Badge, Card, EmptyState, ErrorState, LoadingState, Notice, ProgressBar, buttonStyles } from '../components/ui';
 import { useAuth } from '../context/auth-context';
 import { useCurriculumSnapshot } from '../hooks/useCurriculumData';
-import { getCurriculumSnapshotSync } from '../services/curriculumStore';
+import { ensureJlptCurriculumLoaded, getCurriculumSnapshotSync } from '../services/curriculumStore';
+import { isJlptDatasetLoaded } from '../services/jlptDatasetLoader';
 import {
   loadStudySchedule,
   recordStudyCompletion,
@@ -80,6 +81,11 @@ export function ReviewPage() {
       if (cards.length === 0) {
         await reconcile;
         cards = await store.listCards();
+      }
+      if (cards.some((card) => card.key.cardType === 'jlpt') && !isJlptDatasetLoaded()) {
+        await ensureJlptCurriculumLoaded().catch((error) => {
+          console.warn('Không tải được dữ liệu JLPT cho phiên ôn tập:', error);
+        });
       }
       if (cancelled) return;
 

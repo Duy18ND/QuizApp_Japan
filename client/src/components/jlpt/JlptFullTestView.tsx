@@ -30,6 +30,10 @@ import {
   EXAM_FORMAT_COUNTS,
   EXAM_FORMAT_META,
   EXAM_FORMAT_MINUTES,
+  getJLPTListeningItems,
+  getJLPTMcqQuestions,
+  getJLPTReadingPassages,
+  getJLPTStarQuestions,
   JLPT_MODULES,
   JLPT_MOCK_EXAM_PRESETS,
   toStarQuestionShape,
@@ -38,6 +42,7 @@ import {
   type JLPTLevelFilter,
   type JlptMockExamPreset,
 } from '../../data/jlpt/jlptDataset';
+import { registerJlptDataset } from '../../services/jlptDatasetLoader';
 import { useCurriculumSnapshot } from '../../hooks/useCurriculumData';
 import {
   getLiveJlptListeningItems,
@@ -58,6 +63,13 @@ import { AudioSpeechPlayer, ListeningTranscriptPanel } from './AudioSpeechPlayer
 import { JlptReadingView, type JlptMistakePayload } from './JlptReadingView';
 import { McqQuestionBlock } from './McqQuestionBlock';
 import { scoreJlpt } from '../../utils/jlptScoring';
+
+registerJlptDataset({
+  getJLPTMcqQuestions,
+  getJLPTStarQuestions,
+  getJLPTReadingPassages,
+  getJLPTListeningItems,
+});
 
 type ExamSectionId = 's1' | 's2' | 's3' | 's4';
 

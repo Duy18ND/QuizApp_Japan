@@ -1,10 +1,5 @@
 import { allGrammarSentencesBank, grammarBooks } from '../data/grammar';
-import {
-  getJLPTListeningItems,
-  getJLPTMcqQuestions,
-  getJLPTReadingPassages,
-  getJLPTStarQuestions,
-} from '../data/jlpt/jlptDataset';
+import { ensureJlptDatasetLoaded, getJlptDatasetSync } from './jlptDatasetLoader';
 import kanjiDatasetRaw from '../data/kanji/kanjiDataset.json';
 import { UNIT_DATA } from '../data/unitData';
 import type { AuthUser } from '../store/slices/authSlice';
@@ -182,9 +177,11 @@ export function buildStaticGrammar(): AdminGrammarRecord[] {
 }
 
 export function buildStaticJlpt(): AdminJlptRecord[] {
+  const jlpt = getJlptDatasetSync();
+  if (!jlpt) return [];
   const items: AdminJlptRecord[] = [];
   for (const mod of ['kanji', 'vocab', 'grammar'] as const) {
-    for (const q of getJLPTMcqQuestions(mod, 'ALL')) {
+    for (const q of jlpt.getJLPTMcqQuestions(mod, 'ALL')) {
       items.push({
         id: q.id,
         moduleId: q.moduleId,
@@ -199,7 +196,7 @@ export function buildStaticJlpt(): AdminJlptRecord[] {
       });
     }
   }
-  for (const s of getJLPTStarQuestions('ALL')) {
+  for (const s of jlpt.getJLPTStarQuestions('ALL')) {
     items.push({
       id: s.id,
       moduleId: 'star',
@@ -214,7 +211,7 @@ export function buildStaticJlpt(): AdminJlptRecord[] {
     });
   }
   for (const rMod of ['reading-short', 'reading-medium', 'reading-long'] as const) {
-    for (const passage of getJLPTReadingPassages(rMod, 'ALL')) {
+    for (const passage of jlpt.getJLPTReadingPassages(rMod, 'ALL')) {
       const passageText = passage.paragraphs
         .map((p) => p.segments.map((seg) => seg.text).join(''))
         .join('\n');
@@ -234,7 +231,7 @@ export function buildStaticJlpt(): AdminJlptRecord[] {
       }
     }
   }
-  for (const l of getJLPTListeningItems('ALL')) {
+  for (const l of jlpt.getJLPTListeningItems('ALL')) {
     items.push({
       id: l.id,
       moduleId: 'listening',
@@ -676,6 +673,9 @@ export async function migrateSingleTableToSupabase(params: {
   actor: AuthUser | null;
   onProgress?: (progress: MigrationProgressUpdate) => void;
 }): Promise<{ ok: boolean; count: number; error?: string }> {
+  if (params.table === 'jlpt_questions') {
+    await ensureJlptDatasetLoaded();
+  }
   const stageMap = buildMigrationStages();
   const stage = stageMap[params.table];
   const stages = params.table === 'vocabularies' ? [stageMap.units, stage] : [stage];
@@ -697,6 +697,7 @@ export async function migrateAllStaticDataToSupabase(params: {
   actor: AuthUser | null;
   onProgress?: (progress: MigrationProgressUpdate) => void;
 }): Promise<MigrationResult> {
+  await ensureJlptDatasetLoaded();
   const emptyCounts: StaticDatasetCounts = {
     units: 0,
     vocabularies: 0,
