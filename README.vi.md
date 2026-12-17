@@ -77,7 +77,7 @@
 8. **Đồng bộ SRS từ lịch sử ôn (event-sourced) & học offline PWA**
    - Vấn đề: 2 thiết bị ôn khi mất mạng dễ ghi đè ngày hẹn kế tiếp của nhau làm lệch lịch FSRS.
    - Cách làm: lưu nhật ký ôn kèm UUID (`srs_review_logs`) làm dữ liệu gốc; khi có mạng gửi theo lô 500 dòng qua RPC `submit_srs_reviews` chống trùng và dựng lại lịch FSRS nhất quán trên mọi máy. Service Worker đọc `asset-manifest.json` để mở lại app và ôn thẻ ngay cả khi cắt mạng.
-   - File: `client/src/services/srsEngine.ts`, `srsSyncService.ts`, `client/public/sw.js`, `supabase/migrations_manual/add_srs_tables.sql`
+   - File: `client/src/services/srs/srsEngine.ts`, `client/src/services/srs/srsSyncService.ts`, `client/public/sw.js`, `supabase/migrations_manual/add_srs_tables.sql`
 
 ## Công nghệ
 

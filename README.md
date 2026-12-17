@@ -79,7 +79,7 @@
 8. **復習履歴を元データにしたオフラインSRS同期**
    - 課題: 2台の端末がオフラインのまま復習すると、カードの次回日付を上書きし合ってスケジュールが壊れます。
    - 対応: 復習ログ（UUID付き）を追記専用で保存し、オンライン復帰時に `submit_srs_reviews` RPCで500件単位に重複排除しながら送信、FSRS状態は履歴から決定論的に再計算します。あわせて `asset-manifest.json` ベースのPWAキャッシュで圏外でも復習できます。
-   - ファイル: `client/src/services/srsEngine.ts`、`srsSyncService.ts`、`client/public/sw.js`、`supabase/migrations_manual/add_srs_tables.sql`
+   - ファイル: `client/src/services/srs/srsEngine.ts`、`client/src/services/srs/srsSyncService.ts`、`client/public/sw.js`、`supabase/migrations_manual/add_srs_tables.sql`
 
 ## 技術スタック
 

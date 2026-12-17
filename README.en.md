@@ -79,7 +79,7 @@ On the login screen, press "**Dùng thử, không cần tài khoản**" (try wit
 8. **Event-sourced FSRS sync and offline PWA**
    - Problem: reviewing offline on two devices can overwrite next-due timestamps and corrupt spaced-repetition schedules.
    - Solution: review logs with UUIDs (`srs_review_logs`) are stored append-only, synced in deduplicated batches of 500 via `submit_srs_reviews`, and card schedules are deterministically replayed from the log. The Service Worker reads `asset-manifest.json` so `/review` works without a network connection.
-   - Files: `client/src/services/srsEngine.ts`, `srsSyncService.ts`, `client/public/sw.js`, `supabase/migrations_manual/add_srs_tables.sql`
+   - Files: `client/src/services/srs/srsEngine.ts`, `client/src/services/srs/srsSyncService.ts`, `client/public/sw.js`, `supabase/migrations_manual/add_srs_tables.sql`
 
 ## Tech stack
 
