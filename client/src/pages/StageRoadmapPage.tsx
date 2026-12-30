@@ -45,8 +45,6 @@ import { isDemoUserId } from '../services/sessionScope';
 import type { CustomLesson } from '../services/customStudioService';
 import { resolveStageStars as computeStageStars } from '../components/roadmap/roadmapPageHelpers';
 import { StageDetailModal } from '../components/roadmap/StageDetailModal';
-import { CustomRoadmapBuilderModal } from '../components/roadmap/CustomRoadmapBuilderModal';
-import { CommunityRoadmapGalleryModal } from '../components/roadmap/CommunityRoadmapGalleryModal';
 import { StageMapSection, type StageLayout } from '../components/roadmap/StageMapSection';
 import { RoadmapTodayCard } from '../components/roadmap/RoadmapTodayCard';
 import { RoadmapModeBar } from '../components/roadmap/RoadmapModeBar';
@@ -81,15 +79,15 @@ export const StageRoadmapPage: React.FC = () => {
   const [selectedStageId, setSelectedStageId] = useState<string | null>(
     () => searchParams.get('stage') || null,
   );
-  const [builderOpen, setBuilderOpen] = useState(() => searchParams.get('create') === '1');
-  const [builderIsNew] = useState(() => searchParams.get('create') === '1');
   const [settingsModalOpen, setSettingsModalOpen] = useState(false);
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
   const [updatingShared, setUpdatingShared] = useState(false);
   const [membersPlan, setMembersPlan] = useState<CustomRoadmapConfig | null>(null);
-  const [galleryOpen, setGalleryOpen] = useState(false);
-  // `?new=wizard` / `?new=quiz` (links from the Studio page) open the creators directly
-  const [wizardOpen, setWizardOpen] = useState(() => searchParams.get('new') === 'wizard');
+  // `?new=wizard` / `?new=quiz` (links from the Studio page) open the creators directly;
+  // `?create=1` là link cũ của trình tạo lộ trình đã gỡ, nay mở trình tạo mới.
+  const [wizardOpen, setWizardOpen] = useState(
+    () => searchParams.get('new') === 'wizard' || searchParams.get('create') === '1',
+  );
   const [wizardInitialMode, setWizardInitialMode] = useState<WizardInitialMode>('choose');
   const [wizardEditingConfig, setWizardEditingConfig] = useState<CustomRoadmapConfig | null>(null);
   const [createQuizOpen, setCreateQuizOpen] = useState(() => searchParams.get('new') === 'quiz');
@@ -136,16 +134,16 @@ export const StageRoadmapPage: React.FC = () => {
 
   const activeSharedPlan = viewTab === 'custom' ? roadmapState.customConfig : null;
   const {
-    handleModeChange, handleCloneFixedToCustom, handleSaveCommunityRoadmap,
+    handleModeChange, handleCloneFixedToCustom,
     handleSaveSingleStudioLesson, handleDeleteStudioLesson, handleCommitAiJsonRoadmap,
-    handleSaveCustomRoadmap, handleSelectCustomRoadmap, handleDeleteCustomRoadmap,
+    handleSelectCustomRoadmap, handleDeleteCustomRoadmap,
     updateActiveCustomConfig, handleShiftScheduleOneDay, handleSyncScheduleToToday,
     handleToggleTask, handleCompleteStage,
   } = useStageRoadmapActions({
     ...roadmapData,
     user, studyLevel, studyTextbookId,
-    setViewTab, setUnifiedSchedule, setSelectedStageId, setGalleryOpen,
-    setBuilderOpen, setWizardEditingConfig,
+    setViewTab, setUnifiedSchedule, setSelectedStageId,
+    setWizardEditingConfig,
   });
   const { importSharedRoadmap, handleUpdateSharedRoadmap } = useSharedRoadmapActions({
     user, todayKey, activeSharedPlan, updateState, setViewTab, setUpdatingShared,
@@ -335,27 +333,6 @@ export const StageRoadmapPage: React.FC = () => {
         onToggleTask={handleToggleTask}
         onPlayLesson={(lesson, taskId) => setInlinePlayingLesson({ lesson, taskId })}
         onGateSkipped={bumpSync}
-      />
-
-      <CustomRoadmapBuilderModal
-        open={builderOpen}
-        onClose={() => setBuilderOpen(false)}
-        isNew={builderIsNew}
-        defaultLevel={studyLevel ?? 'N3'}
-        defaultTextbookId={studyTextbookId}
-        userId={user?.id}
-        todayKey={todayKey}
-        onSave={handleSaveCustomRoadmap}
-      />
-
-      <CommunityRoadmapGalleryModal
-        open={galleryOpen}
-        onClose={() => setGalleryOpen(false)}
-        onOpenImport={() => {
-          setGalleryOpen(false);
-          importer.setOpen(true);
-        }}
-        onSave={handleSaveCommunityRoadmap}
       />
 
       <ImportRoadmapModal importer={importer} onImport={importSharedRoadmap} />
