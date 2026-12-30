@@ -29,13 +29,19 @@ describe('conjugator', () => {
     expect(conjugateVerb('する', 'te')).toBe('して');
   });
 
-  // LỖI đã biết: chỉ nhận dạng viết bằng kana (hiện app chưa dùng conjugator)
-  it.fails('行く viết bằng kanji → 行って', () => {
-    expect(conjugateVerb('行く', 'te', 1)).toBe('行って');
+  it.each<[string, VerbGroup, string[]]>([
+    ['行く', 1, ['行かない', '行って', '行った', '行ったり', '行きながら', '行かれる', '行かせる']],
+    ['来る', 3, ['来ない', '来て', '来た', '来たり', '来ながら', '来られる', '来させる']],
+    ['持って来る', 3, ['持って来ない', '持って来て', '持って来た', '持って来たり', '持って来ながら', '持って来られる', '持って来させる']],
+    ['もっていく', 1, ['もっていかない', 'もっていって', 'もっていった', 'もっていったり', 'もっていきながら', 'もっていかれる', 'もっていかせる']],
+  ])('viết bằng Kanji / dạng ghép: %s', (verb, group, expected) => {
+    expect(FORMS.map((form) => conjugateVerb(verb, form, group))).toEqual(expected);
   });
 
-  it.fails('来る viết bằng kanji → 来て', () => {
-    expect(conjugateVerb('来る', 'te', 3)).toBe('来て');
+  it('tự đoán nhóm 3 cho 来る viết Kanji, không nhầm 送る/おくる', () => {
+    expect(conjugateVerb('来る', 'negative')).toBe('来ない');
+    expect(conjugateVerb('おくる', 'te')).toBe('おくって');
+    expect(conjugateVerb('ひく', 'te', 1)).toBe('ひいて');
   });
 });
 

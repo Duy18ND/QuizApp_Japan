@@ -1,5 +1,24 @@
 export type VerbGroup = 1 | 2 | 3;
 
+/** 来る/くる, kể cả dạng ghép (持って来る, もってくる): giữ phần trước, chỉ đổi đuôi. */
+const splitKuru = (dictForm: string): { head: string; kanji: boolean } | null => {
+  if (dictForm === 'くる') return { head: '', kanji: false };
+  if (dictForm.endsWith('来る')) return { head: dictForm.slice(0, -2), kanji: true };
+  if (dictForm.endsWith('てくる') || dictForm.endsWith('でくる')) return { head: dictForm.slice(0, -2), kanji: false };
+  return null;
+};
+
+/** Ghép đuôi cho 来る: kanaForm là dạng kana đầy đủ (こない, きて...), viết Kanji thì thay âm đầu bằng 来. */
+const kuruForm = (dictForm: string, kanaForm: string): string | null => {
+  const kuru = splitKuru(dictForm);
+  if (!kuru) return null;
+  return kuru.head + (kuru.kanji ? '来' + kanaForm.slice(1) : kanaForm);
+};
+
+/** 行く/いく và dạng ghép: thể て/た là 行って/いって chứ không phải 行いて. */
+const isIku = (dictForm: string): boolean =>
+  dictForm === 'いく' || dictForm.endsWith('行く') || dictForm.endsWith('ていく') || dictForm.endsWith('でいく');
+
 /**
  * Determines the verb group based on the dictionary form (hiragana).
  * Note: This is a fallback heuristic. Some group 1 verbs end in -eru/-iru (e.g., 帰る, 切る).
@@ -9,7 +28,7 @@ export const guessVerbGroup = (hiragana: string, kanji?: string): VerbGroup => {
   if (hiragana === 'する' || kanji === '勉強する' || hiragana.endsWith('する')) {
     return 3;
   }
-  if (hiragana === 'くる' || kanji === '来る') {
+  if (splitKuru(hiragana) || (kanji && splitKuru(kanji))) {
     return 3;
   }
   
@@ -69,7 +88,8 @@ export const conjugatePassive = (dictForm: string, group?: VerbGroup): string =>
   
   if (g === 3) {
     if (dictForm === 'する') return 'される';
-    if (dictForm === 'くる') return 'こられる';
+    const kuru = kuruForm(dictForm, 'こられる');
+    if (kuru) return kuru;
     if (dictForm.endsWith('する')) return dictForm.slice(0, -2) + 'される';
     return dictForm; // fallback
   }
@@ -94,7 +114,8 @@ export const conjugateCausative = (dictForm: string, group?: VerbGroup): string 
   
   if (g === 3) {
     if (dictForm === 'する') return 'させる';
-    if (dictForm === 'くる') return 'こさせる';
+    const kuru = kuruForm(dictForm, 'こさせる');
+    if (kuru) return kuru;
     if (dictForm.endsWith('する')) return dictForm.slice(0, -2) + 'させる';
     return dictForm;
   }
@@ -120,7 +141,8 @@ export const conjugateNagara = (dictForm: string, group?: VerbGroup): string => 
   // Stem (Masu stem) + ながら
   if (g === 3) {
     if (dictForm === 'する') return 'しながら';
-    if (dictForm === 'くる') return 'きながら';
+    const kuru = kuruForm(dictForm, 'きながら');
+    if (kuru) return kuru;
     if (dictForm.endsWith('する')) return dictForm.slice(0, -2) + 'しながら';
     return dictForm;
   }
@@ -153,7 +175,7 @@ const getTeTaStem = (dictForm: string): { stem: string, suffix: string } => {
   if (['う', 'つ', 'る'].includes(lastChar)) return { stem: base, suffix: 'っ' };
   if (['む', 'ぶ', 'ぬ'].includes(lastChar)) return { stem: base, suffix: 'ん' };
   if (['く'].includes(lastChar)) {
-    if (dictForm === 'いく') return { stem: 'い', suffix: 'っ' }; // iku exception
+    if (isIku(dictForm)) return { stem: base, suffix: 'っ' }; // 行く → 行って
     return { stem: base, suffix: 'い' };
   }
   if (['ぐ'].includes(lastChar)) return { stem: base, suffix: 'い' }; // uses special ending later
@@ -167,7 +189,8 @@ export const conjugateTeForm = (dictForm: string, group?: VerbGroup): string => 
   
   if (g === 3) {
     if (dictForm === 'する') return 'して';
-    if (dictForm === 'くる') return 'きて';
+    const kuru = kuruForm(dictForm, 'きて');
+    if (kuru) return kuru;
     if (dictForm.endsWith('する')) return dictForm.slice(0, -2) + 'して';
   }
   
@@ -197,7 +220,8 @@ export const conjugateNegative = (dictForm: string, group?: VerbGroup): string =
   
   if (g === 3) {
     if (dictForm === 'する') return 'しない';
-    if (dictForm === 'くる') return 'こない';
+    const kuru = kuruForm(dictForm, 'こない');
+    if (kuru) return kuru;
     if (dictForm.endsWith('する')) return dictForm.slice(0, -2) + 'しない';
     return dictForm;
   }
