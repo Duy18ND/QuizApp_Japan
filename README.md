@@ -10,6 +10,8 @@
 
 Ở màn hình đăng nhập, bấm "**Dùng thử, không cần tài khoản**" hoặc nút "**Học thử 5 phút**" (12 thẻ N5 mẫu) để học ngay. Khi tạo tài khoản sau khi học thử, bạn có thể chọn giữ lại toàn bộ tiến độ vừa học.
 
+Hướng dẫn từng bước có ảnh: [docs/huong-dan-su-dung.md](docs/huong-dan-su-dung.md).
+
 ## Ảnh màn hình
 
 | Trang chủ | Lộ trình học |
@@ -26,7 +28,7 @@
 
 | Mục | Nội dung |
 | :--- | :--- |
-| Hình thức | Dự án cá nhân (09–12/2026, khoảng 170 commit) |
+| Hình thức | Dự án cá nhân (09–12/2026, khoảng 185 commit) |
 | Vai trò | Lên ý tưởng, viết đặc tả (SRS), thiết kế giao diện, frontend, thiết kế CSDL, kiểm thử, deploy, vận hành |
 | Người dùng | Người Việt học tiếng Nhật (N5–N2) và gia sư của họ |
 | Kiến trúc | React SPA (GitHub Pages) + Supabase (PostgreSQL, Auth, Edge Function) |
@@ -106,7 +108,7 @@ flowchart LR
 
 | Loại | Công cụ | Nội dung |
 | :--- | :--- | :--- |
-| Unit | Vitest | Lịch FSRS (1.000 chuỗi có seed), hàng đợi ôn ngày, tính ngược ngày thi, chuỗi học linh hoạt, bảng học đều gia sư, gộp đa thiết bị, chấm JLPT 180, sinh bài ngữ pháp, mã chia sẻ, file Excel, helper lộ trình (31 tệp) |
+| Unit | Vitest | Lịch FSRS (1.000 chuỗi có seed), hàng đợi ôn ngày, tính ngược ngày thi, chuỗi học linh hoạt, bảng học đều gia sư, gộp đa thiết bị, chấm JLPT 180, sinh bài ngữ pháp, mã chia sẻ, file Excel, helper lộ trình, kiểm tra bộ đề N2 (33 tệp) |
 | CSDL | Vitest + PGlite | Quyền RLS & RPC, đồng bộ SRS theo lô, nhắc học từ gia sư (1 lần/ngày, tắt nhận nhắc), lọc PII/rate-limit `client_errors`, xóa sạch tài khoản & bảo vệ `SUPER_ADMIN` cuối cùng, ngày học 4:00 khớp SQL trên 4 múi giờ (10 tệp) |
 | E2E | Playwright | 10 kịch bản dùng thử, ôn tập, offline, ngày thi và lộ trình trên máy tính & điện thoại (20 lượt), cộng luồng gia sư ↔ học viên 2 trình duyệt với Supabase giả lập |
 | CI | GitHub Actions | Push lên `develop` và PR vào `main`: lint, kiểm tra kiểu, toàn bộ Vitest, toàn bộ Playwright và Lighthouse CI. Push lên `main`: chạy test rồi mới deploy |
@@ -115,7 +117,7 @@ flowchart LR
 cd client
 npm run lint        # oxlint (0 lỗi)
 npx tsc -b          # kiểm tra kiểu, gồm cả test
-npm test            # Vitest: unit + CSDL (41 tệp, 663 test xanh)
+npm test            # Vitest: unit + CSDL (43 tệp, 680 test xanh)
 npm run test:e2e    # Playwright (lần đầu: npx playwright install chromium)
 npx playwright test -c playwright.tutor.config.ts  # E2E gia sư ↔ học viên 2 trình duyệt
 ```
@@ -129,7 +131,8 @@ npx playwright test -c playwright.tutor.config.ts  # E2E gia sư ↔ học viên
 
 ## Nội dung học và bản quyền
 
-- Bài từ vựng và ngữ pháp xếp theo mục lục các giáo trình (Minna no Nihongo, Shin Kanzen Master…). Câu ví dụ, giải thích và câu hỏi do dự án tự soạn, không chép nội dung hay câu hỏi trong sách.
+- Hiện có (N5–N2): 2.074 từ vựng, 323 mẫu ngữ pháp, 551 Kanji, 1.315 câu luyện JLPT.
+- Bài từ vựng và ngữ pháp xếp theo mục lục các giáo trình (Minna no Nihongo, Shin Kanzen Master…). Câu ví dụ, giải thích và câu hỏi do dự án tự soạn, không chép nội dung hay câu hỏi trong sách. Phần N2 xếp theo chủ đề thường gặp trong đề JLPT.
 - Đề thi thử dạng JLPT là đề luyện tập tự soạn theo cấu trúc đề thi, không phải đề thi thật các năm.
 
 ## Chạy trên máy
@@ -149,7 +152,7 @@ npm run dev   # http://localhost:5173/QuizApp_Japan/
 
 ## Hạn chế và việc tiếp theo
 
-- Nội dung N2, N1 mới có khung.
+- N2 mới có đợt nội dung đầu (200 từ, 42 mẫu ngữ pháp, 61 Kanji, 95 câu luyện, 2 đề đầy đủ). N1 mới có khung.
 - Nghe hiểu dùng Web Speech API nên giọng đọc phụ thuộc thiết bị.
 
 ## Giấy phép

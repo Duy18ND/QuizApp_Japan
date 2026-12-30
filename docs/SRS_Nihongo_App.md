@@ -4,8 +4,8 @@
 | Thông tin tài liệu | Chi tiết |
 | :--- | :--- |
 | **Tên dự án** | **Nihongo 問** (`nihongo-mon` / `Quizz_App_NiHon`) |
-| **Phiên bản tài liệu** | `v2.4` (Đồng bộ số liệu thật `v2.0.0` trên `main` và hoàn thiện `T68`–`T69` Gia sư trên `develop`: `20` bảng, `23` hàm SQL) |
-| **Ngày cập nhật** | `17/12/2026` |
+| **Phiên bản tài liệu** | `v2.5` (Đồng bộ bản phát hành `v2.1.0` trên `main`: gia sư `T68`–`T69`, JLPT N2 đợt 1, đợt sửa lỗi & tối ưu `30/12`; đo lại số liệu học liệu từ code) |
+| **Ngày cập nhật** | `30/12/2026` |
 | **Chuẩn áp dụng** | ISO/IEC/IEEE 29148 & IEEE 830 |
 | **Mô hình thực hiện** | Dự án cá nhân — **tôi chịu trách nhiệm toàn bộ**: ý tưởng, đặc tả, thiết kế, duyệt code, CSDL/RLS, kiểm thử, deploy và vận hành. Code và nội dung được viết với sự hỗ trợ của công cụ AI (Claude Code, Gemini) — xem mục 9.1 |
 | **Lộ trình phát triển tiếp theo** | **14 tuần: 14/12/2026 – 21/03/2027** (Đợt 0 → `v1.1` → `v1.2` → `v2.0` → nợ kỹ thuật; nghỉ Tết 01–14/02/2027) |
@@ -25,6 +25,7 @@
 | `v2.2` | `15/12/2026` | Chủ dự án | Thêm mục 9.4: tiến độ `FR-59` – `FR-67` kèm liên kết commit GitHub; Đợt 0 và `v1.1` đã làm xong phần code (T39–T57), còn T47 và T58. |
 | `v2.3` | `17/12/2026` | Chủ dự án | Đồng bộ đầy đủ mốc phát hành `v1.2.0` (`main`) và toàn bộ `v2.0` + nợ kỹ thuật (`FR-68`–`FR-81`, `T59`–`T75`) trên `develop`: cập nhật số liệu thật (`322` tệp nguồn, `29` trang tải lười, `19` bảng DB, `21` hàm SQL, `2` Edge Functions, `39` tệp Vitest / `645` passed, `20` lượt E2E + E2E gia sư + Lighthouse CI) và trạng thái DoD `v2.0`. |
 | `v2.4` | `17/12/2026` | Chủ dự án | Hoàn thiện và review chéo 2 tính năng gia sư mở rộng **`T68` (`FR-75`)** & **`T69` (`FR-76`)**, áp dụng `add_tutor_nudges.sql` và deploy `send-study-reminders` v11 lên Supabase production: cập nhật `20` bảng PostgreSQL (+`tutor_nudges`), `23` hàm SQL/RPC (+`send_tutor_nudge`, `set_tutor_nudges`), `326` tệp nguồn và `41` tệp Vitest (`663` passed). |
+| `v2.5` | `30/12/2026` | Chủ dự án | Đồng bộ bản phát hành **`v2.1.0`** (`main` `6220a63`): thêm **`FR-82`** (nội dung JLPT N2 đợt 1 tự biên soạn, chấm điểm N2/N1 theo khung 3 phần × 60, khung N1 "đang cập nhật"), cập nhật `FR-21`, `FR-23`, `FR-27`. Đo lại học liệu trực tiếp từ code (cột `v2.1.0` mục 2.1): `72` học phần, `2.074` từ, `323` mẫu ngữ pháp, `551` Kanji, `1.315` câu luyện JLPT; `331` tệp nguồn, `43` tệp Vitest (`680` passed). Cập nhật trạng thái `T68`–`T70` đã kiểm thử thật trên production. |
 
 ---
 
@@ -34,7 +35,7 @@
 2. [Mô tả Tổng quan Hệ thống & Số liệu Kiểm chứng (Overall Description)](#2-mô-tả-tổng-quan-hệ-thống--số-liệu-kiểm-chứng-overall-description)
 3. [Kiến trúc Hệ thống & Ngăn xếp Công nghệ (System Architecture)](#3-kiến-trúc-hệ-thống--ngăn-xếp-công-nghệ-system-architecture)
 4. [Phân hệ Tác nhân & Phân quyền (Actors & RBAC)](#4-phân-hệ-tác-nhân--phân-quyền-actors--rbac)
-5. [Đặc tả Yêu cầu Chức năng — FR-01 đến FR-81 (Functional Requirements)](#5-đặc-tả-yêu-cầu-chức-năng--fr-01-đến-fr-81-functional-requirements)
+5. [Đặc tả Yêu cầu Chức năng — FR-01 đến FR-82 (Functional Requirements)](#5-đặc-tả-yêu-cầu-chức-năng--fr-01-đến-fr-82-functional-requirements)
 6. [Đặc tả Dữ liệu & Cơ sở dữ liệu — 16 bảng v1.0 → 20 bảng v2.0 (Database Specification)](#6-đặc-tả-dữ-liệu--cơ-sở-dữ-liệu--16-bảng-v10--20-bảng-v20-database-specification)
 7. [Yêu cầu Giao diện, Hệ thống Thiết kế & Luồng Tương tác (UI/UX & Flows)](#7-yêu-cầu-giao-diện-hệ-thống-thiết-kế--luồng-tương-tác-uiux--flows)
 8. [Đặc tả Yêu cầu Phi chức năng — NFR-01 đến NFR-17 (Non-Functional Requirements)](#8-đặc-tả-yêu-cầu-phi-chức-năng--nfr-01-đến-nfr-17-non-functional-requirements)
@@ -46,7 +47,7 @@
 ## 1. Giới thiệu chung & Phạm vi Sản phẩm (Introduction & Scope)
 
 ### 1.1 Mục đích tài liệu
-Tài liệu Đặc tả Yêu cầu Phần mềm (SRS) phiên bản `v2.1` định nghĩa thống nhất toàn bộ yêu cầu chức năng (`FR-01` – `FR-81`), yêu cầu phi chức năng (`NFR-01` – `NFR-17`), thiết kế cơ sở dữ liệu PostgreSQL/RLS, kiến trúc hệ thống, tiêu chuẩn UI/UX và lộ trình thực thi cho hệ thống **Nihongo 問** (`nihongo-mon`) — ứng dụng web học tiếng Nhật luyện thi JLPT (trọng tâm **N5 – N3**) dành cho người Việt và gia sư của họ.
+Tài liệu Đặc tả Yêu cầu Phần mềm (SRS) phiên bản `v2.1` định nghĩa thống nhất toàn bộ yêu cầu chức năng (`FR-01` – `FR-81`), yêu cầu phi chức năng (`NFR-01` – `NFR-17`), thiết kế cơ sở dữ liệu PostgreSQL/RLS, kiến trúc hệ thống, tiêu chuẩn UI/UX và lộ trình thực thi cho hệ thống **Nihongo 問** (`nihongo-mon`) — ứng dụng web học tiếng Nhật luyện thi JLPT (trọng tâm **N5 – N2**) dành cho người Việt và gia sư của họ.
 
 Tài liệu đồng thời đóng vai trò:
 - **Bản hồ sơ kiểm chứng hoàn chỉnh của phiên bản `v1.0.0`** (đã phát hành ngày `10/12/2026`).
@@ -114,14 +115,14 @@ Mini-game, xuất PDF, thi thử và tra từ được giữ nhưng không phả
 - Shadowing, luyện nói, chấm phát âm (Mazii đã có AI chấm phát âm) và video bài học kèm lời thoại do gia sư soạn.
 - Dịch video trực tiếp (vướng điều khoản YouTube, tốn phí dịch máy, chất lượng dịch Nhật → Việt thấp).
 - Lớp học, giao bài có hạn nộp, câu sai chung của cả lớp — xét lại sau kiểm chứng G1.
-- Bài kiểm tra trình độ đầu vào; giao diện tiếng Nhật/Anh (i18n); nội dung N2/N1 đầy đủ; audio người thật thu sẵn.
+- Bài kiểm tra trình độ đầu vào; giao diện tiếng Nhật/Anh (i18n); nội dung N2 đầy đủ (đợt 1 đã làm ở `v2.1.0`, `FR-82`) và nội dung N1; audio người thật thu sẵn.
 - Chat AI / chấm bài bằng LLM trả phí; học cùng bạn; ôn nhanh 2 phút ngay trên thông báo; chế độ nghe rảnh tay.
 - Trang thống kê trí nhớ `/review/stats` đầy đủ (chỉ làm nếu còn thời gian ở tuần 25–27).
 - Ứng dụng native Android/iOS, thanh toán, quản lý nhiều trung tâm.
 
 ### 1.4 Bản quyền Học liệu & Đạo đức Dữ liệu
 - Mục lục bài học Từ vựng và Ngữ pháp được sắp xếp theo cấu trúc tham khảo của các giáo trình phổ biến (*Minna no Nihongo, Shin Kanzen Master, Mimi kara Oboeru, Sou Matome*). Toàn bộ câu ví dụ, lời giải thích và câu hỏi trắc nghiệm đều do dự án tự biên soạn, không sao chép nội dung sách bản quyền.
-- Toàn bộ đề thi thử (18 đề đầy đủ, 18 đề mini, 12 đề dạng NAT-TEST) là đề luyện tập tự biên soạn mô phỏng cấu trúc đề thi, không phải đề thi thật các năm.
+- Toàn bộ đề thi thử (20 đề đầy đủ, 24 đề mini, 16 đề dạng NAT-TEST) và nội dung N2 (`FR-82`) là đề luyện tập tự biên soạn mô phỏng cấu trúc đề thi, không phải đề thi thật các năm.
 
 ### 1.5 Thuật ngữ & Từ viết tắt (Definitions & Acronyms)
 
@@ -144,22 +145,22 @@ Mini-game, xuất PDF, thi thử và tra từ được giữ nhưng không phả
 
 ## 2. Mô tả Tổng quan Hệ thống & Số liệu Kiểm chứng (Overall Description)
 
-### 2.1 Quy mô Mã nguồn, Học liệu & Kiểm thử thực tế (`v1.0.0` → `v2.0` Verified Metrics)
-Số liệu đo trực tiếp trên kho mã nguồn `client/src`, `supabase/`, và bộ test tự động (`10/12/2026` cho `v1.0.0` và `17/12/2026` trên `develop` cho `v2.0`):
+### 2.1 Quy mô Mã nguồn, Học liệu & Kiểm thử thực tế (`v1.0.0` → `v2.1.0` Verified Metrics)
+Số liệu đo trực tiếp trên kho mã nguồn `client/src`, `supabase/`, và bộ test tự động (`10/12/2026` cho `v1.0.0`, `17/12/2026` trên `develop` cho `v2.0`, `30/12/2026` trên `main` cho `v2.1.0`). Cột `v2.1.0` đếm học liệu trực tiếp từ dữ liệu ứng dụng đang hiển thị (`allVocabularyData`, `grammarBooks`, `kanjiDataset.json`, `jlptDataset`); hai cột cũ đếm theo cách khác nên các dòng học liệu không so sánh trực tiếp được:
 
-| Chỉ số | Thực tế `v1.0.0` (10/12) | Thực tế `v2.0` (17/12) | Ghi chú kiểm chứng |
-| :--- | ---: | ---: | :--- |
-| **Tệp mã nguồn (`client/src`)** | **265 tệp** | **326 tệp** | Đếm `.ts/.tsx` trong `client/src` (tách `StageRoadmapPage.tsx` `2.958` → `448` dòng; thêm `regularity.ts`, `TutorRegularityTable.tsx`, `TutorNudgeButton.tsx`, `TutorNudgeBanner.tsx`) |
-| **Trang tải lười (lazy pages)** | **28 trang** | **29 trang** | Đếm `lazy(` trong `client/src/App.tsx` (thêm `/review` ở `v1.1`, tách `HomePage` khách & `AuthenticatedHomePage`) |
-| **Học phần (`units`)** | **97 học phần** | **97 học phần** | N5: 43 · N4: 28 · N3: 24 · N2: 1 · N1: 1 |
-| **Từ vựng (`vocabularies`)** | **2.034 từ** | **2.034 từ** | N5: 884 · N4: 560 · N3: 590 (4 bộ giáo trình tham khảo) |
-| **Chữ Hán (`kanjis`)** | **513 chữ** | **513 chữ** | N5: 112 · N4: 177 · N3: 177 · N2: 23 · N1: 24 |
-| **Mẫu ngữ pháp (`grammar_rules`)** | **185 mẫu** | **185 mẫu** | N5: 90 · N4: 48 · N3: 47 |
-| **Ngân hàng câu hỏi JLPT** | **470 câu** | **470 câu** | N5: 161 · N4: 141 · N3: 168 (ghép 18 Full Test, 18 Mini Test, 12 NAT-TEST; nạp lười `data-jlpt`) |
-| **Bảng PostgreSQL (Supabase)** | **16 bảng** | **20 bảng** | `16` trong `schema.sql` + `srs_review_logs`, `srs_cards`, `client_errors`, `tutor_nudges` (100% bật RLS trên Supabase thật) |
-| **Hàm SQL / Trigger / RPC** | **14 hàm** | **23 hàm** | Đếm trực tiếp hàm `public.*` trên Supabase production (`schema.sql` + `migrations_manual/*.sql`) |
-| **Edge Function (Deno)** | **1 hàm** | **2 hàm** | `send-study-reminders` (v11, `CRON_SECRET`, đếm thẻ đến hạn + Push nhắc từ gia sư) · `delete-account` (v1, xóa sạch tài khoản) |
-| **Kiểm thử tự động (Automated)** | **57 Vitest + 3 E2E (× 2)** | **663 Vitest (`41` tệp) + 20 E2E + Tutor E2E** | `31` tệp unit + `10` tệp PGlite DB (`2` expected fail ở `conjugator.ts`); `10` kịch bản E2E × 2 thiết bị + `1` luồng gia sư 2 trình duyệt + Lighthouse CI |
+| Chỉ số | Thực tế `v1.0.0` (10/12) | Thực tế `v2.0` (17/12) | Thực tế `v2.1.0` (30/12) | Ghi chú kiểm chứng |
+| :--- | ---: | ---: | ---: | :--- |
+| **Tệp mã nguồn (`client/src`)** | **265 tệp** | **326 tệp** | **331 tệp** | Đếm `.ts/.tsx` trong `client/src` (tách `StageRoadmapPage.tsx` `2.958` → `448` dòng; thêm `regularity.ts`, `TutorRegularityTable.tsx`, `TutorNudgeButton.tsx`, `TutorNudgeBanner.tsx`); `v2.1.0`: thêm `jlptReadingKey.ts`, `SrsSettingsCard.tsx`, dữ liệu `n2/`, gỡ 5 tệp mã chết |
+| **Trang tải lười (lazy pages)** | **28 trang** | **29 trang** | **29 trang** | Đếm `lazy(` trong `client/src/App.tsx` (thêm `/review` ở `v1.1`, tách `HomePage` khách & `AuthenticatedHomePage`) |
+| **Học phần (`units`)** | **97 học phần** | **97 học phần** | **72 học phần** | `v2.1.0`: N5 25 · N4 25 · N3 13 · N2 8 · N1 1 (cột cũ: N5 43 · N4 28 · N3 24 · N2 1 · N1 1) |
+| **Từ vựng (`vocabularies`)** | **2.034 từ** | **2.034 từ** | **2.074 từ** | `v2.1.0`: N5 524 · N4 500 · N3 850 · N2 200 (N2 xếp theo chủ đề JLPT, `FR-82`) |
+| **Chữ Hán (`kanjis`)** | **513 chữ** | **513 chữ** | **551 chữ** | N5 112 · N4 177 · N3 177 · N2 61 (+38 ở `v2.1.0`) · N1 24 |
+| **Mẫu ngữ pháp (`grammar_rules`)** | **185 mẫu** | **185 mẫu** | **323 mẫu** | `v2.1.0`: N5 80 · N4 63 · N3 138 · N2 42 (6 bài × 7 mẫu) |
+| **Ngân hàng câu hỏi JLPT** | **470 câu** | **470 câu** | **1.315 câu** | `v2.1.0`: N5 332 · N4 271 · N3 617 · N2 95 (trắc nghiệm + ★ + câu hỏi đọc hiểu + nghe hiểu); ghép 20 Full Test, 24 Mini Test, 16 NAT-TEST; nạp lười `data-jlpt` |
+| **Bảng PostgreSQL (Supabase)** | **16 bảng** | **20 bảng** | **20 bảng** | `16` trong `schema.sql` + `srs_review_logs`, `srs_cards`, `client_errors`, `tutor_nudges` (100% bật RLS trên Supabase thật) |
+| **Hàm SQL / Trigger / RPC** | **14 hàm** | **23 hàm** | **23 hàm** | Đếm trực tiếp hàm `public.*` trên Supabase production (`schema.sql` + `migrations_manual/*.sql`) |
+| **Edge Function (Deno)** | **1 hàm** | **2 hàm** | **2 hàm** | `send-study-reminders` (v11, `CRON_SECRET`, đếm thẻ đến hạn + Push nhắc từ gia sư) · `delete-account` (v1, xóa sạch tài khoản) |
+| **Kiểm thử tự động (Automated)** | **57 Vitest + 3 E2E (× 2)** | **663 Vitest (`41` tệp) + 20 E2E + Tutor E2E** | **680 Vitest (`43` tệp) + 20 E2E + Tutor E2E** | `33` tệp unit + `10` tệp PGlite DB (hết expected fail sau khi sửa `conjugator.ts`); `10` kịch bản E2E × 2 thiết bị + `1` luồng gia sư 2 trình duyệt + Lighthouse CI |
 
 ### 2.2 Bối cảnh Hệ thống & Phụ thuộc Ngoài
 - **Static Frontend Hosting:** Triển khai hoàn toàn tĩnh trên **GitHub Pages** (`HashRouter`), không có máy chủ Node/Java riêng nên toàn bộ kiểm soát quyền phải đặt ở tầng **PostgreSQL RLS & RPC `SECURITY DEFINER`**.
@@ -259,9 +260,9 @@ flowchart LR
 
 ---
 
-## 5. Đặc tả Yêu cầu Chức năng — FR-01 đến FR-81 (Functional Requirements)
+## 5. Đặc tả Yêu cầu Chức năng — FR-01 đến FR-82 (Functional Requirements)
 
-Toàn bộ yêu cầu chức năng gồm **17 phân hệ** (mục 5.1 – 5.17) với **81 mã yêu cầu (`FR-01` – `FR-81`)**:
+Toàn bộ yêu cầu chức năng gồm **17 phân hệ** (mục 5.1 – 5.17) với **82 mã yêu cầu (`FR-01` – `FR-82`)**:
 - **57 yêu cầu `[v1.0 — Hoàn thành]`** (`FR-01` – `FR-58`, trừ `FR-38` đã gỡ): đã triển khai trong phiên bản `1.0.0`. Một số mã (`FR-53` – `FR-58`) nằm trong phân hệ liên quan nên không theo thứ tự số.
 - **23 yêu cầu kế hoạch** (`FR-59` – `FR-81`): chia theo Đợt 0, `v1.1`, `v1.2`, `v2.0` và giai đoạn nợ kỹ thuật (mục 9.3). Mỗi yêu cầu có tiêu chí nghiệm thu.
 
@@ -304,15 +305,16 @@ Toàn bộ yêu cầu chức năng gồm **17 phân hệ** (mục 5.1 – 5.17) 
 
 ### 5.7 Phân hệ Ngữ pháp & Động cơ Sinh bài tập (`GRAMMAR` — `v1.0`)
 - **FR-20 `[v1.0]` — Giáo trình & Bài học Ngữ pháp (`/grammar`):** Duyệt theo sách và chương, xem cấu trúc, ý nghĩa, sắc thái, lưu ý và câu ví dụ song ngữ.
-- **FR-21 `[v1.0]` — Động cơ Sinh bài tập Ngữ pháp (`GrammarEngine`):** Sinh câu hỏi động dạng Trắc nghiệm, Sắp xếp từ, Điền chỗ trống, Bài sao (`★`) nhờ bộ chia động từ (`conjugator.ts`), tách từ (`tokenizer.ts`), ngữ nghĩa (`grammarConfig.ts`) và bộ chấm linh hoạt (`answerValidator.ts`).
+- **FR-21 `[v1.0]` — Động cơ Sinh bài tập Ngữ pháp (`GrammarEngine`):** Sinh câu hỏi động dạng Trắc nghiệm, Sắp xếp từ, Điền chỗ trống, Bài sao (`★`) nhờ bộ chia động từ (`conjugator.ts`), tách từ (`tokenizer.ts`) và bộ chấm linh hoạt (`answerValidator.ts`). `conjugator.ts` chia đúng `行く`/`来る` viết Kanji và động từ ghép (`持って来る`) từ `v2.1.0`; tệp `grammarConfig.ts` cũ không còn dùng nên đã gỡ.
 - **FR-22 `[v1.0]` — Ôn tập lỗi sai Ngữ pháp (`/grammar/mistakes`):** Ghi nhận tự động mọi câu sai vào `mistakeSlice` (Redux + Cloud), phân nhóm theo bài và xóa khỏi danh sách khi trả lời đúng.
 
 ### 5.8 Phân hệ Luyện đề JLPT 9 Modules (`JLPT` — `v1.0`)
-- **FR-23 `[v1.0]` — Luyện Chữ Hán, Từ vựng, Ngữ pháp (`/jlpt/kanji|vocab|grammar`):** Lọc cấp độ (`ALL/N5/N4/N3`), chủ đề tình huống, số câu; chấm tức thì và đẩy câu sai vào kho ôn.
+- **FR-23 `[v1.0]` — Luyện Chữ Hán, Từ vựng, Ngữ pháp (`/jlpt/kanji|vocab|grammar`):** Lọc cấp độ (`ALL/N5/N4/N3/N2`), chủ đề tình huống, số câu; chấm tức thì và đẩy câu sai vào kho ôn.
 - **FR-24 `[v1.0]` — Luyện Hái sao — Mondai ★ (`/jlpt/star`):** 4 ô trống tương tác (`___ ___ _★_ ___`) ghép mảnh tạo câu hoàn chỉnh trước khi chốt vị trí sao.
 - **FR-25 `[v1.0]` — Đọc hiểu 3 độ dài (`/jlpt/reading-short|medium|long`):** Bố cục desktop 2 cột (7 cột văn bản + bật/tắt Furigana; 5 cột câu hỏi dính và giải thích).
 - **FR-26 `[v1.0]` — Luyện Nghe hiểu Mondai 1–4 (`/jlpt/listening`):** `AudioSpeechPlayer` + `dialogueAudioEngine` mô phỏng hội thoại đa giọng đọc, chỉnh tốc độ, mở khóa Transcript và bản dịch sau khi trả lời.
-- **FR-27 `[v1.0]` — Thi thử Toàn bộ (`/jlpt/full-test`):** 18 đề đầy đủ, 18 đề mini, 12 đề dạng NAT-TEST; bấm giờ, điều hướng câu, tự nộp khi hết giờ, chấm thang 180 điểm kèm điểm liệt từng phần và lưu `quiz_attempts`.
+- **FR-27 `[v1.0]` — Thi thử Toàn bộ (`/jlpt/full-test`):** 20 đề đầy đủ, 24 đề mini, 16 đề dạng NAT-TEST (N5–N2); bấm giờ, điều hướng câu, tự nộp khi hết giờ, chấm thang 180 điểm kèm điểm liệt từng phần và lưu `quiz_attempts`. Đáp án, câu sai và thẻ ôn của câu đọc hiểu dùng khóa `<bài đọc>_<câu>` (`jlptReadingKey.ts`) để không trùng giữa các bài.
+- **FR-82 `[v2.1]` — Nội dung JLPT N2 đợt 1 & khung N1:** Nội dung tự biên soạn theo chủ đề JLPT (không chép sách): `200` từ vựng (8 bài), `42` mẫu ngữ pháp (6 bài × 7 mẫu, mỗi mẫu 3 ví dụ), `+38` Kanji N2, `95` câu luyện (`60` trắc nghiệm Kanji/từ vựng/ngữ pháp, `8` câu ★, `7` bài đọc với `15` câu, `12` bài nghe), `2` đề luyện N2 (60 phút) và đề mini/NAT-TEST N2. Chấm N2/N1 theo khung 3 phần × 60 điểm, điểm liệt 19/phần, đậu N2 ≥ 90 và N1 ≥ 100. N1 hiển thị "đang cập nhật", chưa có đề. **Nghiệm thu:** `jlptN2Pack.test.ts` (đáp án phân bố đều, câu ★ ghép lại đúng câu gốc, đủ câu cho đề NAT lớn nhất, mã không trùng); câu N2 hiển thị nhãn N2 và liên kết JLPT của lộ trình N2 mở đúng cấp N2.
 
 ### 5.9 Phân hệ Mini-Games Gamification & Custom Studio (`MINIGAME` & `STUDIO` — `v1.0`)
 - **FR-28 `[v1.0]` — 6 Mini-games phản xạ (`/games`):** Ninja chém từ (`shooter`), Chém hoa quả (`slash`), Nối cặp (`match`), Lật thẻ trí nhớ (`memory`), Đúng/Sai tốc độ (`truefalse`), Luyện nghe Dojo (`listening`).
@@ -730,7 +732,7 @@ Prompt cho từng task nằm trong tệp `docs/Nihongo_AI_Prompts_v2.md` (lưu c
 
 > Tổng: **37 task (`T39` – `T75`) · 191 giờ** (~16 giờ/tuần trong 12 tuần làm việc, không tính Tết). Chi tiết từng task, model AI phụ trách và trạng thái theo dõi trong [Nihongo_Project_Management.xlsx](./Nihongo_Project_Management.xlsx) (sheet `Tính năng`, `Task theo tuần`, `Kế hoạch tuần`).
 
-### 9.4 Tiến độ thực hiện (cập nhật 17/12/2026)
+### 9.4 Tiến độ thực hiện (cập nhật 30/12/2026)
 
 Đối chiếu từng yêu cầu với commit trên nhánh `develop` / `main` của https://github.com/Duy18ND/QuizApp_Japan (bấm số commit để xem thay đổi). Mỗi dòng ứng với một mục trong 5.13–5.17.
 
@@ -751,17 +753,19 @@ Prompt cho từng task nằm trong tệp `docs/Nihongo_AI_Prompts_v2.md` (lưu c
 | **FR-69** | Học offline bằng Service Worker (`asset-manifest.json`) + E2E `offline.spec.ts` | T61 | Hoàn thành (`v1.2.0`) | [`768f6f2`](https://github.com/Duy18ND/QuizApp_Japan/commit/768f6f26e6c85d9fb733f9dbf593862d8b095ed9) |
 | **FR-70** | Thông báo thông minh theo thẻ đến hạn & múi giờ (`add_smart_reminder_columns.sql`) | T62 | Hoàn thành; SQL + Edge Function v10 đang chạy thật (`v1.2.0`) | [`79b7f5f`](https://github.com/Duy18ND/QuizApp_Japan/commit/79b7f5f67baf0043c396c12495494b9bb23942fb) |
 | **FR-71** | Chuỗi học linh hoạt: nghỉ 1 ngày/tuần, `custom_weekly`, sửa lỗi 0:00–4:00 | T64 | Hoàn thành (`v1.2.0`) | [`3062d64`](https://github.com/Duy18ND/QuizApp_Japan/commit/3062d6451685fd2f95c21cbccff0fe7f45004805), [`69f591b`](https://github.com/Duy18ND/QuizApp_Japan/commit/69f591b8f28fbd1a8c31a352427369e528878fe0) |
-| **FR-72** | Lộ trình tính ngược từ ngày thi (`examPlanner.ts`), gợi ý phút/ngày + E2E | T66 | Hoàn thành trên `develop` | [`8db3342`](https://github.com/Duy18ND/QuizApp_Japan/commit/8db334258081f1e2872d8d8f36ffd9fd0d54752a) |
-| **FR-73** | Thời lượng 45–120 phút/ngày chia nhiều phiên ngắn + khóa test 10/20/30p | T67 | Hoàn thành trên `develop` | [`f386bde`](https://github.com/Duy18ND/QuizApp_Japan/commit/f386bdec2496d1ae1132186b56a90b29c965475f), [`65eecd3`](https://github.com/Duy18ND/QuizApp_Japan/commit/65eecd38e85b8e910eea0f02766ef0d8b3b4a5c2), [`612326a`](https://github.com/Duy18ND/QuizApp_Japan/commit/612326a4c66015d9d038e66891d0d284bf28fa0f) |
-| **FR-74** | Thẻ tổng kết tuần vào Chủ nhật (`WeeklyRecapCard`) | T71 | Hoàn thành trên `develop` (nhắc push Chủ nhật để sau) | [`1a8a456`](https://github.com/Duy18ND/QuizApp_Japan/commit/1a8a45679f18dd85a907385a3442639413d55a93) |
-| **FR-75, FR-76** | Bảng "học đều" (`TutorRegularityTable`) & nút nhắc học viên (`tutor_nudges`, RLS, RPC, Push) | T68, T69 | Hoàn thành trên `develop`; SQL & Edge Function v11 đã áp dụng Supabase thật 17/12 (qua review chéo 2 chiều) | [`57092a5`](https://github.com/Duy18ND/QuizApp_Japan/commit/57092a5), [`8110ae8`](https://github.com/Duy18ND/QuizApp_Japan/commit/8110ae8) |
-| **FR-78, NFR-17** | Người dùng tự xóa tài khoản và toàn bộ dữ liệu (`delete-account` Edge Function + PGlite) | T70 | Đã deploy production + 4/4 smoke test; chờ xóa thử 1 tài khoản phụ | [`3b0fb96`](https://github.com/Duy18ND/QuizApp_Japan/commit/3b0fb9674596261a62b7f90f7111d42fccf229d8), [`7f1aeca`](https://github.com/Duy18ND/QuizApp_Japan/commit/7f1aeca6533316bb08783bd308d98f7c7e3e8dce), [`ddcca55`](https://github.com/Duy18ND/QuizApp_Japan/commit/ddcca55eac8c027cdd3e4f4a54969caa4df96061) |
-| **FR-80** | Viết E2E hành vi rồi tách `StageRoadmapPage.tsx` (`2.958` → `448` dòng, cả 19 tệp `< 450` dòng) | T74 | Hoàn thành trên `develop` (review chéo `Gemini 4 Carbon High`) | [`9a7953f`](https://github.com/Duy18ND/QuizApp_Japan/commit/9a7953f2a17cb406bcd6e5208de16e8e9905b0d0), [`5c87e56`](https://github.com/Duy18ND/QuizApp_Japan/commit/5c87e56106e6752f98699e79559492943994d38c) |
-| **FR-81** | Test lõi (`deviceSyncMerge`, JLPT 180, ngữ pháp), `npm audit`, Lighthouse CI + badge, E2E gia sư 2 trình duyệt | T43, T46, T72, T75 | Hoàn thành trên `develop` (`CI #50007261080` xanh 3/3) | [`0dfd26e`](https://github.com/Duy18ND/QuizApp_Japan/commit/0dfd26eacdc8d783e5e5ea3815632d6207e82372), [`8536b74`](https://github.com/Duy18ND/QuizApp_Japan/commit/8536b74d6e8611b60b839df9b3d91c3069ac5da4), [`f6c9b2a`](https://github.com/Duy18ND/QuizApp_Japan/commit/f6c9b2aa3089c5b8e7a4c0c364adc966f29716ae), [`f8d172d`](https://github.com/Duy18ND/QuizApp_Japan/commit/f8d172d4bc6810710628638058ca934436bf5c42), [`5465aee`](https://github.com/Duy18ND/QuizApp_Japan/commit/5465aeea348856a206cf99f7d6592bcaf9dcf78d), [`fc5c396`](https://github.com/Duy18ND/QuizApp_Japan/commit/fc5c396b3f8772028823bd1c331a6f1e4b67e59b) |
+| **FR-72** | Lộ trình tính ngược từ ngày thi (`examPlanner.ts`), gợi ý phút/ngày + E2E | T66 | Hoàn thành (`main`) | [`8db3342`](https://github.com/Duy18ND/QuizApp_Japan/commit/8db334258081f1e2872d8d8f36ffd9fd0d54752a) |
+| **FR-73** | Thời lượng 45–120 phút/ngày chia nhiều phiên ngắn + khóa test 10/20/30p | T67 | Hoàn thành (`main`) | [`f386bde`](https://github.com/Duy18ND/QuizApp_Japan/commit/f386bdec2496d1ae1132186b56a90b29c965475f), [`65eecd3`](https://github.com/Duy18ND/QuizApp_Japan/commit/65eecd38e85b8e910eea0f02766ef0d8b3b4a5c2), [`612326a`](https://github.com/Duy18ND/QuizApp_Japan/commit/612326a4c66015d9d038e66891d0d284bf28fa0f) |
+| **FR-74** | Thẻ tổng kết tuần vào Chủ nhật (`WeeklyRecapCard`) | T71 | Hoàn thành (`main`) (nhắc push Chủ nhật để sau) | [`1a8a456`](https://github.com/Duy18ND/QuizApp_Japan/commit/1a8a45679f18dd85a907385a3442639413d55a93) |
+| **FR-75, FR-76** | Bảng "học đều" (`TutorRegularityTable`) & nút nhắc học viên (`tutor_nudges`, RLS, RPC, Push) | T68, T69 | Hoàn thành, phát hành `v2.1.0`; SQL & Edge Function v11 đã áp dụng và thử thật 2 tài khoản trên Supabase production | [`57092a5`](https://github.com/Duy18ND/QuizApp_Japan/commit/57092a5), [`8110ae8`](https://github.com/Duy18ND/QuizApp_Japan/commit/8110ae8) |
+| **FR-78, NFR-17** | Người dùng tự xóa tài khoản và toàn bộ dữ liệu (`delete-account` Edge Function + PGlite) | T70 | Hoàn thành; đã xóa thử 2 tài khoản phụ trên production, không còn dòng dữ liệu sót | [`3b0fb96`](https://github.com/Duy18ND/QuizApp_Japan/commit/3b0fb9674596261a62b7f90f7111d42fccf229d8), [`7f1aeca`](https://github.com/Duy18ND/QuizApp_Japan/commit/7f1aeca6533316bb08783bd308d98f7c7e3e8dce), [`ddcca55`](https://github.com/Duy18ND/QuizApp_Japan/commit/ddcca55eac8c027cdd3e4f4a54969caa4df96061) |
+| **FR-80** | Viết E2E hành vi rồi tách `StageRoadmapPage.tsx` (`2.958` → `448` dòng, cả 19 tệp `< 450` dòng) | T74 | Hoàn thành (`main`) (review chéo `Gemini 4 Carbon High`) | [`9a7953f`](https://github.com/Duy18ND/QuizApp_Japan/commit/9a7953f2a17cb406bcd6e5208de16e8e9905b0d0), [`5c87e56`](https://github.com/Duy18ND/QuizApp_Japan/commit/5c87e56106e6752f98699e79559492943994d38c) |
+| **FR-81** | Test lõi (`deviceSyncMerge`, JLPT 180, ngữ pháp), `npm audit`, Lighthouse CI + badge, E2E gia sư 2 trình duyệt | T43, T46, T72, T75 | Hoàn thành (`main`) (`CI #50007261080` xanh 3/3) | [`0dfd26e`](https://github.com/Duy18ND/QuizApp_Japan/commit/0dfd26eacdc8d783e5e5ea3815632d6207e82372), [`8536b74`](https://github.com/Duy18ND/QuizApp_Japan/commit/8536b74d6e8611b60b839df9b3d91c3069ac5da4), [`f6c9b2a`](https://github.com/Duy18ND/QuizApp_Japan/commit/f6c9b2aa3089c5b8e7a4c0c364adc966f29716ae), [`f8d172d`](https://github.com/Duy18ND/QuizApp_Japan/commit/f8d172d4bc6810710628638058ca934436bf5c42), [`5465aee`](https://github.com/Duy18ND/QuizApp_Japan/commit/5465aeea348856a206cf99f7d6592bcaf9dcf78d), [`fc5c396`](https://github.com/Duy18ND/QuizApp_Japan/commit/fc5c396b3f8772028823bd1c331a6f1e4b67e59b) |
+| **FR-82** | Nội dung JLPT N2 đợt 1, chấm điểm N2/N1, khung N1 (ngoài kế hoạch 14 tuần) | — | Hoàn thành, phát hành `v2.1.0` | [`cf7a4d5`](https://github.com/Duy18ND/QuizApp_Japan/commit/cf7a4d5) |
+| Sửa lỗi & tối ưu `30/12` | `conjugator.ts` (`行く`/`来る`), khóa câu đọc hiểu JLPT, font Noto Sans JP variable, ảnh OG, gỡ mã chết, thẻ "Ôn tập mỗi ngày" | — | Hoàn thành, phát hành `v2.1.0` | [`e92f773`](https://github.com/Duy18ND/QuizApp_Japan/commit/e92f773), [`e05b4df`](https://github.com/Duy18ND/QuizApp_Japan/commit/e05b4df) |
 
-Kiểm thử tại 17/12/2026 (`develop`, sau hoàn thiện `T68`–`T69`): **`663` Vitest passed** (`41` tệp: `31` unit + `10` PGlite DB; `2` expected fail ở `conjugator.ts`), **`10` kịch bản E2E × 2 thiết bị (`20` lượt)**, **`1` luồng E2E gia sư 2 trình duyệt** (`playwright.tutor.config.ts`, phủ cả bảng học đều & nhắc học viên), **Lighthouse CI**, `npm run lint` (`0` lỗi/`0` cảnh báo trên `381` tệp) và `npx tsc -b` sạch.
+Kiểm thử tại 30/12/2026 (`main` `v2.1.0`): **`680` Vitest passed** (`43` tệp: `33` unit + `10` PGlite DB), **`10` kịch bản E2E × 2 thiết bị (`20` lượt)**, **`1` luồng E2E gia sư 2 trình duyệt** (`playwright.tutor.config.ts`), **Lighthouse CI**, `npm run lint` (`0` lỗi) và `npx tsc -b` sạch; CI `develop` `#52676595737` và Deploy `#52676994611` xanh.
 
-Còn lại ngoài code: thử tay 2 tài khoản cho nhắc học viên (`T69`), test tay xóa 1 tài khoản phụ (`T70`), kiểm thử thêm PWA/Push trên điện thoại thật HTTPS, quay video demo (`T58`/`T73`) và khảo sát người dùng `T47` (`G1`/`G2`).
+Còn lại ngoài code: kiểm thử thêm PWA/Push trên điện thoại thật HTTPS, hoàn thiện video demo (`T58`) và khảo sát người dùng `T47` (`G1`/`G2`).
 
 ---
 
@@ -791,14 +795,15 @@ Còn lại ngoài code: thử tay 2 tài khoản cho nhắc học viên (`T69`),
 | **RSK-10** | Vượt 500MB Supabase Free Tier khi log ôn tăng | Thấp | ~0,2 KB/log, giới hạn 2.000 log/ngày, theo dõi mỗi bản phát hành. |
 | **RSK-11** | Google OAuth bị chặn trong WebView Zalo/Messenger; iOS ngắt Web Push | Trung bình | Hướng dẫn mở trình duyệt ngoài; `EdgeRuntime.waitUntil()`. |
 ### 10.3 Tiêu chí Nghiệm thu mỗi Bản phát hành (Definition of Done)
-**Áp dụng cho mọi bản (`v1.1`, `v1.2`, `v2.0`):**
-- [x] Các FR trong phạm vi bản (`v1.1`–`v2.0` trên `main` `v2.0.0`; thêm `FR-75`, `FR-76` trên `develop`) đạt tiêu chí nghiệm thu; không hồi quy `FR-01` – `FR-58`.
-- [x] `npm run lint`, `npx tsc -b`, `npm test` (`41` tệp / `663` passed), `npm run test:e2e` (`20/20`) + `playwright.tutor.config.ts` (`1/1`) + Lighthouse CI xanh.
+**Áp dụng cho mọi bản (`v1.1`, `v1.2`, `v2.0`, `v2.1`):**
+- [x] Các FR trong phạm vi bản (`v1.1`–`v2.0` trên `main` `v2.0.0`; `FR-75`, `FR-76`, `FR-82` ở `v2.1.0`) đạt tiêu chí nghiệm thu; không hồi quy `FR-01` – `FR-58`.
+- [x] `npm run lint`, `npx tsc -b`, `npm test` (`43` tệp / `680` passed), `npm run test:e2e` (`20/20`) + `playwright.tutor.config.ts` (`1/1`) + Lighthouse CI xanh.
 - [x] Migration mới chạy 2 lần liên tiếp trên PGlite không lỗi; đã chạy và kiểm RLS lên Supabase thật (`15/12` & `17/12`, gồm cả `add_tutor_nudges.sql`).
-- [ ] Tôi tự dùng bản `v2.0` trên điện thoại và máy tính (thử 2 tài khoản nhắc học `T69` và test tay xóa 1 tài khoản phụ `T70`).
-- [x] Cập nhật `CHANGELOG.md`, README 3 ngôn ngữ, `SRS_Nihongo_App.md`/`.docx` (`v2.4`), file Excel; đã phát hành tag `v2.0.0` trên `main` (còn quay video demo).
+- [x] Tôi tự dùng bản `v2.0` trên điện thoại và máy tính (đã thử 2 tài khoản nhắc học `T69` và xóa 2 tài khoản phụ `T70` trên production).
+- [x] Cập nhật `CHANGELOG.md`, README 3 ngôn ngữ, `SRS_Nihongo_App.md`/`.docx` (`v2.5`), file Excel, hướng dẫn sử dụng có ảnh (`docs/huong-dan-su-dung.md`); đã phát hành tag `v2.0.0` và `v2.1.0` trên `main` (còn quay video demo).
 
 **Riêng từng bản:**
 - [x] `v1.1`: phiên 12 thẻ demo hoàn thành bằng bàn phím; học thử → tạo tài khoản không mất tiến độ; test 1.000 chuỗi lịch ôn xanh (`v1.2.0` đã phát hành).
 - [x] `v1.2`: tắt mạng vẫn ôn được và đồng bộ lại khi có mạng (`offline.spec.ts`); Web Push hiển thị đúng số thẻ qua Edge Function v10 *(còn kiểm thêm trên điện thoại thật HTTPS)*.
-- [ ] `v2.0`: xóa tài khoản không để lại dữ liệu *(đã qua PGlite + deploy `delete-account` + 4/4 smoke test, còn xóa thử 1 tài khoản phụ thật)*; Lighthouse CI chạy trong `ci.yml` *(xong)*; ≥ 90 test Vitest *(đạt `663` passed)*.
+- [x] `v2.0`: xóa tài khoản không để lại dữ liệu *(PGlite + deploy `delete-account` + xóa thử 2 tài khoản phụ thật)*; Lighthouse CI chạy trong `ci.yml`; ≥ 90 test Vitest *(đạt `680` passed)*.
+- [x] `v2.1`: nội dung N2 đợt 1 qua `jlptN2Pack.test.ts`; câu N2 hiện đúng nhãn N2; đề N2 chấm đậu ≥ 90/180 với điểm liệt 19/phần.

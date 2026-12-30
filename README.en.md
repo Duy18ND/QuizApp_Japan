@@ -10,6 +10,8 @@ A study app that combines a daily study roadmap, FSRS spaced-repetition reviews,
 
 On the login screen, press "**Dùng thử, không cần tài khoản**" (try without an account) or "**Học thử 5 phút**" (12 sample N5 SRS cards) to start studying right away. If you create an account afterwards, you can carry over your trial progress without duplicates.
 
+Step-by-step user guide with screenshots (in Vietnamese): [docs/huong-dan-su-dung.md](docs/huong-dan-su-dung.md).
+
 > The interface is in Vietnamese because the target users are Vietnamese learners of Japanese.
 
 ## Screenshots
@@ -28,7 +30,7 @@ On the login screen, press "**Dùng thử, không cần tài khoản**" (try wit
 
 | Item | Details |
 | :--- | :--- |
-| Type | Solo project (Sept–Dec 2026, about 170 commits) |
+| Type | Solo project (Sept–Dec 2026, about 185 commits) |
 | My role | Planning, requirements (SRS), UI design, frontend, database design, testing, deployment, operation |
 | Users | Vietnamese-speaking learners of Japanese (N5–N2) and their tutors |
 | Setup | React SPA (GitHub Pages) + Supabase (PostgreSQL, Auth, Edge Function) |
@@ -108,7 +110,7 @@ flowchart LR
 
 | Kind | Tool | What it covers |
 | :--- | :--- | :--- |
-| Unit | Vitest | FSRS scheduling (1,000 seeded sequences), daily queue, exam-date planner, flexible streaks, tutor regularity metrics, multi-device merge, JLPT 180 scoring, grammar generator, share codes, Excel output, roadmap helpers (31 files) |
+| Unit | Vitest | FSRS scheduling (1,000 seeded sequences), daily queue, exam-date planner, flexible streaks, tutor regularity metrics, multi-device merge, JLPT 180 scoring, grammar generator, share codes, Excel output, roadmap helpers, N2 question pack checks (33 files) |
 | Database | Vitest + PGlite | RLS and RPC permissions, batch SRS sync, tutor nudges (once/day limit and opt-out), PII-scrubbed/rate-limited `client_errors`, full account deletion with last `SUPER_ADMIN` protection, 4:00 AM study-day SQL parity across 4 timezones (10 files) |
 | E2E | Playwright | 10 scenarios covering trial, review, offline, exam plan and roadmap on desktop and mobile (20 runs), plus a 2-browser tutor ↔ learner flow with a mocked Supabase backend |
 | CI | GitHub Actions | On push to `develop` and on PRs to `main`: lint, type check, all Vitest, all Playwright suites and Lighthouse CI. On push to `main`: tests, then deploy |
@@ -117,7 +119,7 @@ flowchart LR
 cd client
 npm run lint        # oxlint (0 errors)
 npx tsc -b          # type check, including tests
-npm test            # Vitest: unit + database (41 files, 663 passed)
+npm test            # Vitest: unit + database (43 files, 680 passed)
 npm run test:e2e    # Playwright (first time: npx playwright install chromium)
 npx playwright test -c playwright.tutor.config.ts  # 2-browser tutor ↔ learner E2E
 ```
@@ -131,7 +133,8 @@ npx playwright test -c playwright.tutor.config.ts  # 2-browser tutor ↔ learner
 
 ## Study content and copyright
 
-- Vocabulary and grammar lessons follow the table of contents of published textbooks (Minna no Nihongo, Shin Kanzen Master and others). Example sentences, explanations and questions were written for this project; no text or questions are copied from the books.
+- Current size (N5–N2): 2,074 words, 323 grammar patterns, 551 kanji, 1,315 JLPT practice questions.
+- Vocabulary and grammar lessons follow the table of contents of published textbooks (Minna no Nihongo, Shin Kanzen Master and others). Example sentences, explanations and questions were written for this project; no text or questions are copied from the books. N2 material is grouped by topics common in the JLPT.
 - The JLPT-style mock tests are practice papers written to match the test format. They are not past papers.
 
 ## Run locally
@@ -150,7 +153,7 @@ npm run dev   # http://localhost:5173/QuizApp_Japan/
 
 ## Known limits and next steps
 
-- N2 and N1 material is only a skeleton so far.
+- N2 has its first batch of material (200 words, 42 grammar patterns, 61 kanji, 95 practice questions, 2 full papers). N1 is only a skeleton so far.
 - Listening audio uses the Web Speech API, so the voice depends on the device.
 
 ## License
