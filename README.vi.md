@@ -1,4 +1,4 @@
-# Nihongo 問 — Web học tiếng Nhật JLPT N5–N3 cho người Việt
+# Nihongo 問 — Web học tiếng Nhật JLPT N5–N2 cho người Việt
 
 [![CI](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml)
 
@@ -28,7 +28,7 @@
 | :--- | :--- |
 | Hình thức | Dự án cá nhân (09–12/2026, khoảng 170 commit) |
 | Vai trò | Lên ý tưởng, viết đặc tả (SRS), thiết kế giao diện, frontend, thiết kế CSDL, kiểm thử, deploy, vận hành |
-| Người dùng | Người Việt học tiếng Nhật (N5–N3) và gia sư của họ |
+| Người dùng | Người Việt học tiếng Nhật (N5–N2) và gia sư của họ |
 | Kiến trúc | React SPA (GitHub Pages) + Supabase (PostgreSQL, Auth, Edge Function) |
 
 ## Tính năng chính
@@ -36,7 +36,7 @@
 - **Ôn thẻ lặp lại ngắt quãng (SRS/FSRS) & Học offline**: màn `/review` dùng `ts-fsrs` cho từ vựng, Kanji và ngữ pháp (hỗ trợ phím tắt `Space` và `1`–`4`), ngày học đổi lúc 4:00 theo múi giờ người dùng, chuỗi học linh hoạt (nghỉ 1 ngày/tuần không mất chuỗi), thẻ tổng kết tuần vào Chủ nhật. Service Worker lưu sẵn tài nguyên để ôn khi mất mạng và tự đồng bộ lịch sử lên cloud khi có mạng.
 - **Lộ trình học**: tự chỉnh khối lượng từ vựng, Kanji, ngữ pháp và quiz theo thời gian học mỗi ngày (10–120 phút; từ 45 phút trở lên tự chia thành nhiều phiên ngắn) và tính ngược số phút/ngày từ ngày thi mục tiêu. Học theo màn, qua màn thì mở màn tiếp theo.
 - **Luyện theo từng phần**: từ vựng (flashcard, quiz), ngữ pháp (sinh câu hỏi theo luật, ôn câu sai), Kanji (3 chế độ viết nét), đọc hiểu và nghe hiểu (đọc bằng Web Speech API).
-- **Thi thử dạng JLPT (N5–N3)**: 18 đề đầy đủ, 18 đề mini, 12 đề dạng NAT-TEST. Có bấm giờ, chấm trên thang 180 điểm kèm điểm liệt từng phần.
+- **Thi thử dạng JLPT (N5–N2)**: 20 đề đầy đủ, 24 đề mini, 16 đề dạng NAT-TEST. Có bấm giờ, chấm trên thang 180 điểm kèm điểm liệt từng phần.
 - **6 mini-game**: tính XP và xếp hạng đai để giữ thói quen học.
 - **Cho gia sư (miễn phí)**:
   - Chia sẻ lộ trình kèm bài tự soạn bằng mã ngắn 8 ký tự hoặc link.

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-30
+
+JLPT N2の学習コンテンツ（第1弾）と模擬試験、講師向けの学習継続テーブルと学習リマインドを追加し、フォント・画像の軽量化と未使用コードの削除、活用エンジンとJLPT読解の不具合修正を行いました。
+
 ### 追加
 - 講師向け「学習継続テーブル」（`TutorRegularityTable`・`regularity.ts`）：生徒ごとの直近7日／14日の学習日数、最終学習日、7日間の学習分数、完了率を表示し、「3日以上未学習」フィルタと並び替えに対応。共有レポートに直近30日分の `studyDays`（64KB制限内）を追加（T68、FR-75）
 - 講師からの学習リマインド送信機能（`tutor_nudges` テーブル・`add_tutor_nudges.sql`・`TutorNudgeButton`・`TutorNudgeBanner`）：講師が「Nhắc」を押すと生徒のホーム画面に当日バナーを表示し、`send-study-reminders`（v11）経由でWeb Pushを送信。生徒のタイムゾーン基準（4:00切り替え）で1日1回まで、生徒側から「Nhắc từ gia sư」のオン／オフ切り替え可能。PGlite DBテスト（`tutorNudges.test.ts`・`deleteAccount.test.ts`）と講師↔生徒2ブラウザE2Eで検証（T69、FR-76）

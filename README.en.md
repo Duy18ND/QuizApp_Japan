@@ -1,4 +1,4 @@
-# Nihongo 問 — JLPT (N5–N3) study web app for Vietnamese speakers
+# Nihongo 問 — JLPT (N5–N2) study web app for Vietnamese speakers
 
 [![CI](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml)
 
@@ -30,7 +30,7 @@ On the login screen, press "**Dùng thử, không cần tài khoản**" (try wit
 | :--- | :--- |
 | Type | Solo project (Sept–Dec 2026, about 170 commits) |
 | My role | Planning, requirements (SRS), UI design, frontend, database design, testing, deployment, operation |
-| Users | Vietnamese-speaking learners of Japanese (N5–N3) and their tutors |
+| Users | Vietnamese-speaking learners of Japanese (N5–N2) and their tutors |
 | Setup | React SPA (GitHub Pages) + Supabase (PostgreSQL, Auth, Edge Function) |
 
 ## Features
@@ -38,7 +38,7 @@ On the login screen, press "**Dùng thử, không cần tài khoản**" (try wit
 - **Spaced-repetition (SRS/FSRS) & offline reviews**: `/review` powered by `ts-fsrs` for vocabulary, kanji and grammar (keyboard shortcuts `Space` and `1`–`4`), a 4:00 AM local study-day cutoff, flexible streaks (1 rest day per week without breaking the streak), and a Sunday weekly recap card. A Service Worker caches app assets for offline study and syncs queued logs when back online.
 - **Study roadmap**: adjusts vocabulary, kanji, grammar and quiz workload to a daily target of 10–120 minutes (45–120 min splits into multiple short sessions) and computes recommended daily minutes backwards from a target exam date. Stages unlock one after another.
 - **Practice by area**: vocabulary (flashcards, quizzes), grammar (rule-based question generator, review of wrong answers), kanji (3 stroke-practice modes), reading and listening (read aloud with the Web Speech API).
-- **JLPT-style mock tests (N5–N3)**: 18 full papers, 18 mini tests and 12 NAT-TEST-style papers. Timed, scored out of 180 with the pass marks per section.
+- **JLPT-style mock tests (N5–N2)**: 20 full papers, 24 mini tests and 16 NAT-TEST-style papers. Timed, scored out of 180 with the pass marks per section.
 - **6 mini-games**: XP and belt ranks to keep learners coming back.
 - **For tutors (free)**:
   - Share a custom roadmap and its questions with an 8-character code or a link.
