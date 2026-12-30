@@ -1,142 +1,140 @@
-# Nihongo 問 — ベトナム語話者向け JLPT（N5〜N2）学習Webアプリ
+# Nihongo 問 — Web học tiếng Nhật JLPT N5–N2 cho người Việt
 
 [![CI](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml)
 
-[English](README.en.md) | [Tiếng Việt](README.vi.md)
+**Tiếng Việt** | [English](README.en.md) | [日本語](README.ja.md)
 
-毎日の学習ロードマップ、FSRSによる間隔反復（SRS）復習、漢字の書き順練習、文法問題、JLPT形式の模擬試験、ミニゲームを1つにまとめた学習アプリです。オフラインでも復習でき、PCとスマートフォンで進捗を同期できます。講師が自作の教材を生徒に配り、生徒の同意を得たうえで学習状況を確認する機能もあります。
+Ứng dụng học tiếng Nhật gồm lộ trình học hằng ngày, ôn thẻ lặp lại ngắt quãng SRS/FSRS, luyện viết Kanji, bài tập ngữ pháp, đề thi thử dạng JLPT và mini-game. Học được cả khi mất mạng (offline PWA) và đồng bộ giữa máy tính với điện thoại. Gia sư có thể gửi bài tự soạn cho học viên và, khi học viên đồng ý, theo dõi tiến độ của từng người.
 
-**デモ:** https://duy18nd.github.io/QuizApp_Japan/
+**Demo:** https://duy18nd.github.io/QuizApp_Japan/
 
-ログイン画面の「**Dùng thử, không cần tài khoản**」（登録なしで試す）またはトップの「**Học thử 5 phút**」（N5の12枚サンプルカード）から、アカウントを作らずにすぐ学習を試せます。お試し後にアカウントを作成すると、復習履歴などの進捗を引き継ぐこともできます。
+Ở màn hình đăng nhập, bấm "**Dùng thử, không cần tài khoản**" hoặc nút "**Học thử 5 phút**" (12 thẻ N5 mẫu) để học ngay. Khi tạo tài khoản sau khi học thử, bạn có thể chọn giữ lại toàn bộ tiến độ vừa học.
 
-> 画面はベトナム語です（対象ユーザーがベトナム人の日本語学習者のため）。
+## Ảnh màn hình
 
-## スクリーンショット
-
-| ホーム | 学習ロードマップ |
+| Trang chủ | Lộ trình học |
 | :---: | :---: |
-| ![ホーム画面](docs/images/home.jpg) | ![学習ロードマップ](docs/images/roadmap.jpg) |
-| **JLPT形式の模擬試験** | **漢字の書き順練習** |
-| ![JLPT形式の模擬試験](docs/images/jlpt-test.jpg) | ![漢字の書き順練習](docs/images/kanji-practice.jpg) |
-| **ミニゲーム** | **講師向け：生徒の学習レポート** |
-| ![ミニゲーム](docs/images/mini-games.jpg) | ![生徒の学習レポート](docs/images/tutor-learner-report.jpg) |
+| ![Trang chủ](docs/images/home.jpg) | ![Lộ trình học](docs/images/roadmap.jpg) |
+| **Thi thử dạng JLPT** | **Luyện viết Kanji** |
+| ![Thi thử dạng JLPT](docs/images/jlpt-test.jpg) | ![Luyện viết Kanji](docs/images/kanji-practice.jpg) |
+| **Mini-game** | **Cho gia sư: tiến độ học viên** |
+| ![Mini-game](docs/images/mini-games.jpg) | ![Tiến độ học viên](docs/images/tutor-learner-report.jpg) |
 
-<p align="center"><img src="docs/images/mobile-home.jpg" width="260" alt="スマートフォン表示"></p>
+<p align="center"><img src="docs/images/mobile-home.jpg" width="260" alt="Giao diện điện thoại"></p>
 
-## 概要
+## Tổng quan
 
-| 項目 | 内容 |
+| Mục | Nội dung |
 | :--- | :--- |
-| 開発形態 | 個人開発（2026年9月〜12月、約170コミット） |
-| 担当 | 企画、要件定義（SRS）、画面設計、フロントエンド、DB設計、テスト、デプロイ、運用 |
-| 対象ユーザー | ベトナム語話者の日本語学習者（N5〜N2）と、その講師 |
-| 構成 | React SPA（GitHub Pages）＋ Supabase（PostgreSQL・認証・Edge Function） |
+| Hình thức | Dự án cá nhân (09–12/2026, khoảng 170 commit) |
+| Vai trò | Lên ý tưởng, viết đặc tả (SRS), thiết kế giao diện, frontend, thiết kế CSDL, kiểm thử, deploy, vận hành |
+| Người dùng | Người Việt học tiếng Nhật (N5–N2) và gia sư của họ |
+| Kiến trúc | React SPA (GitHub Pages) + Supabase (PostgreSQL, Auth, Edge Function) |
 
-## 主な機能
+## Tính năng chính
 
-- **間隔反復（SRS/FSRS）復習とオフライン学習**: `ts-fsrs` を用いた復習画面 `/review`（単語・漢字・文法、キーボード操作対応）、現地時間4:00切り替えの学習日、週1日休んでも切れない柔軟な連続学習日数、日曜日の週次ふりかえりカード。Service Worker でオフライン復習に対応し、復帰時に復習ログをクラウドへ自動同期します。
-- **学習ロードマップ**: 1日の学習時間（10〜120分、45分以上は複数の短いセッションに自動分割）と試験日からの逆算計画に合わせて、語彙・漢字・文法・クイズの量を自動で調整します。ステージ制で、クリアすると次のステージに進めます。
-- **分野別の練習**: 語彙（フラッシュカード、クイズ）、文法（ルールベースの問題自動生成、間違えた問題の復習）、漢字（書き順練習3モード）、読解・聴解（Web Speech APIで読み上げ）。
-- **JLPT形式の模擬試験（N5〜N2）**: 本試験形式20回、ミニテスト24回、NAT-TEST形式16回。制限時間つきで、180点満点の合否判定（基準点を含む）を行います。
-- **ミニゲーム6種類**: XPと帯のランクで、学習の継続を促します。
-- **講師向け機能（無料）**:
-  - 自作のロードマップと問題を、8文字の短いコードかリンクで共有できます。
-  - 生徒は更新ボタンで最新版を受け取れます。生徒自身の進捗はそのまま残ります。
-  - 生徒が同意した場合だけ、講師はクリア済みのステージ、クイズとミニゲームの点数、間違えた問題を確認できます。Excelでのダウンロードと、生徒ごとのコメント記入もできます。
-- **その他**: 画面上の日本語を選ぶとその場で辞書を表示、教材のPDF出力、期限カード数に応じたスマートWeb Pushリマインダー（PWA）、アカウントと全データの自己削除、クライアントエラー収集タブを備えた3段階権限の管理画面。
+- **Ôn thẻ lặp lại ngắt quãng (SRS/FSRS) & Học offline**: màn `/review` dùng `ts-fsrs` cho từ vựng, Kanji và ngữ pháp (hỗ trợ phím tắt `Space` và `1`–`4`), ngày học đổi lúc 4:00 theo múi giờ người dùng, chuỗi học linh hoạt (nghỉ 1 ngày/tuần không mất chuỗi), thẻ tổng kết tuần vào Chủ nhật. Service Worker lưu sẵn tài nguyên để ôn khi mất mạng và tự đồng bộ lịch sử lên cloud khi có mạng.
+- **Lộ trình học**: tự chỉnh khối lượng từ vựng, Kanji, ngữ pháp và quiz theo thời gian học mỗi ngày (10–120 phút; từ 45 phút trở lên tự chia thành nhiều phiên ngắn) và tính ngược số phút/ngày từ ngày thi mục tiêu. Học theo màn, qua màn thì mở màn tiếp theo.
+- **Luyện theo từng phần**: từ vựng (flashcard, quiz), ngữ pháp (sinh câu hỏi theo luật, ôn câu sai), Kanji (3 chế độ viết nét), đọc hiểu và nghe hiểu (đọc bằng Web Speech API).
+- **Thi thử dạng JLPT (N5–N2)**: 20 đề đầy đủ, 24 đề mini, 16 đề dạng NAT-TEST. Có bấm giờ, chấm trên thang 180 điểm kèm điểm liệt từng phần.
+- **6 mini-game**: tính XP và xếp hạng đai để giữ thói quen học.
+- **Cho gia sư (miễn phí)**:
+  - Chia sẻ lộ trình kèm bài tự soạn bằng mã ngắn 8 ký tự hoặc link.
+  - Học viên bấm cập nhật để nhận bản mới, tiến độ của học viên vẫn giữ nguyên.
+  - Chỉ khi học viên đồng ý, gia sư mới xem được màn đã qua, điểm quiz, điểm mini-game và câu sai; tải bảng điểm Excel và viết nhận xét cho từng học viên.
+- **Khác**: bôi đen chữ Nhật để tra từ tại chỗ, xuất tài liệu PDF, nhắc học thông minh qua Web Push theo số thẻ đến hạn (PWA), tự xóa tài khoản và toàn bộ dữ liệu, trang quản trị phân quyền 3 cấp kèm tab theo dõi lỗi phía client.
 
-## 工夫した点
+## Điểm kỹ thuật đáng chú ý
 
-1. **サーバーのない静的ホスティングで、データを安全に共有する**
-   - 課題: GitHub Pagesにはサーバーがないため、権限のチェックをブラウザ側に任せられません。
-   - 対応: すべてのテーブルにPostgreSQLの行レベルセキュリティ（RLS）を設定しました。共有コードの発行と学習レポートの保存は、入力を検証する `SECURITY DEFINER` のRPCを通してしか行えません。講師は自分のロードマップに参加した生徒の行だけ、生徒は自分の行だけを読めます。管理者も生徒の学習データは読めません。
-   - 確認: これらの権限は、使い捨てのPostgreSQL（PGlite）上で自動テストしています。
-   - ファイル: `supabase/migrations_manual/add_shared_roadmaps.sql`、`add_roadmap_members.sql`、`client/tests/db/`
-2. **共有コードを「外部からの入力」として扱う**
-   - 課題: 長い共有コード（`NIHON-…`）は誰でも作れるため、不正なリンクや巨大なデータが入る可能性があります。
-   - 対応: サイズに上限を設け、リンクはアプリ内のページだけを許可し、不正な項目は捨てて件数を表示します。同じロードマップを取り込み直すと上書き更新になり、生徒の進捗や通知時刻などの個人設定は残ります。手元の版より古いコードでは上書きしません。
-   - ファイル: `client/src/services/roadmapShareCodec.ts`、`client/tests/unit/roadmapShare.test.ts`
-3. **複数端末の同期とアカウントの分離**
-   - 課題: PCとスマートフォンで進捗が上書きされたり、アカウントを切り替えたときに前のユーザーのデータが残ったりします。
-   - 対応: 端末ごとのデータを項目単位でマージします（覚えた語や漢字は和集合、ハイスコアは最大値、設定は新しい方）。ログアウト時とアカウント切り替え時には、ローカルの学習データを消去します。
-   - ファイル: `client/src/services/sessionScope.ts`、`deviceSyncService.ts`、`deviceSyncMerge.ts`
-4. **ライブラリを使わないExcel出力**
-   - 課題: ベトナム語版WindowsのExcelはCSVを「;」区切りで読むため、列が崩れます。
-   - 対応: 小さな.xlsxライター（無圧縮ZIP、CRC32、SpreadsheetML）を自作しました。数式が実行されないよう、セルには文字列か数値だけを書き込みます。
-   - ファイル: `client/src/utils/xlsxWriter.ts`、`client/tests/unit/xlsx.test.ts`
-5. **HashRouterでのGoogleログインとアプリ内ブラウザ**
-   - 課題: GitHub Pagesでは `#/` のルーティングを使うため、OAuthのコールバック（`#access_token=…`）がルーターと衝突します。また、GoogleはZaloやMessengerなどのアプリ内ブラウザでのログインをブロックします。
-   - 対応: ルーターが起動する前にトークンを取り出し、ログイン前に開いていたページへ戻します。アプリ内ブラウザを検出した場合は、外部ブラウザで開くよう案内します。
-   - ファイル: `client/src/services/supabaseClient.ts`、`client/src/components/auth/ProtectedRoute.tsx`
-6. **iOSのPWAでのプッシュ通知とビルドサイズ**
-   - 課題: iOSではアプリを閉じた瞬間に通信が切れるため、テスト通知が届かないことがありました。また、日本語フォントのパッケージが古い `.woff` 形式も含んでいて、ビルドが大きくなっていました。
-   - 対応: Edge Functionで `EdgeRuntime.waitUntil()` を使ってバックグラウンドで送信し、最後にアプリを開いた時刻をもとにリマインダーを止めます。Viteのプラグインで `.woff2` だけを残すようにしました。
-   - ファイル: `supabase/functions/send-study-reminders/index.ts`、`client/vite.config.ts`
-7. **登録不要のお試しモードと進捗の引き継ぎ**
-   - サーバーには何も作らず、データはそのブラウザのタブの中だけに残ります。お試し後にアカウントを作成した場合は、スナップショット（7日間有効）から重複なく本番アカウントへ引き継げます。
-   - ファイル: `client/src/context/AuthContext.tsx`、`client/src/services/demoCarryOver.ts`
-8. **復習履歴を元データにしたオフラインSRS同期**
-   - 課題: 2台の端末がオフラインのまま復習すると、カードの次回日付を上書きし合ってスケジュールが壊れます。
-   - 対応: 復習ログ（UUID付き）を追記専用で保存し、オンライン復帰時に `submit_srs_reviews` RPCで500件単位に重複排除しながら送信、FSRS状態は履歴から決定論的に再計算します。あわせて `asset-manifest.json` ベースのPWAキャッシュで圏外でも復習できます。
-   - ファイル: `client/src/services/srs/srsEngine.ts`、`client/src/services/srs/srsSyncService.ts`、`client/public/sw.js`、`supabase/migrations_manual/add_srs_tables.sql`
+1. **Chia sẻ dữ liệu an toàn khi không có máy chủ riêng**
+   - Vấn đề: GitHub Pages không có máy chủ, nên không thể để trình duyệt tự kiểm tra quyền.
+   - Cách làm: bật Row Level Security (RLS) của PostgreSQL cho mọi bảng. Mã chia sẻ và tiến độ học viên chỉ ghi được qua các hàm RPC `SECURITY DEFINER` có kiểm tra dữ liệu vào. Gia sư chỉ đọc được dòng của học viên trong lộ trình của mình, học viên chỉ đọc được dòng của chính mình. Admin cũng không đọc được tiến độ học viên.
+   - Kiểm chứng: các quyền này có test tự động chạy trên PostgreSQL dùng một lần (PGlite).
+   - File: `supabase/migrations_manual/add_shared_roadmaps.sql`, `add_roadmap_members.sql`, `client/tests/db/`
+2. **Coi mã chia sẻ là dữ liệu không tin cậy**
+   - Vấn đề: mã dài (`NIHON-…`) ai cũng tạo được, nên có thể chứa link xấu hoặc dữ liệu rất lớn.
+   - Cách làm: giới hạn kích thước, link chỉ được trỏ tới trang trong app, mục sai thì bỏ và báo số lượng. Nhập lại cùng một lộ trình thì cập nhật đè, vẫn giữ tiến độ và cài đặt riêng như giờ nhắc học. Mã cũ hơn bản đang có thì không ghi đè.
+   - File: `client/src/services/roadmapShareCodec.ts`, `client/tests/unit/roadmapShare.test.ts`
+3. **Đồng bộ nhiều thiết bị và tách dữ liệu từng tài khoản**
+   - Vấn đề: máy tính và điện thoại dễ ghi đè tiến độ của nhau; đổi tài khoản có thể còn sót dữ liệu của người trước.
+   - Cách làm: gộp dữ liệu theo từng mục (từ và Kanji đã thuộc thì hợp lại, điểm cao lấy giá trị lớn nhất, cài đặt lấy lần đổi mới nhất). Xóa dữ liệu học trên máy khi đăng xuất hoặc đổi tài khoản.
+   - File: `client/src/services/sessionScope.ts`, `deviceSyncService.ts`, `deviceSyncMerge.ts`
+4. **Xuất Excel không cần thư viện**
+   - Vấn đề: Excel trên Windows tiếng Việt đọc CSV theo dấu ";" nên lệch cột.
+   - Cách làm: tự viết bộ ghi .xlsx nhỏ (ZIP không nén, CRC32, SpreadsheetML). Ô chỉ chứa chữ hoặc số, không bao giờ là công thức.
+   - File: `client/src/utils/xlsxWriter.ts`, `client/tests/unit/xlsx.test.ts`
+5. **Đăng nhập Google trên HashRouter và trình duyệt trong app**
+   - Vấn đề: GitHub Pages phải dùng route `#/`, nên callback OAuth (`#access_token=…`) đụng với router. Google còn chặn đăng nhập trong trình duyệt của Zalo, Messenger.
+   - Cách làm: lấy token ra trước khi router chạy và đưa người dùng về đúng trang đang mở. Phát hiện trình duyệt trong app để hướng dẫn mở bằng trình duyệt ngoài.
+   - File: `client/src/services/supabaseClient.ts`, `client/src/components/auth/ProtectedRoute.tsx`
+6. **Thông báo đẩy trên PWA iOS và dung lượng build**
+   - Vấn đề: iOS cắt kết nối ngay khi tắt app nên thông báo thử có thể mất. Gói font tiếng Nhật kèm cả định dạng `.woff` cũ làm build nặng.
+   - Cách làm: Edge Function gửi nền bằng `EdgeRuntime.waitUntil()` và dừng nhắc dựa vào lần mở app gần nhất. Plugin Vite chỉ giữ `.woff2`.
+   - File: `supabase/functions/send-study-reminders/index.ts`, `client/vite.config.ts`
+7. **Chế độ dùng thử không cần đăng ký & giữ tiến độ khi tạo tài khoản**
+   - Không tạo gì trên máy chủ, dữ liệu chỉ nằm trong tab trình duyệt đó. Khi người dùng quyết định tạo tài khoản, ứng dụng chụp bản tạm (hiệu lực 7 ngày) và cho phép gộp không trùng vào tài khoản thật.
+   - File: `client/src/context/AuthContext.tsx`, `client/src/services/demoCarryOver.ts`
+8. **Đồng bộ SRS từ lịch sử ôn (event-sourced) & học offline PWA**
+   - Vấn đề: 2 thiết bị ôn khi mất mạng dễ ghi đè ngày hẹn kế tiếp của nhau làm lệch lịch FSRS.
+   - Cách làm: lưu nhật ký ôn kèm UUID (`srs_review_logs`) làm dữ liệu gốc; khi có mạng gửi theo lô 500 dòng qua RPC `submit_srs_reviews` chống trùng và dựng lại lịch FSRS nhất quán trên mọi máy. Service Worker đọc `asset-manifest.json` để mở lại app và ôn thẻ ngay cả khi cắt mạng.
+   - File: `client/src/services/srs/srsEngine.ts`, `client/src/services/srs/srsSyncService.ts`, `client/public/sw.js`, `supabase/migrations_manual/add_srs_tables.sql`
 
-## 技術スタック
+## Công nghệ
 
-| 分類 | 技術 |
+| Nhóm | Công nghệ |
 | :--- | :--- |
-| フロントエンド | React 19、TypeScript 6、Vite 8、Tailwind CSS v4、Redux Toolkit（6 slice）、React Router v7（HashRouter、29画面を遅延読み込み）、`ts-fsrs` |
-| バックエンド | Supabase（PostgreSQL 20テーブル・23関数、RLS、RPC、Auth：メール／Google、Deno Edge Function 2本：`send-study-reminders` / `delete-account`） |
-| ブラウザAPI | IndexedDB（SRSカード保管）、hanzi-writer（書き順）、Web Speech API（読み上げ）、Intl.Segmenter（単語分割）、Service Worker（オフラインキャッシュ・Web Push） |
-| テスト | Vitest、PGlite、Playwright、Lighthouse CI |
+| Frontend | React 19, TypeScript 6, Vite 8, Tailwind CSS v4, Redux Toolkit (6 slice), React Router v7 (HashRouter, 29 trang tải lười), `ts-fsrs` |
+| Backend | Supabase (PostgreSQL 20 bảng, 23 hàm SQL/RPC, RLS, Auth: email / Google, 2 Deno Edge Function: `send-study-reminders`, `delete-account`) |
+| API trình duyệt | IndexedDB (kho thẻ SRS), hanzi-writer (viết nét), Web Speech API (đọc), Intl.Segmenter (tách từ), Service Worker (cache offline và Web Push) |
+| Kiểm thử | Vitest, PGlite, Playwright, Lighthouse CI |
 | CI/CD | GitHub Actions → GitHub Pages |
 
-## アーキテクチャ
+## Kiến trúc
 
 ```mermaid
 flowchart LR
-    Client["React SPA + Offline PWA<br/>(GitHub Pages)"] -->|"メール / Google OAuth"| Auth["Supabase Auth"]
-    Client -->|"REST + JWT（RLSで制御）"| DB["PostgreSQL<br/>20テーブル"]
-    Client -->|"RPC：SRS同期・共有コード・学習レポート・エラー記録"| DB
-    Client -->|"確認語句付き自己削除"| DelEdge["Edge Function<br/>delete-account"]
-    DelEdge -->|"全関連データ削除"| Auth
-    Cron["外部Cron<br/>(x-cron-secret)"] -->|"定期実行"| Edge["Edge Function<br/>send-study-reminders"]
-    Edge -->|"期限カード数集計 → Web Push（VAPID）"| Client
+    Client["React SPA + Offline PWA<br/>(GitHub Pages)"] -->|"Email / Google OAuth"| Auth["Supabase Auth"]
+    Client -->|"REST + JWT (RLS)"| DB["PostgreSQL<br/>20 bảng"]
+    Client -->|"RPC: đồng bộ SRS, mã chia sẻ, tiến độ học viên, ghi lỗi"| DB
+    Client -->|"Tự xóa tài khoản (gõ XÓA)"| DelEdge["Edge Function<br/>delete-account"]
+    DelEdge -->|"Xóa sạch dữ liệu liên quan"| Auth
+    Cron["Cron ngoài<br/>(x-cron-secret)"] -->|"gọi định kỳ"| Edge["Edge Function<br/>send-study-reminders"]
+    Edge -->|"Đếm thẻ đến hạn → Web Push (VAPID)"| Client
 ```
 
-## テストとCI
+## Kiểm thử và CI
 
-| 種類 | ツール | 内容 |
+| Loại | Công cụ | Nội dung |
 | :--- | :--- | :--- |
-| ユニットテスト | Vitest | FSRS（シード付き1,000系列）、日次キュー、試験日逆算、柔軟な連続学習、学習継続集計、端末マージ、JLPT180点採点、文法問題生成、共有コード、Excel出力、ロードマップ補助（31ファイル） |
-| DBテスト | Vitest + PGlite | RLS・RPC権限、SRSバッチ同期、講師リマインド制御（1日1回・オプトアウト）、クライアントエラーのPII除去・レート制限、アカウント完全削除と最後の `SUPER_ADMIN` 保護、4タイムゾーンの4:00学習日一致（10ファイル） |
-| E2Eテスト | Playwright | お試し・復習・オフライン・試験日計画・ロードマップの10シナリオ × PC/モバイル（20実行）、さらにSupabaseモックを用いた講師↔生徒2ブラウザ連携テスト |
-| CI | GitHub Actions | `develop` へのpushと `main` へのPRで、Lint・型チェック・全Vitest・全Playwright・Lighthouse CIを実行。`main` へのpushでは、テストのあとにデプロイ |
+| Unit | Vitest | Lịch FSRS (1.000 chuỗi có seed), hàng đợi ôn ngày, tính ngược ngày thi, chuỗi học linh hoạt, bảng học đều gia sư, gộp đa thiết bị, chấm JLPT 180, sinh bài ngữ pháp, mã chia sẻ, file Excel, helper lộ trình (31 tệp) |
+| CSDL | Vitest + PGlite | Quyền RLS & RPC, đồng bộ SRS theo lô, nhắc học từ gia sư (1 lần/ngày, tắt nhận nhắc), lọc PII/rate-limit `client_errors`, xóa sạch tài khoản & bảo vệ `SUPER_ADMIN` cuối cùng, ngày học 4:00 khớp SQL trên 4 múi giờ (10 tệp) |
+| E2E | Playwright | 10 kịch bản dùng thử, ôn tập, offline, ngày thi và lộ trình trên máy tính & điện thoại (20 lượt), cộng luồng gia sư ↔ học viên 2 trình duyệt với Supabase giả lập |
+| CI | GitHub Actions | Push lên `develop` và PR vào `main`: lint, kiểm tra kiểu, toàn bộ Vitest, toàn bộ Playwright và Lighthouse CI. Push lên `main`: chạy test rồi mới deploy |
 
 ```bash
 cd client
-npm run lint        # oxlint（0件）
-npx tsc -b          # 型チェック（テストコードを含む）
-npm test            # Vitest：ユニット + DB（41ファイル、663件成功）
-npm run test:e2e    # Playwright（初回のみ npx playwright install chromium）
-npx playwright test -c playwright.tutor.config.ts  # 講師↔生徒 2ブラウザE2E
+npm run lint        # oxlint (0 lỗi)
+npx tsc -b          # kiểm tra kiểu, gồm cả test
+npm test            # Vitest: unit + CSDL (41 tệp, 663 test xanh)
+npm run test:e2e    # Playwright (lần đầu: npx playwright install chromium)
+npx playwright test -c playwright.tutor.config.ts  # E2E gia sư ↔ học viên 2 trình duyệt
 ```
 
-## 開発の進め方とAIの活用
+## Cách làm và việc dùng AI
 
-- 要件定義（[SRS](docs/SRS_Nihongo_App.md)）→ タスク分割（[WBS](docs/Nihongo_Project_Management.xlsx)）→ 実装 → テスト → デプロイ、の順で進めました。機能ごとの設計メモは [docs/design/](docs/design/) にあります（ベトナム語）。
-- コードと学習コンテンツの作成には、AIコーディングツール（Claude Code、Gemini）を使いました。データ生成に使ったプロンプトの例は [docs/prompts/](docs/prompts/) にあります。
-- 機能と仕様の決定、AIが書いたコードのレビューと修正の指示、PCとスマートフォンでの動作確認、学習コンテンツの確認、本番DBへのSQL適用は、自分で行いました。
-- AIの出力はそのまま使わず、Lint・型チェック・自動テストを通してからマージしています。
+- Đặc tả ([SRS](docs/SRS_Nihongo_App.md)) → chia task ([WBS](docs/Nihongo_Project_Management.xlsx)) → làm → kiểm thử → deploy. Ghi chú thiết kế từng tính năng nằm trong [docs/design/](docs/design/).
+- Dùng công cụ AI (Claude Code, Gemini) để viết code và soạn nội dung học. Ví dụ prompt dùng để sinh dữ liệu nằm trong [docs/prompts/](docs/prompts/).
+- Tôi tự quyết định tính năng và đặc tả, đọc lại code AI viết và yêu cầu sửa, thử trên máy tính và điện thoại, kiểm tra nội dung học, và tự chạy SQL trên CSDL thật.
+- Code AI viết không gộp thẳng: phải qua lint, kiểm tra kiểu và test tự động trước.
 
-## 学習コンテンツと著作権
+## Nội dung học và bản quyền
 
-- 語彙と文法のレッスンは、市販の教科書（みんなの日本語、新完全マスターなど）の目次の順に並べています。例文・解説・問題はこのプロジェクトで作成したもので、教科書の本文や問題は転載していません。
-- JLPT形式の模擬試験は、試験の形式に合わせて作成した練習問題です。過去問ではありません。
+- Bài từ vựng và ngữ pháp xếp theo mục lục các giáo trình (Minna no Nihongo, Shin Kanzen Master…). Câu ví dụ, giải thích và câu hỏi do dự án tự soạn, không chép nội dung hay câu hỏi trong sách.
+- Đề thi thử dạng JLPT là đề luyện tập tự soạn theo cấu trúc đề thi, không phải đề thi thật các năm.
 
-## ローカルでの実行
+## Chạy trên máy
 
-Node.js 22 以上が必要です。
+Cần Node.js 22 trở lên.
 
 ```bash
 cd client
@@ -144,15 +142,16 @@ npm install
 npm run dev   # http://localhost:5173/QuizApp_Japan/
 ```
 
-- Supabaseを設定しなくても、お試しモードで学習機能を使えます。
-- ログインと同期を使う場合は、`client/.env.example` をコピーして `client/.env` を作り、`VITE_SUPABASE_URL` と `VITE_SUPABASE_ANON_KEY` を設定します。
-- 新しいSupabaseプロジェクトでは `supabase/schema.sql` のあとに `supabase/migrations_manual/` 内の追加マイグレーション（`add_community_counters.sql`、`add_srs_tables.sql`、`add_smart_reminder_columns.sql`、`add_client_errors.sql`、`add_tutor_nudges.sql`）を適用し、Edge Function（`send-study-reminders`、`delete-account`）をデプロイします。
+- Không cấu hình Supabase vẫn học được ở chế độ dùng thử.
+- Muốn đăng nhập và đồng bộ: chép `client/.env.example` thành `client/.env`, điền `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY`. Chỉ dùng khóa public; không đưa `SUPABASE_SERVICE_ROLE_KEY` hay `VAPID_PRIVATE_KEY` vào frontend.
+- Dự án Supabase mới: chạy `supabase/schema.sql` rồi các file bổ sung trong `supabase/migrations_manual/` (`add_community_counters.sql`, `add_srs_tables.sql`, `add_smart_reminder_columns.sql`, `add_client_errors.sql`, `add_tutor_nudges.sql`), và deploy 2 Edge Function (`send-study-reminders`, `delete-account`).
+- Deploy: `.github/workflows/deploy.yml` cần các secret `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_VAPID_PUBLIC_KEY`. Nhắc học định kỳ cần một dịch vụ cron ngoài gọi Edge Function `send-study-reminders` kèm header `x-cron-secret` (bắt buộc).
 
-## 今後の課題
+## Hạn chế và việc tiếp theo
 
-- N2・N1の教材は、まだ骨組みだけです。
-- 聴解の音声はWeb Speech APIを使っているため、端末によって声が変わります。
+- Nội dung N2, N1 mới có khung.
+- Nghe hiểu dùng Web Speech API nên giọng đọc phụ thuộc thiết bị.
 
-## ライセンス
+## Giấy phép
 
-All rights reserved。ポートフォリオとしてコードを読むことと、手元で動かして評価することは自由です。詳しくは [LICENSE](LICENSE) を参照してください。
+Giữ mọi quyền. Được đọc code như một portfolio và chạy trên máy để đánh giá. Xem [LICENSE](LICENSE).
