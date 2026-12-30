@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml)
 
-[日本語](README.md) | [Tiếng Việt](README.vi.md)
+[Tiếng Việt](README.md) | **English** | [日本語](README.ja.md)
 
 A study app that combines a daily study roadmap, FSRS spaced-repetition reviews, kanji stroke practice, grammar exercises, JLPT-style mock tests and mini-games. Reviews work offline (PWA) and progress syncs between PC and phone. Tutors can hand out their own material to learners and, with each learner's consent, follow their progress.
 
