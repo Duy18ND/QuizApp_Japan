@@ -4,6 +4,7 @@ import { N3_EXTRA_TEXTBOOK_UNITS } from './n3/extraTextbooksN3';
 import { MIMI_N3_UNIT_IDS, MIMI_N3_UNIT_TITLES } from './n3/mimiBook';
 import { N4_ALL_TEXTBOOK_UNITS } from './n4/allTextbooksN4';
 import { N5_EXTRA_TEXTBOOK_UNITS } from './n5/extraTextbooksN5';
+import { N2_VOCAB_UNITS } from './n2/n2VocabUnits';
 import { MINNA_N5_UNIT_IDS, MINNA_N5_UNIT_TITLES } from './n5/minnaAllUnits';
 
 export interface UnitMeta {
@@ -58,7 +59,12 @@ const ALL_UNIT_DATA: Record<JLPTLevel, UnitMeta[]> = {
       textbookId: def.textbookId,
     })),
   ],
-  N2: [{ id: 1, name: 'Unit 1 (N2)', totalWords: countLoadedWords('N2', 1), textbookId: 'shinkanzen-n2' }],
+  N2: N2_VOCAB_UNITS.map((def) => ({
+    id: def.unitId,
+    name: def.title,
+    totalWords: countLoadedWords('N2', def.unitId),
+    textbookId: def.textbookId,
+  })),
   N1: [{ id: 1, name: 'Unit 1 (N1)', totalWords: countLoadedWords('N1', 1), textbookId: 'shinkanzen-n1' }],
 };
 

@@ -149,7 +149,7 @@ const ALL_VOCAB_TEXTBOOKS: Record<JLPTLevel, VocabTextbookSpec[]> = {
       shortTitle: 'Shin Kanzen N2',
       japaneseTitle: '新完全マスター N2',
       description: 'Từ vựng học thuật, công sở và phân biệt sắc thái từ gần nghĩa cấp N2.',
-      unitIds: [1],
+      unitIds: [1, 2, 3, 4, 5, 6, 7, 8],
       matchKeywords: ['kanzen', 'shinkanzen'],
     },
     {

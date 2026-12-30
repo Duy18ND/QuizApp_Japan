@@ -40,6 +40,7 @@ import {
   type ExamCounts,
   type ExamFormat,
   type JLPTLevelFilter,
+  JLPT_LEVELS_WITH_CONTENT,
   type JlptMockExamPreset,
 } from '../../data/jlpt/jlptDataset';
 import { registerJlptDataset } from '../../services/jlptDatasetLoader';
@@ -71,6 +72,8 @@ registerJlptDataset({
   getJLPTReadingPassages,
   getJLPTListeningItems,
 });
+
+const PASS_RULE_SCORE = { N3: 95, N2: 90, N1: 100 } as const;
 
 type ExamSectionId = 's1' | 's2' | 's3' | 's4';
 
@@ -295,8 +298,8 @@ export const JlptFullTestView: React.FC<JlptFullTestViewProps> = ({
   // =========================================================================
   if (!sessionStarted) {
     const passRuleText =
-      effectiveLevel === 'N3'
-        ? 'Tổng ≥ 95/180 điểm · Cả 3 phần (Ngôn ngữ / Đọc / Nghe) đều phải ≥ 19/60 (không dính điểm liệt).'
+      effectiveLevel === 'N3' || effectiveLevel === 'N2' || effectiveLevel === 'N1'
+        ? `Tổng ≥ ${PASS_RULE_SCORE[effectiveLevel]}/180 điểm · Cả 3 phần (Ngôn ngữ / Đọc / Nghe) đều phải ≥ 19/60 (không dính điểm liệt).`
         : effectiveLevel === 'N4'
           ? 'Tổng ≥ 90/180 điểm · Ngôn ngữ + Đọc ≥ 38/120 & Nghe hiểu ≥ 19/60.'
           : 'Tổng ≥ 80/180 điểm · Ngôn ngữ + Đọc ≥ 38/120 & Nghe hiểu ≥ 19/60.';
@@ -339,7 +342,7 @@ export const JlptFullTestView: React.FC<JlptFullTestViewProps> = ({
           </div>
 
           <div className="space-y-2">
-          {(['N5', 'N4', 'N3'] as const)
+          {JLPT_LEVELS_WITH_CONTENT
             .map((lvl) => ({ lvl, list: availablePresets.filter((p) => p.level === lvl) }))
             .filter((group) => group.list.length > 0)
             .map(({ lvl, list }) => {
@@ -445,7 +448,7 @@ export const JlptFullTestView: React.FC<JlptFullTestViewProps> = ({
             ))}
           </div>
 
-          <Notice tone="info" title={`Chuẩn đánh giá Đậu / Trượt JLPT ${effectiveLevel === 'ALL' ? 'N5–N3' : effectiveLevel}`}>
+          <Notice tone="info" title={`Chuẩn đánh giá Đậu / Trượt JLPT ${effectiveLevel === 'ALL' ? 'N5–N2' : effectiveLevel}`}>
             {passRuleText}
           </Notice>
 

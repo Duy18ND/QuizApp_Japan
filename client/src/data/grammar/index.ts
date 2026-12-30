@@ -23,6 +23,7 @@ import { lesson01Sentences, type GrammarSentence } from './shinkanzen-n3/lesson0
 import { shinkanzenN3Lesson02 } from './shinkanzen-n3/lesson02';
 import { lesson02Sentences } from './shinkanzen-n3/lesson02Sentences';
 import type { GrammarBook } from '../../types/grammarEngine';
+import { n2GrammarBook, n2GrammarSentences } from './n2';
 
 // N4: one chapter per lesson (Bài 26–50), built from both older N4 sets plus new points
 const minnaN4Book: GrammarBook = {
@@ -69,6 +70,7 @@ export const grammarBooks: GrammarBook[] = [
   { ...minnaN5Book, title: 'Ngữ pháp N5' },
   { ...minnaN4Book, title: 'Ngữ pháp N4' },
   shinkanzenN3Book,
+  n2GrammarBook,
 ];
 
 export const allGrammarSentencesBank: GrammarSentence[] = [
@@ -81,4 +83,5 @@ export const allGrammarSentencesBank: GrammarSentence[] = [
   ...allN3ExtraGrammarSentences,
   ...SKZ_N3_MORE_SENTENCES,
   ...SKZ_BOOK_NEW_SENTENCES,
+  ...n2GrammarSentences,
 ];

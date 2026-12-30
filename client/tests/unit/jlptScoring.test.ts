@@ -52,6 +52,16 @@ describe('scoreJlpt', () => {
     expect(under.failReasons).toEqual([expect.stringContaining('thiếu 1 điểm')]);
   });
 
+  it('N2 = 90, N1 = 100, thể thức 3 phần có điểm liệt từng phần', () => {
+    expect(n3(30, 30, 30, { level: 'N2' })).toMatchObject({ isN3Format: true, total180: 90, passThreshold: 90, isPassed: true });
+    expect(n3(30, 30, 29, { level: 'N2' }).isPassed).toBe(false);
+    expect(n3(40, 40, 20, { level: 'N1' })).toMatchObject({ passThreshold: 100, isPassed: true });
+    expect(n3(40, 40, 19, { level: 'N1' }).isPassed).toBe(false);
+    // Đủ tổng điểm nhưng phần Nghe dưới 19 thì vẫn trượt
+    const listenFail = n3(60, 60, 18, { level: 'N1' });
+    expect(listenFail).toMatchObject({ total180: 138, isPassed: false, listenCutoffOk: false });
+  });
+
   it('N4 và N5: đúng bằng ngưỡng thì đậu, thiếu 1 điểm thì trượt', () => {
     expect(n45('N4', 70, 20)).toMatchObject({ total180: 90, isPassed: true });
     expect(n45('N4', 69, 20)).toMatchObject({ total180: 89, isPassed: false });

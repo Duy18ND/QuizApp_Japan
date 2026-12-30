@@ -1,3 +1,4 @@
+import type { JLPTLevel } from '../../types/quiz';
 import type { VocabularyItem } from '../../types/vocabulary';
 
 export type MultiBookVocabTuple = [
@@ -11,7 +12,7 @@ export type MultiBookVocabTuple = [
 ];
 
 export function buildMultiUnitVocab(
-  level: 'N5' | 'N4' | 'N3',
+  level: JLPTLevel,
   unitId: number,
   startId: number,
   rows: MultiBookVocabTuple[],
@@ -43,7 +44,7 @@ export interface ExtraTextbookUnitDef {
 }
 
 /** All words of a unit def (base + extra), ids and word numbers continuous within the unit. */
-export function buildUnitDefVocab(level: 'N5' | 'N4' | 'N3', def: ExtraTextbookUnitDef): VocabularyItem[] {
+export function buildUnitDefVocab(level: JLPTLevel, def: ExtraTextbookUnitDef): VocabularyItem[] {
   const base = buildMultiUnitVocab(level, def.unitId, def.startId, def.words);
   if (!def.extra) return base;
   const extra = buildMultiUnitVocab(level, def.unitId, def.extra.startId, def.extra.words).map((w, idx) => ({

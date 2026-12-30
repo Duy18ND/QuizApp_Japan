@@ -409,7 +409,7 @@ export const AuthenticatedHomePage: React.FC = () => {
         to: '/vocabulary',
         glyph: '語',
         title: '1. Sách Từ vựng',
-        description: 'Trọn bộ 12 giáo trình N5–N3 chia theo từng bài kèm Flashcard, Quiz & Luyện gõ.',
+        description: 'Từ vựng N5–N2 chia theo từng bài kèm Flashcard, Quiz & Luyện gõ.',
         quickActionsCols: 2,
         quickActions: [
           { label: 'Mở giáo trình →', to: '/vocabulary', primary: true },
@@ -434,7 +434,7 @@ export const AuthenticatedHomePage: React.FC = () => {
         to: '/kanji',
         glyph: '漢',
         title: '3. Sách Chữ Hán',
-        description: '513 chữ Kanji N5–N3 có âm Hán Việt, On-Kun, từ ghép và tập viết nét.',
+        description: 'Kanji N5–N2 có âm Hán Việt, On-Kun, từ ghép và tập viết nét.',
         quickActionsCols: 2,
         quickActions: [
           { label: 'Bảng Kanji →', to: '/kanji', primary: true },
@@ -447,7 +447,7 @@ export const AuthenticatedHomePage: React.FC = () => {
   }, [activeLevel, activeTextbook, activeTextbookStats, jlptQuery, liveGrammarBooks]);
 
   const skillBookAreas: Area[] = useMemo(() => {
-    const levelLabel = activeLevel ?? 'N5–N3';
+    const levelLabel = activeLevel ?? 'N5–N2';
     const toolQuery =
       activeLevel && activeTextbook ? buildVocabToolQuery(activeLevel, activeTextbook.id) : '';
     return [
@@ -509,7 +509,7 @@ export const AuthenticatedHomePage: React.FC = () => {
         glyph: '全',
         title: 'Thi thử JLPT',
         description: 'Đề luyện đủ 4 phần, thang 180 điểm và chấm điểm liệt.',
-        badgeText: activeLevel ?? 'N5–N3',
+        badgeText: activeLevel ?? 'N5–N2',
       },
       {
         to: '/pdf',

@@ -39,6 +39,7 @@ import {
   JLPT_MODULES,
   toStarQuestionShape,
   type JLPTLevelFilter,
+  JLPT_LEVELS_WITH_CONTENT,
   type JLPTModuleId,
   type JLPTModuleMeta,
 } from '../../data/jlpt/jlptDataset';
@@ -78,6 +79,7 @@ const LEVEL_OPTIONS: Array<{ value: JLPTLevelFilter; label: string }> = [
   { value: 'N5', label: 'N5' },
   { value: 'N4', label: 'N4' },
   { value: 'N3', label: 'N3' },
+  { value: 'N2', label: 'N2' },
 ];
 
 const COUNT_OPTIONS = [5, 10, 15, 0] as const;
@@ -121,8 +123,10 @@ const JLPTModuleContent: React.FC<{ meta: JLPTModuleMeta }> = ({ meta }) => {
 
   const [levelFilter, setLevelFilter] = useState<JLPTLevelFilter>(() => {
     const raw = (searchParams.get('level') || '').toUpperCase();
-    if (raw === 'N5' || raw === 'N4' || raw === 'N3') return raw;
-    if (studyLevel === 'N5' || studyLevel === 'N4' || studyLevel === 'N3') return studyLevel;
+    const hasContent = (lvl: string): lvl is JLPTLevelFilter =>
+      (JLPT_LEVELS_WITH_CONTENT as readonly string[]).includes(lvl);
+    if (hasContent(raw)) return raw;
+    if (studyLevel && hasContent(studyLevel)) return studyLevel;
     return 'ALL';
   });
   const [questionLimit, setQuestionLimit] = useState<number>(() =>

@@ -50,10 +50,10 @@ export const EXAM_FORMAT_COUNTS: Record<ExamFormat, ExamCounts> = {
 };
 
 /** Full-paper minutes for a random (non-preset) paper of each format; null = sum of section minutes */
-export const EXAM_FORMAT_MINUTES: Record<ExamFormat, Record<'N5' | 'N4' | 'N3', number> | null> = {
+export const EXAM_FORMAT_MINUTES: Record<ExamFormat, Record<JLPTExamLevel, number> | null> = {
   jlpt: null,
-  mini: { N5: 15, N4: 15, N3: 15 },
-  nat: { N5: 60, N4: 75, N3: 90 },
+  mini: { N5: 15, N4: 15, N3: 15, N2: 20, N1: 20 },
+  nat: { N5: 60, N4: 75, N3: 90, N2: 105, N1: 110 },
 };
 
 export const EXAM_FORMAT_META: Record<ExamFormat, { label: string; hint: string }> = {
@@ -62,29 +62,32 @@ export const EXAM_FORMAT_META: Record<ExamFormat, { label: string; hint: string 
   nat: { label: 'NAT-TEST', hint: 'Đề dài theo kiểu NAT-TEST: nhiều câu hơn mỗi phần, thời gian dài hơn.' },
 };
 
-const PASS_SCORE: Record<'N5' | 'N4' | 'N3', number> = { N5: 80, N4: 90, N3: 95 };
+const PASS_SCORE: Record<JLPTExamLevel, number> = { N5: 80, N4: 90, N3: 95, N2: 90, N1: 100 };
+
+/** Cấp có đề Mini / NAT (N1 đang soạn nội dung). */
+const PRESET_LEVELS = ['N5', 'N4', 'N3', 'N2'] as const;
 
 function buildMiniPresets(): JlptMockExamPreset[] {
-  return (['N5', 'N4', 'N3'] as const).flatMap((level) =>
+  return PRESET_LEVELS.flatMap((level) =>
     [1, 2, 3, 4, 5, 6].map((n) => ({
       id: `mini-${level.toLowerCase()}-${n}`,
       level,
       title: `Mini test ${level} · Đề ${n}`,
       sessionLabel: `Mini ${n}`,
-      durationMinutes: 15,
+      durationMinutes: EXAM_FORMAT_MINUTES.mini![level],
       passScore: PASS_SCORE[level],
       seedOffset: 20 + n,
       format: 'mini' as const,
       counts: EXAM_FORMAT_COUNTS.mini,
-      description: `14 câu · 15 phút: 3 Kanji, 3 Từ vựng, 3 Ngữ pháp, 1 câu ★, 1 bài đọc ngắn, 3 câu nghe.`,
+      description: `14 câu · ${EXAM_FORMAT_MINUTES.mini![level]} phút: 3 Kanji, 3 Từ vựng, 3 Ngữ pháp, 1 câu ★, 1 bài đọc ngắn, 3 câu nghe.`,
     })),
   );
 }
 
 function buildNatPresets(): JlptMockExamPreset[] {
   const minutes = EXAM_FORMAT_MINUTES.nat!;
-  const natLevel = { N5: '5級', N4: '4級', N3: '3級' } as const;
-  return (['N5', 'N4', 'N3'] as const).flatMap((level) =>
+  const natLevel = { N5: '5級', N4: '4級', N3: '3級', N2: '2級' } as const;
+  return PRESET_LEVELS.flatMap((level) =>
     [1, 2, 3, 4].map((n) => ({
       id: `nat-${level.toLowerCase()}-${n}`,
       level,
@@ -287,6 +290,27 @@ export const JLPT_MOCK_EXAM_PRESETS: JlptMockExamPreset[] = [
     passScore: 95,
     seedOffset: 5,
     description: 'Đề tổng ôn N3 luyện sức bền đọc hiểu dài và bẫy phủ định kép trong bài Nghe hiểu.',
+  },
+  // N2: 3 phần độc lập, mỗi phần 60đ, liệt < 19, đậu ≥ 90/180
+  {
+    id: 'n2-paper-1',
+    level: 'N2',
+    title: 'Đề luyện N2 · Đề 1',
+    sessionLabel: 'Đề 1',
+    durationMinutes: 60,
+    passScore: 90,
+    seedOffset: 7,
+    description: 'Đề theo cấu trúc JLPT N2: Ngôn ngữ · Đọc · Nghe mỗi phần 60đ (liệt < 19). Đậu ≥ 90/180.',
+  },
+  {
+    id: 'n2-paper-2',
+    level: 'N2',
+    title: 'Đề luyện N2 · Đề 2',
+    sessionLabel: 'Đề 2',
+    durationMinutes: 60,
+    passScore: 90,
+    seedOffset: 8,
+    description: 'Đề N2 chú trọng từ gần nghĩa, mẫu ngữ pháp văn viết và đọc bài nghị luận dài.',
   },
   ...buildMiniPresets(),
   ...buildNatPresets(),

@@ -337,8 +337,9 @@ export function getLiveGrammarBooks(snap: CmsSnapshot): GrammarBook[] {
   return Array.from(booksById.values());
 }
 
+const EXAM_LEVELS: readonly JLPTExamLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 const normalizeExamLevel = (level: JLPTLevel): JLPTExamLevel =>
-  level === 'N5' || level === 'N4' || level === 'N3' ? level : 'N3';
+  EXAM_LEVELS.includes(level as JLPTExamLevel) ? (level as JLPTExamLevel) : 'N3';
 
 const padFourOptions = (opts: string[]): [string, string, string, string] => [
   opts[0] ?? 'A',
