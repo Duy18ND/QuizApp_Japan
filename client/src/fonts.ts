@@ -1,4 +1,2 @@
-import '@fontsource/noto-sans-jp/400.css';
-import '@fontsource/noto-sans-jp/500.css';
-import '@fontsource/noto-sans-jp/600.css';
-import '@fontsource/noto-sans-jp/700.css';
+// Một bộ font variable thay 4 bộ tĩnh (400/500/600/700): trang dùng nhiều độ đậm tải ít hơn khoảng một nửa.
+import '@fontsource-variable/noto-sans-jp/wght.css';

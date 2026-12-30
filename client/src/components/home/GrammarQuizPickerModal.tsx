@@ -5,7 +5,7 @@ import { Button, Chip, Field, Modal, Select } from '../ui';
 import { useCurriculumSnapshot } from '../../hooks/useCurriculumData';
 import { getLiveGrammarBooks } from '../../services/curriculumStore';
 
-const LEVELS = ['N5', 'N4', 'N3'] as const;
+const LEVELS = ['N5', 'N4', 'N3', 'N2'] as const;
 type PickerLevel = (typeof LEVELS)[number];
 const COUNTS = [6, 12, 20];
 

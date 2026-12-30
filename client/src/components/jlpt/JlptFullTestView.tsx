@@ -40,9 +40,11 @@ import {
   type ExamCounts,
   type ExamFormat,
   type JLPTLevelFilter,
+  JLPT_LEVELS_WITH_CONTENT,
   type JlptMockExamPreset,
 } from '../../data/jlpt/jlptDataset';
 import { registerJlptDataset } from '../../services/jlptDatasetLoader';
+import { readingAnswerKey } from '../../utils/jlptReadingKey';
 import { useCurriculumSnapshot } from '../../hooks/useCurriculumData';
 import {
   getLiveJlptListeningItems,
@@ -70,6 +72,8 @@ registerJlptDataset({
   getJLPTReadingPassages,
   getJLPTListeningItems,
 });
+
+const PASS_RULE_SCORE = { N3: 95, N2: 90, N1: 100 } as const;
 
 type ExamSectionId = 's1' | 's2' | 's3' | 's4';
 
@@ -294,8 +298,8 @@ export const JlptFullTestView: React.FC<JlptFullTestViewProps> = ({
   // =========================================================================
   if (!sessionStarted) {
     const passRuleText =
-      effectiveLevel === 'N3'
-        ? 'Tổng ≥ 95/180 điểm · Cả 3 phần (Ngôn ngữ / Đọc / Nghe) đều phải ≥ 19/60 (không dính điểm liệt).'
+      effectiveLevel === 'N3' || effectiveLevel === 'N2' || effectiveLevel === 'N1'
+        ? `Tổng ≥ ${PASS_RULE_SCORE[effectiveLevel]}/180 điểm · Cả 3 phần (Ngôn ngữ / Đọc / Nghe) đều phải ≥ 19/60 (không dính điểm liệt).`
         : effectiveLevel === 'N4'
           ? 'Tổng ≥ 90/180 điểm · Ngôn ngữ + Đọc ≥ 38/120 & Nghe hiểu ≥ 19/60.'
           : 'Tổng ≥ 80/180 điểm · Ngôn ngữ + Đọc ≥ 38/120 & Nghe hiểu ≥ 19/60.';
@@ -338,7 +342,7 @@ export const JlptFullTestView: React.FC<JlptFullTestViewProps> = ({
           </div>
 
           <div className="space-y-2">
-          {(['N5', 'N4', 'N3'] as const)
+          {JLPT_LEVELS_WITH_CONTENT
             .map((lvl) => ({ lvl, list: availablePresets.filter((p) => p.level === lvl) }))
             .filter((group) => group.list.length > 0)
             .map(({ lvl, list }) => {
@@ -444,7 +448,7 @@ export const JlptFullTestView: React.FC<JlptFullTestViewProps> = ({
             ))}
           </div>
 
-          <Notice tone="info" title={`Chuẩn đánh giá Đậu / Trượt JLPT ${effectiveLevel === 'ALL' ? 'N5–N3' : effectiveLevel}`}>
+          <Notice tone="info" title={`Chuẩn đánh giá Đậu / Trượt JLPT ${effectiveLevel === 'ALL' ? 'N5–N2' : effectiveLevel}`}>
             {passRuleText}
           </Notice>
 
@@ -612,7 +616,7 @@ const JlptFullTestSession: React.FC<JlptFullTestSessionProps> = ({
   }, [attemptKey, cmsSnapshot, counts, hasS1, hasS2, hasS3, hasS4, levelFilter, preset]);
 
   const readingQuestions = useMemo(
-    () => examSet.readingPassages.flatMap((p) => p.questions.map((q) => ({ passage: p, question: q }))),
+    () => examSet.readingPassages.flatMap((p) => p.questions.map((q) => ({ passage: p, question: q, key: readingAnswerKey(p.id, q.id) }))),
     [examSet.readingPassages],
   );
 
@@ -627,7 +631,7 @@ const JlptFullTestSession: React.FC<JlptFullTestSessionProps> = ({
     examSet.s1.filter((q) => mcqAnswers[q.id] !== undefined).length +
     examSet.grammarMcqs.filter((q) => mcqAnswers[q.id] !== undefined).length +
     examSet.starItems.filter((q) => starAnswers[q.id] !== undefined).length +
-    readingQuestions.filter(({ question }) => mcqAnswers[question.id] !== undefined).length +
+    readingQuestions.filter(({ key }) => mcqAnswers[key] !== undefined).length +
     examSet.listeningItems.filter((q) => mcqAnswers[q.id] !== undefined).length;
 
   const sectionScores = useMemo(() => {
@@ -636,7 +640,7 @@ const JlptFullTestSession: React.FC<JlptFullTestSessionProps> = ({
     const s2StarCorrect = examSet.starItems.filter((item) => starAnswers[item.id]?.isCorrect).length;
     const s2Correct = s2GrammarCorrect + s2StarCorrect;
     const s2Total = examSet.grammarMcqs.length + examSet.starItems.length;
-    const s3Correct = readingQuestions.filter(({ question }) => mcqAnswers[question.id] === question.correctIndex).length;
+    const s3Correct = readingQuestions.filter(({ question, key }) => mcqAnswers[key] === question.correctIndex).length;
     const s4Correct = examSet.listeningItems.filter((item) => mcqAnswers[item.id] === item.correctIndex).length;
 
     const totalCorrect = s1Correct + s2Correct + s3Correct + s4Correct;
@@ -735,11 +739,11 @@ const JlptFullTestSession: React.FC<JlptFullTestSessionProps> = ({
       }
     });
 
-    readingQuestions.forEach(({ passage, question }, idx) => {
-      const chosen = mcqAnswers[question.id];
+    readingQuestions.forEach(({ passage, question, key }, idx) => {
+      const chosen = mcqAnswers[key];
       if (chosen !== question.correctIndex) {
         list.push({
-          id: `rev-s3-${question.id}`,
+          id: `rev-s3-${key}`,
           sectionLabel: `Đọc hiểu · Câu ${idx + 1}`,
           context: `Bài đọc: ${passage.title}`,
           prompt: question.prompt,
@@ -842,13 +846,13 @@ const JlptFullTestSession: React.FC<JlptFullTestSessionProps> = ({
       }
     });
 
-    readingQuestions.forEach(({ passage, question }, idx) => {
-      const chosen = mcqAnswers[question.id];
+    readingQuestions.forEach(({ passage, question, key }, idx) => {
+      const chosen = mcqAnswers[key];
       if (chosen !== undefined && chosen !== question.correctIndex) {
         const entry = {
-          id: `${meta.mistakeGrammarId}_read_${question.id}_${idx}`,
+          id: `${meta.mistakeGrammarId}_read_${key}_${idx}`,
           grammarId: meta.mistakeGrammarId,
-          questionId: question.id,
+          questionId: key,
           prompt: `[${passage.title}] ${question.prompt}`,
           userAnswer: question.options[chosen],
           correctAnswer: question.options[question.correctIndex],
@@ -861,7 +865,7 @@ const JlptFullTestSession: React.FC<JlptFullTestSessionProps> = ({
         sessionMistakeSummary.push(entry);
         onRecordMistake({
           grammarId: meta.mistakeGrammarId,
-          questionId: question.id,
+          questionId: key,
           userAnswer: question.options[chosen],
           correctAnswer: question.options[question.correctIndex],
           errorType: meta.errorType,
@@ -930,9 +934,9 @@ const JlptFullTestSession: React.FC<JlptFullTestSessionProps> = ({
         addCorrect(item.id, item.fullSentence, item.correctAnswer, item.explanation);
       }
     });
-    readingQuestions.forEach(({ passage, question }) => {
-      if (mcqAnswers[question.id] === question.correctIndex) {
-        addCorrect(question.id, `[${passage.title}] ${question.prompt}`, question.options[question.correctIndex], question.explanation, [...question.options]);
+    readingQuestions.forEach(({ passage, question, key }) => {
+      if (mcqAnswers[key] === question.correctIndex) {
+        addCorrect(key, `[${passage.title}] ${question.prompt}`, question.options[question.correctIndex], question.explanation, [...question.options]);
       }
     });
     examSet.listeningItems.forEach((item) => {

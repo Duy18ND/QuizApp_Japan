@@ -1,4 +1,4 @@
-# Nihongo 問 — Web học tiếng Nhật JLPT N5–N3 cho người Việt
+# Nihongo 問 — Web học tiếng Nhật JLPT N5–N2 cho người Việt
 
 [![CI](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml)
 
@@ -28,7 +28,7 @@
 | :--- | :--- |
 | Hình thức | Dự án cá nhân (09–12/2026, khoảng 170 commit) |
 | Vai trò | Lên ý tưởng, viết đặc tả (SRS), thiết kế giao diện, frontend, thiết kế CSDL, kiểm thử, deploy, vận hành |
-| Người dùng | Người Việt học tiếng Nhật (N5–N3) và gia sư của họ |
+| Người dùng | Người Việt học tiếng Nhật (N5–N2) và gia sư của họ |
 | Kiến trúc | React SPA (GitHub Pages) + Supabase (PostgreSQL, Auth, Edge Function) |
 
 ## Tính năng chính
@@ -36,7 +36,7 @@
 - **Ôn thẻ lặp lại ngắt quãng (SRS/FSRS) & Học offline**: màn `/review` dùng `ts-fsrs` cho từ vựng, Kanji và ngữ pháp (hỗ trợ phím tắt `Space` và `1`–`4`), ngày học đổi lúc 4:00 theo múi giờ người dùng, chuỗi học linh hoạt (nghỉ 1 ngày/tuần không mất chuỗi), thẻ tổng kết tuần vào Chủ nhật. Service Worker lưu sẵn tài nguyên để ôn khi mất mạng và tự đồng bộ lịch sử lên cloud khi có mạng.
 - **Lộ trình học**: tự chỉnh khối lượng từ vựng, Kanji, ngữ pháp và quiz theo thời gian học mỗi ngày (10–120 phút; từ 45 phút trở lên tự chia thành nhiều phiên ngắn) và tính ngược số phút/ngày từ ngày thi mục tiêu. Học theo màn, qua màn thì mở màn tiếp theo.
 - **Luyện theo từng phần**: từ vựng (flashcard, quiz), ngữ pháp (sinh câu hỏi theo luật, ôn câu sai), Kanji (3 chế độ viết nét), đọc hiểu và nghe hiểu (đọc bằng Web Speech API).
-- **Thi thử dạng JLPT (N5–N3)**: 18 đề đầy đủ, 18 đề mini, 12 đề dạng NAT-TEST. Có bấm giờ, chấm trên thang 180 điểm kèm điểm liệt từng phần.
+- **Thi thử dạng JLPT (N5–N2)**: 20 đề đầy đủ, 24 đề mini, 16 đề dạng NAT-TEST. Có bấm giờ, chấm trên thang 180 điểm kèm điểm liệt từng phần.
 - **6 mini-game**: tính XP và xếp hạng đai để giữ thói quen học.
 - **Cho gia sư (miễn phí)**:
   - Chia sẻ lộ trình kèm bài tự soạn bằng mã ngắn 8 ký tự hoặc link.
@@ -84,7 +84,7 @@
 | Nhóm | Công nghệ |
 | :--- | :--- |
 | Frontend | React 19, TypeScript 6, Vite 8, Tailwind CSS v4, Redux Toolkit (6 slice), React Router v7 (HashRouter, 29 trang tải lười), `ts-fsrs` |
-| Backend | Supabase (PostgreSQL 19 bảng, 21 hàm SQL/RPC, RLS, Auth: email / Google, 2 Deno Edge Function: `send-study-reminders`, `delete-account`) |
+| Backend | Supabase (PostgreSQL 20 bảng, 23 hàm SQL/RPC, RLS, Auth: email / Google, 2 Deno Edge Function: `send-study-reminders`, `delete-account`) |
 | API trình duyệt | IndexedDB (kho thẻ SRS), hanzi-writer (viết nét), Web Speech API (đọc), Intl.Segmenter (tách từ), Service Worker (cache offline và Web Push) |
 | Kiểm thử | Vitest, PGlite, Playwright, Lighthouse CI |
 | CI/CD | GitHub Actions → GitHub Pages |
@@ -94,7 +94,7 @@
 ```mermaid
 flowchart LR
     Client["React SPA + Offline PWA<br/>(GitHub Pages)"] -->|"Email / Google OAuth"| Auth["Supabase Auth"]
-    Client -->|"REST + JWT (RLS)"| DB["PostgreSQL<br/>19 bảng"]
+    Client -->|"REST + JWT (RLS)"| DB["PostgreSQL<br/>20 bảng"]
     Client -->|"RPC: đồng bộ SRS, mã chia sẻ, tiến độ học viên, ghi lỗi"| DB
     Client -->|"Tự xóa tài khoản (gõ XÓA)"| DelEdge["Edge Function<br/>delete-account"]
     DelEdge -->|"Xóa sạch dữ liệu liên quan"| Auth
@@ -106,8 +106,8 @@ flowchart LR
 
 | Loại | Công cụ | Nội dung |
 | :--- | :--- | :--- |
-| Unit | Vitest | Lịch FSRS (1.000 chuỗi có seed), hàng đợi ôn ngày, tính ngược ngày thi, chuỗi học linh hoạt, gộp đa thiết bị, chấm JLPT 180, sinh bài ngữ pháp, mã chia sẻ, file Excel, helper lộ trình (30 tệp) |
-| CSDL | Vitest + PGlite | Quyền RLS & RPC, đồng bộ SRS theo lô, lọc PII/rate-limit `client_errors`, xóa sạch tài khoản & bảo vệ `SUPER_ADMIN` cuối cùng, ngày học 4:00 khớp SQL trên 4 múi giờ (9 tệp) |
+| Unit | Vitest | Lịch FSRS (1.000 chuỗi có seed), hàng đợi ôn ngày, tính ngược ngày thi, chuỗi học linh hoạt, bảng học đều gia sư, gộp đa thiết bị, chấm JLPT 180, sinh bài ngữ pháp, mã chia sẻ, file Excel, helper lộ trình (31 tệp) |
+| CSDL | Vitest + PGlite | Quyền RLS & RPC, đồng bộ SRS theo lô, nhắc học từ gia sư (1 lần/ngày, tắt nhận nhắc), lọc PII/rate-limit `client_errors`, xóa sạch tài khoản & bảo vệ `SUPER_ADMIN` cuối cùng, ngày học 4:00 khớp SQL trên 4 múi giờ (10 tệp) |
 | E2E | Playwright | 10 kịch bản dùng thử, ôn tập, offline, ngày thi và lộ trình trên máy tính & điện thoại (20 lượt), cộng luồng gia sư ↔ học viên 2 trình duyệt với Supabase giả lập |
 | CI | GitHub Actions | Push lên `develop` và PR vào `main`: lint, kiểm tra kiểu, toàn bộ Vitest, toàn bộ Playwright và Lighthouse CI. Push lên `main`: chạy test rồi mới deploy |
 
@@ -115,7 +115,7 @@ flowchart LR
 cd client
 npm run lint        # oxlint (0 lỗi)
 npx tsc -b          # kiểm tra kiểu, gồm cả test
-npm test            # Vitest: unit + CSDL (39 tệp, 645 test xanh)
+npm test            # Vitest: unit + CSDL (41 tệp, 663 test xanh)
 npm run test:e2e    # Playwright (lần đầu: npx playwright install chromium)
 npx playwright test -c playwright.tutor.config.ts  # E2E gia sư ↔ học viên 2 trình duyệt
 ```
@@ -144,14 +144,13 @@ npm run dev   # http://localhost:5173/QuizApp_Japan/
 
 - Không cấu hình Supabase vẫn học được ở chế độ dùng thử.
 - Muốn đăng nhập và đồng bộ: chép `client/.env.example` thành `client/.env`, điền `VITE_SUPABASE_URL` và `VITE_SUPABASE_ANON_KEY`. Chỉ dùng khóa public; không đưa `SUPABASE_SERVICE_ROLE_KEY` hay `VAPID_PRIVATE_KEY` vào frontend.
-- Dự án Supabase mới: chạy `supabase/schema.sql` rồi các file bổ sung trong `supabase/migrations_manual/` (`add_community_counters.sql`, `add_srs_tables.sql`, `add_smart_reminder_columns.sql`, `add_client_errors.sql`), và deploy 2 Edge Function (`send-study-reminders`, `delete-account`).
+- Dự án Supabase mới: chạy `supabase/schema.sql` rồi các file bổ sung trong `supabase/migrations_manual/` (`add_community_counters.sql`, `add_srs_tables.sql`, `add_smart_reminder_columns.sql`, `add_client_errors.sql`, `add_tutor_nudges.sql`), và deploy 2 Edge Function (`send-study-reminders`, `delete-account`).
 - Deploy: `.github/workflows/deploy.yml` cần các secret `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_VAPID_PUBLIC_KEY`. Nhắc học định kỳ cần một dịch vụ cron ngoài gọi Edge Function `send-study-reminders` kèm header `x-cron-secret` (bắt buộc).
 
 ## Hạn chế và việc tiếp theo
 
 - Nội dung N2, N1 mới có khung.
 - Nghe hiểu dùng Web Speech API nên giọng đọc phụ thuộc thiết bị.
-- Bảng "học đều" và nút nhắc học viên cho gia sư (FR-75, FR-76) đang chờ kết quả phỏng vấn gia sư thực tế để quyết định triển khai.
 
 ## Giấy phép
 

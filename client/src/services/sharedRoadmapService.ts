@@ -110,3 +110,63 @@ export async function stopSharingRoadmap(code: string): Promise<boolean> {
     return false;
   }
 }
+
+export type NudgeResult = 'sent' | 'already' | 'disabled' | 'not-member' | 'error';
+
+/** The author of the code reminds one learner to study today (FR-76): at most once a study day. */
+export async function sendTutorNudge(code: string, learnerId: string): Promise<NudgeResult> {
+  if (!supabase) return 'error';
+  try {
+    const { data, error } = await supabase
+      .rpc('send_tutor_nudge', { p_code: code, p_user_id: learnerId })
+      .abortSignal(timeoutSignal());
+    if (error) {
+      if (error.message.includes('already nudged today')) return 'already';
+      if (error.message.includes('nudges disabled')) return 'disabled';
+      if (error.message.includes('not a member')) return 'not-member';
+      return 'error';
+    }
+    return data === true ? 'sent' : 'error';
+  } catch {
+    return 'error';
+  }
+}
+
+/** The learner allows or blocks reminders from the author of this code. */
+export async function setTutorNudgesAllowed(code: string, allow: boolean): Promise<boolean> {
+  if (!supabase) return false;
+  try {
+    const { data, error } = await supabase
+      .rpc('set_tutor_nudges', { p_code: code, p_allow: allow })
+      .abortSignal(timeoutSignal());
+    return !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
+export interface TutorNudge {
+  code: string;
+  createdAt: string;
+}
+
+/** Reminders this learner received since `since`, newest first. Empty when offline or not set up. */
+export async function fetchRecentTutorNudges(learnerId: string, since: Date): Promise<TutorNudge[]> {
+  if (!supabase) return [];
+  try {
+    const { data, error } = await supabase
+      .from('tutor_nudges')
+      .select('code, created_at')
+      .eq('learner_id', learnerId)
+      .gte('created_at', since.toISOString())
+      .order('created_at', { ascending: false })
+      .limit(20)
+      .abortSignal(timeoutSignal());
+    if (error || !Array.isArray(data)) return [];
+    return data
+      .filter((row) => isShortShareCode(row.code) && typeof row.created_at === 'string')
+      .map((row) => ({ code: row.code as string, createdAt: row.created_at as string }));
+  } catch {
+    return [];
+  }
+}

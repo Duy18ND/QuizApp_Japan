@@ -60,9 +60,19 @@ import { SKZ_LISTENING_N3 } from './skzListening';
 import { LISTENING_N5_EXTRA } from './listeningPackN5Extra';
 import { LESSON_LISTENING_N4 } from './listeningPackN4Lessons';
 import { LISTENING_N3_SHINKANZEN } from './listeningPackN3Shinkanzen';
+import {
+  N2_GRAMMAR_MCQS,
+  N2_KANJI_MCQS,
+  N2_LISTENING_ITEMS,
+  N2_READING_PASSAGES,
+  N2_STAR_ITEMS,
+  N2_VOCAB_MCQS,
+} from './n2';
 
-export type JLPTLevelFilter = 'ALL' | 'N5' | 'N4' | 'N3';
-export type JLPTExamLevel = 'N5' | 'N4' | 'N3';
+export type JLPTLevelFilter = 'ALL' | JLPTExamLevel;
+export type JLPTExamLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
+/** Cấp có nội dung luyện đề (N1 đang soạn, chưa hiện ở bộ lọc). */
+export const JLPT_LEVELS_WITH_CONTENT = ['N5', 'N4', 'N3', 'N2'] as const;
 
 export type JLPTModuleId =
   | 'kanji'
@@ -2122,24 +2132,28 @@ const ALL_KANJI_MCQS: JLPTMcqItem[] = [
   ...CURATED_KANJI_QUESTIONS,
   ...PACK_KANJI_MCQS,
   ...buildDatasetKanjiMcqs(),
+  ...N2_KANJI_MCQS,
 ];
 const ALL_VOCAB_MCQS: JLPTMcqItem[] = [
   ...MINNA_N5_VOCAB_MCQS,
   ...CURATED_VOCAB_QUESTIONS,
   ...PACK_VOCAB_MCQS,
   ...buildDatasetVocabMcqs(),
+  ...N2_VOCAB_MCQS,
 ];
 const ALL_GRAMMAR_MCQS: JLPTMcqItem[] = [
   ...MINNA_N5_GRAMMAR_MCQS,
   ...CURATED_GRAMMAR_QUESTIONS,
   ...PACK_GRAMMAR_MCQS,
   ...buildBankGrammarMcqs(),
+  ...N2_GRAMMAR_MCQS,
 ];
 const ALL_STAR_ITEMS: JLPTStarItem[] = [
   ...MINNA_N5_STAR_ITEMS,
   ...CURATED_STAR_QUESTIONS,
   ...PACK_STAR_ITEMS,
   ...buildBankStarItems(),
+  ...N2_STAR_ITEMS,
 ];
 const ALL_READING_PASSAGES: JLPTReadingPassage[] = [
   ...MINNA_N5_READING_PASSAGES,
@@ -2155,6 +2169,7 @@ const ALL_READING_PASSAGES: JLPTReadingPassage[] = [
   ...SKZ_READING_N3_A,
   ...SKZ_READING_N3_B,
   ...SKZ_READING_N3,
+  ...N2_READING_PASSAGES,
 ];
 const RAW_LISTENING_ITEMS: JLPTListeningItem[] = [
   ...MINNA_N5_LISTENING_ITEMS,
@@ -2169,6 +2184,7 @@ const RAW_LISTENING_ITEMS: JLPTListeningItem[] = [
   ...LESSON_LISTENING_N4,
   ...LISTENING_N3_SHINKANZEN,
   ...SKZ_LISTENING_N3,
+  ...N2_LISTENING_ITEMS,
 ];
 // Listening is browsed by topic, so lesson numbers are dropped from the visible labels
 const ALL_LISTENING_ITEMS: JLPTListeningItem[] = RAW_LISTENING_ITEMS.map((item) => ({

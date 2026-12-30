@@ -1482,7 +1482,8 @@ export function generateStageMap(options: {
 
   const useMinna60Curriculum =
     level === 'N5' && book.id === 'minna-n5' && totalStages === 60;
-  const jlptLevel = level === 'N5' || level === 'N4' || level === 'N3' ? level : 'N3';
+  // N1 chưa có đề luyện: dùng tạm đề N2 (gần nhất)
+  const jlptLevel = level === 'N1' ? 'N2' : level;
   const paceWorkload = getPaceWorkload(dailyMinutesTarget);
 
   const buildLessonPaths = (lessonIdx: number) => {

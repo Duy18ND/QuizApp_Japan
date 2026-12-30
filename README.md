@@ -1,4 +1,4 @@
-# Nihongo 問 — ベトナム語話者向け JLPT（N5〜N3）学習Webアプリ
+# Nihongo 問 — ベトナム語話者向け JLPT（N5〜N2）学習Webアプリ
 
 [![CI](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Duy18ND/QuizApp_Japan/actions/workflows/ci.yml)
 
@@ -30,7 +30,7 @@
 | :--- | :--- |
 | 開発形態 | 個人開発（2026年9月〜12月、約170コミット） |
 | 担当 | 企画、要件定義（SRS）、画面設計、フロントエンド、DB設計、テスト、デプロイ、運用 |
-| 対象ユーザー | ベトナム語話者の日本語学習者（N5〜N3）と、その講師 |
+| 対象ユーザー | ベトナム語話者の日本語学習者（N5〜N2）と、その講師 |
 | 構成 | React SPA（GitHub Pages）＋ Supabase（PostgreSQL・認証・Edge Function） |
 
 ## 主な機能
@@ -38,7 +38,7 @@
 - **間隔反復（SRS/FSRS）復習とオフライン学習**: `ts-fsrs` を用いた復習画面 `/review`（単語・漢字・文法、キーボード操作対応）、現地時間4:00切り替えの学習日、週1日休んでも切れない柔軟な連続学習日数、日曜日の週次ふりかえりカード。Service Worker でオフライン復習に対応し、復帰時に復習ログをクラウドへ自動同期します。
 - **学習ロードマップ**: 1日の学習時間（10〜120分、45分以上は複数の短いセッションに自動分割）と試験日からの逆算計画に合わせて、語彙・漢字・文法・クイズの量を自動で調整します。ステージ制で、クリアすると次のステージに進めます。
 - **分野別の練習**: 語彙（フラッシュカード、クイズ）、文法（ルールベースの問題自動生成、間違えた問題の復習）、漢字（書き順練習3モード）、読解・聴解（Web Speech APIで読み上げ）。
-- **JLPT形式の模擬試験（N5〜N3）**: 本試験形式18回、ミニテスト18回、NAT-TEST形式12回。制限時間つきで、180点満点の合否判定（基準点を含む）を行います。
+- **JLPT形式の模擬試験（N5〜N2）**: 本試験形式20回、ミニテスト24回、NAT-TEST形式16回。制限時間つきで、180点満点の合否判定（基準点を含む）を行います。
 - **ミニゲーム6種類**: XPと帯のランクで、学習の継続を促します。
 - **講師向け機能（無料）**:
   - 自作のロードマップと問題を、8文字の短いコードかリンクで共有できます。
@@ -86,7 +86,7 @@
 | 分類 | 技術 |
 | :--- | :--- |
 | フロントエンド | React 19、TypeScript 6、Vite 8、Tailwind CSS v4、Redux Toolkit（6 slice）、React Router v7（HashRouter、29画面を遅延読み込み）、`ts-fsrs` |
-| バックエンド | Supabase（PostgreSQL 19テーブル・21関数、RLS、RPC、Auth：メール／Google、Deno Edge Function 2本：`send-study-reminders` / `delete-account`） |
+| バックエンド | Supabase（PostgreSQL 20テーブル・23関数、RLS、RPC、Auth：メール／Google、Deno Edge Function 2本：`send-study-reminders` / `delete-account`） |
 | ブラウザAPI | IndexedDB（SRSカード保管）、hanzi-writer（書き順）、Web Speech API（読み上げ）、Intl.Segmenter（単語分割）、Service Worker（オフラインキャッシュ・Web Push） |
 | テスト | Vitest、PGlite、Playwright、Lighthouse CI |
 | CI/CD | GitHub Actions → GitHub Pages |
@@ -96,7 +96,7 @@
 ```mermaid
 flowchart LR
     Client["React SPA + Offline PWA<br/>(GitHub Pages)"] -->|"メール / Google OAuth"| Auth["Supabase Auth"]
-    Client -->|"REST + JWT（RLSで制御）"| DB["PostgreSQL<br/>19テーブル"]
+    Client -->|"REST + JWT（RLSで制御）"| DB["PostgreSQL<br/>20テーブル"]
     Client -->|"RPC：SRS同期・共有コード・学習レポート・エラー記録"| DB
     Client -->|"確認語句付き自己削除"| DelEdge["Edge Function<br/>delete-account"]
     DelEdge -->|"全関連データ削除"| Auth
@@ -108,8 +108,8 @@ flowchart LR
 
 | 種類 | ツール | 内容 |
 | :--- | :--- | :--- |
-| ユニットテスト | Vitest | FSRS（シード付き1,000系列）、日次キュー、試験日逆算、柔軟な連続学習、端末マージ、JLPT180点採点、文法問題生成、共有コード、Excel出力、ロードマップ補助（30ファイル） |
-| DBテスト | Vitest + PGlite | RLS・RPC権限、SRSバッチ同期、クライアントエラーのPII除去・レート制限、アカウント完全削除と最後の `SUPER_ADMIN` 保護、4タイムゾーンの4:00学習日一致（9ファイル） |
+| ユニットテスト | Vitest | FSRS（シード付き1,000系列）、日次キュー、試験日逆算、柔軟な連続学習、学習継続集計、端末マージ、JLPT180点採点、文法問題生成、共有コード、Excel出力、ロードマップ補助（31ファイル） |
+| DBテスト | Vitest + PGlite | RLS・RPC権限、SRSバッチ同期、講師リマインド制御（1日1回・オプトアウト）、クライアントエラーのPII除去・レート制限、アカウント完全削除と最後の `SUPER_ADMIN` 保護、4タイムゾーンの4:00学習日一致（10ファイル） |
 | E2Eテスト | Playwright | お試し・復習・オフライン・試験日計画・ロードマップの10シナリオ × PC/モバイル（20実行）、さらにSupabaseモックを用いた講師↔生徒2ブラウザ連携テスト |
 | CI | GitHub Actions | `develop` へのpushと `main` へのPRで、Lint・型チェック・全Vitest・全Playwright・Lighthouse CIを実行。`main` へのpushでは、テストのあとにデプロイ |
 
@@ -117,7 +117,7 @@ flowchart LR
 cd client
 npm run lint        # oxlint（0件）
 npx tsc -b          # 型チェック（テストコードを含む）
-npm test            # Vitest：ユニット + DB（39ファイル、645件成功）
+npm test            # Vitest：ユニット + DB（41ファイル、663件成功）
 npm run test:e2e    # Playwright（初回のみ npx playwright install chromium）
 npx playwright test -c playwright.tutor.config.ts  # 講師↔生徒 2ブラウザE2E
 ```
@@ -146,13 +146,12 @@ npm run dev   # http://localhost:5173/QuizApp_Japan/
 
 - Supabaseを設定しなくても、お試しモードで学習機能を使えます。
 - ログインと同期を使う場合は、`client/.env.example` をコピーして `client/.env` を作り、`VITE_SUPABASE_URL` と `VITE_SUPABASE_ANON_KEY` を設定します。
-- 新しいSupabaseプロジェクトでは `supabase/schema.sql` のあとに `supabase/migrations_manual/` 内の追加マイグレーション（`add_community_counters.sql`、`add_srs_tables.sql`、`add_smart_reminder_columns.sql`、`add_client_errors.sql`）を適用し、Edge Function（`send-study-reminders`、`delete-account`）をデプロイします。
+- 新しいSupabaseプロジェクトでは `supabase/schema.sql` のあとに `supabase/migrations_manual/` 内の追加マイグレーション（`add_community_counters.sql`、`add_srs_tables.sql`、`add_smart_reminder_columns.sql`、`add_client_errors.sql`、`add_tutor_nudges.sql`）を適用し、Edge Function（`send-study-reminders`、`delete-account`）をデプロイします。
 
 ## 今後の課題
 
 - N2・N1の教材は、まだ骨組みだけです。
 - 聴解の音声はWeb Speech APIを使っているため、端末によって声が変わります。
-- 講師向けの学習継続テーブルおよびリマインド送信機能（FR-75・FR-76）は、講師ヒアリングの結果を見て着手可否を判断します。
 
 ## ライセンス
 

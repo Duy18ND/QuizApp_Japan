@@ -4,9 +4,10 @@ import { N3_EXTRA_TEXTBOOK_UNITS } from './n3/extraTextbooksN3';
 import { N4_ALL_TEXTBOOK_UNITS } from './n4/allTextbooksN4';
 import { n5AllUnitsMap } from './n5/minnaAllUnits';
 import { buildUnitDefVocab, N5_EXTRA_TEXTBOOK_UNITS } from './n5/extraTextbooksN5';
+import { N2_VOCAB_UNITS } from './n2/n2VocabUnits';
 
 const buildUnitsMap = (
-  level: 'N5' | 'N4' | 'N3',
+  level: 'N5' | 'N4' | 'N3' | 'N2',
   defs: typeof N5_EXTRA_TEXTBOOK_UNITS,
 ): Record<string, VocabularyItem[]> =>
   Object.fromEntries(
@@ -27,6 +28,7 @@ const allUnitsByLevel: Record<string, Record<string, VocabularyItem[]>> = {
     // Mimi kara N3: laid out after the book (see n3/mimiBook)
     ...Object.fromEntries(Object.entries(MIMI_N3_UNITS).map(([u, words]) => [u, words])),
   },
+  n2: buildUnitsMap('N2', N2_VOCAB_UNITS),
 };
 
 /** Unit numbers of the one course shown per level (other courses stay in the repo, hidden). */

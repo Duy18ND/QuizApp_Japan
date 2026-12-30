@@ -1,6 +1,7 @@
 /**
  * Chấm điểm đề JLPT theo thang 180.
- * N3: ba phần 60 điểm (Kiến thức ngôn ngữ, Đọc, Nghe). N5/N4: Ngôn ngữ + Đọc gộp 120, Nghe 60.
+ * N3/N2/N1: ba phần 60 điểm (Kiến thức ngôn ngữ, Đọc, Nghe). N5/N4: Ngôn ngữ + Đọc gộp 120, Nghe 60.
+ * Điểm đậu: N5 80 · N4 90 · N3 95 · N2 90 · N1 100. Mỗi phần phải ≥ 19 (N5/N4: Ngôn ngữ + Đọc ≥ 38).
  */
 
 export interface SectionScore {
@@ -26,6 +27,8 @@ export interface JlptScoreInput {
   accuracyPct: number;
 }
 
+const DEFAULT_PASS_SCORE: Record<string, number> = { N5: 80, N4: 90, N3: 95, N2: 90, N1: 100 };
+
 export function scoreJlpt({ s1, s2, s3, s4, level, passScore, isFull4Sections, accuracyPct }: JlptScoreInput) {
   const langTotal = Math.max(1, s1.total + s2.total);
   const langCorrect = s1.correct + s2.correct;
@@ -38,12 +41,13 @@ export function scoreJlpt({ s1, s2, s3, s4, level, passScore, isFull4Sections, a
   const combinedLangReadCorrect = s1.correct + s2.correct + s3.correct;
   const combinedLangReadScore = Math.round((combinedLangReadCorrect / combinedLangReadTotal) * 120);
 
-  const isN3Format = level === 'N3';
+  // Tên giữ nguyên cho giao diện cũ: true = thể thức 3 phần (N3, N2, N1)
+  const isN3Format = level === 'N3' || level === 'N2' || level === 'N1';
   const total180 = isN3Format
     ? langScore + readScore + listenScore
     : combinedLangReadScore + listenScore;
 
-  const passThreshold = passScore ?? (level === 'N5' ? 80 : level === 'N4' ? 90 : 95);
+  const passThreshold = passScore ?? DEFAULT_PASS_SCORE[level] ?? 95;
 
   const langCutoffOk = !isN3Format || langScore >= 19;
   const readCutoffOk = !isN3Format || readScore >= 19;

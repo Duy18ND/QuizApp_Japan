@@ -46,7 +46,7 @@ export const STUDY_LEVEL_OPTIONS: StudyLevelMeta[] = [
     level: 'N1',
     title: 'Cao cấp',
     japaneseLabel: '上級',
-    summary: 'Tiếng Nhật chuyên sâu, bài luận học thuật và ~2.000 Kanji toàn diện.',
+    summary: 'Đang cập nhật nội dung: hiện mới có một số Kanji, từ vựng, ngữ pháp và đề luyện N1 sẽ bổ sung dần.',
   },
 ];
 

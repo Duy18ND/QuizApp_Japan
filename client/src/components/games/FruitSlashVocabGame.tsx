@@ -531,10 +531,10 @@ export const FruitSlashVocabGame: React.FC<FruitSlashVocabGameProps> = ({
             const mainText = orb.word.word;
             const subText = orb.word.word !== orb.word.reading ? orb.word.reading : '';
             const mainFont = mainText.length >= 6 ? 15 : mainText.length >= 4 ? 18 : 22;
-            ctx.font = `bold ${mainFont}px "Noto Sans JP", sans-serif`;
+            ctx.font = `bold ${mainFont}px "Noto Sans JP Variable", "Noto Sans JP", sans-serif`;
             ctx.fillText(mainText, 0, subText ? -8 : 0, orb.radius * 1.72);
             if (subText) {
-              ctx.font = '600 12px "Noto Sans JP", sans-serif';
+              ctx.font = '600 12px "Noto Sans JP Variable", "Noto Sans JP", sans-serif';
               ctx.fillStyle = 'rgba(255,255,255,0.88)';
               ctx.fillText(subText, 0, 15, orb.radius * 1.72);
             }

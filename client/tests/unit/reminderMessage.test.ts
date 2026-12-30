@@ -7,9 +7,11 @@ import {
   buildReminderMessage,
   isValidTimezone,
   pickTimezone,
+  selectNudgesToPush,
   shouldSendEvening,
   shouldSendNow,
   studyDayOf,
+  type PendingTutorNudge,
   type ShouldSendEveningInput,
   type ShouldSendInput,
 } from '../../../supabase/functions/send-study-reminders/message.ts';
@@ -207,5 +209,64 @@ describe('pickTimezone', () => {
     expect(pickTimezone(true, '', 'Asia/Seoul')).toBe('Asia/Seoul');
     expect(pickTimezone(false, 'Asia/Tokyo', '')).toBe('Asia/Tokyo');
     expect(pickTimezone(undefined, undefined, undefined)).toBe('Asia/Ho_Chi_Minh');
+  });
+});
+
+describe('selectNudgesToPush', () => {
+  const MAX_AGE_MS = 12 * 60 * 60 * 1000;
+  const nowMs = Date.parse('2026-12-17T12:00:00.000Z');
+  const makeNudge = (overrides: Partial<PendingTutorNudge> = {}): PendingTutorNudge => ({
+    id: 1,
+    learner_id: 'learner-1',
+    code: 'K7QM3XPA',
+    study_day: '2026-12-17',
+    created_at: '2026-12-17T11:50:00.000Z',
+    ...overrides,
+  });
+
+  it('gửi tối đa 1 thông báo mỗi học viên khi có nhiều gia sư nhắc cùng lượt', () => {
+    const allowed = new Set(['K7QM3XPA:learner-1', 'N8RV4YWB:learner-1', 'K7QM3XPA:learner-2']);
+    const picked = selectNudgesToPush(
+      [
+        makeNudge({ id: 1, code: 'K7QM3XPA', learner_id: 'learner-1' }),
+        makeNudge({ id: 2, code: 'N8RV4YWB', learner_id: 'learner-1' }),
+        makeNudge({ id: 3, code: 'K7QM3XPA', learner_id: 'learner-2' }),
+      ],
+      allowed,
+      nowMs,
+      MAX_AGE_MS,
+    );
+    expect([...picked.keys()]).toEqual(['learner-1', 'learner-2']);
+    expect(picked.get('learner-1')?.id).toBe(1);
+  });
+
+  it('bỏ nhắc của học viên đã tắt nhận nhắc sau khi gia sư bấm', () => {
+    const allowed = new Set(['N8RV4YWB:learner-1']);
+    const picked = selectNudgesToPush(
+      [
+        makeNudge({ id: 1, code: 'K7QM3XPA', learner_id: 'learner-1' }),
+        makeNudge({ id: 2, code: 'N8RV4YWB', learner_id: 'learner-1' }),
+      ],
+      allowed,
+      nowMs,
+      MAX_AGE_MS,
+    );
+    expect(picked.size).toBe(1);
+    expect(picked.get('learner-1')?.id).toBe(2);
+  });
+
+  it('bỏ nhắc quá hạn 12 giờ hoặc có created_at không hợp lệ', () => {
+    const allowed = new Set(['K7QM3XPA:learner-1', 'K7QM3XPA:learner-2', 'K7QM3XPA:learner-3']);
+    const picked = selectNudgesToPush(
+      [
+        makeNudge({ id: 1, learner_id: 'learner-1', created_at: '2026-12-16T23:59:59.000Z' }),
+        makeNudge({ id: 2, learner_id: 'learner-2', created_at: 'not-a-date' }),
+        makeNudge({ id: 3, learner_id: 'learner-3', created_at: '2026-12-17T00:00:00.000Z' }),
+      ],
+      allowed,
+      nowMs,
+      MAX_AGE_MS,
+    );
+    expect([...picked.keys()]).toEqual(['learner-3']);
   });
 });

@@ -6,6 +6,7 @@ import { clearAttemptMistakeGroup } from '../../services/attemptMistakeService';
 import { recordQuizAttempt } from '../../services/quizHistoryService';
 import { Badge, Button, Card, EmptyState, Select, Switch } from '../ui';
 import type { JLPTModuleMeta, JLPTReadingPassage } from '../../data/jlpt/jlptDataset';
+import { readingAnswerKey } from '../../utils/jlptReadingKey';
 import {
   buildPassageInteractiveParagraphs,
   registerPassageSentences,
@@ -86,21 +87,22 @@ export const JlptReadingView: React.FC<JlptReadingViewProps> = ({
       if (!currentPassage) return;
       const q = currentPassage.questions[qIndex];
       if (!q) return;
+      const key = readingAnswerKey(currentPassage.id, q.id);
 
       if (isControlled) {
         if (revealAll) return;
-        onControlledAnswer(q.id, optIdx);
+        onControlledAnswer(key, optIdx);
         return;
       }
 
-      if (localAnswers[q.id] !== undefined) return;
-      const nextAnswers = { ...localAnswers, [q.id]: optIdx };
+      if (localAnswers[key] !== undefined) return;
+      const nextAnswers = { ...localAnswers, [key]: optIdx };
       setLocalAnswers(nextAnswers);
 
       if (optIdx !== q.correctIndex) {
         onRecordMistake({
           grammarId: moduleMeta.mistakeGrammarId,
-          questionId: q.id,
+          questionId: key,
           userAnswer: q.options[optIdx],
           correctAnswer: q.options[q.correctIndex],
           errorType: moduleMeta.errorType,
@@ -113,7 +115,8 @@ export const JlptReadingView: React.FC<JlptReadingViewProps> = ({
         });
       }
 
-      const allAnswered = currentPassage.questions.every((item) => nextAnswers[item.id] !== undefined);
+      const keyOf = (item: { id: string }) => readingAnswerKey(currentPassage.id, item.id);
+      const allAnswered = currentPassage.questions.every((item) => nextAnswers[keyOf(item)] !== undefined);
       if (allAnswered && !recordedPassagesRef.current.has(currentPassage.id)) {
         recordedPassagesRef.current.add(currentPassage.id);
         markJlptItemDone(user?.id, 'reading', currentPassage.id);
@@ -122,16 +125,16 @@ export const JlptReadingView: React.FC<JlptReadingViewProps> = ({
             ? Math.max(1, Math.round((Date.now() - passageStartRef.current) / 1000))
             : 0;
         const scoreCount = currentPassage.questions.filter(
-          (item) => nextAnswers[item.id] === item.correctIndex,
+          (item) => nextAnswers[keyOf(item)] === item.correctIndex,
         ).length;
         const passageMistakes = currentPassage.questions
           .map((item, idx) => {
-            const picked = nextAnswers[item.id];
+            const picked = nextAnswers[keyOf(item)];
             if (picked === undefined) return null;
             return {
               id: `${moduleMeta.mistakeGrammarId}_${item.id}_${idx}`,
               grammarId: moduleMeta.mistakeGrammarId,
-              questionId: item.id,
+              questionId: keyOf(item),
               prompt: `[${currentPassage.title}] ${item.prompt}`,
               userAnswer: item.options[picked],
               isCorrect: picked === item.correctIndex,
@@ -185,7 +188,7 @@ export const JlptReadingView: React.FC<JlptReadingViewProps> = ({
     setLocalAnswers((prev) => {
       const next = { ...prev };
       currentPassage.questions.forEach((q) => {
-        delete next[q.id];
+        delete next[readingAnswerKey(currentPassage.id, q.id)];
       });
       return next;
     });
@@ -205,8 +208,9 @@ export const JlptReadingView: React.FC<JlptReadingViewProps> = ({
   const passage = currentPassage;
   const answers = isControlled ? controlledAnswers : localAnswers;
 
-  const answeredCount = passage.questions.filter((q) => answers[q.id] !== undefined).length;
-  const correctCount = passage.questions.filter((q) => answers[q.id] === q.correctIndex).length;
+  const answerOf = (q: { id: string }) => answers[readingAnswerKey(passage.id, q.id)];
+  const answeredCount = passage.questions.filter((q) => answerOf(q) !== undefined).length;
+  const correctCount = passage.questions.filter((q) => answerOf(q) === q.correctIndex).length;
 
   return (
     <div className="space-y-4">
@@ -236,7 +240,7 @@ export const JlptReadingView: React.FC<JlptReadingViewProps> = ({
           >
             {passages.map((p, idx) => {
               const done =
-                p.questions.every((q) => answers[q.id] !== undefined) ||
+                p.questions.every((q) => answers[readingAnswerKey(p.id, q.id)] !== undefined) ||
                 (!isControlled && doneIds.reading.includes(p.id));
               return (
                 <option key={p.id} value={idx}>
@@ -454,7 +458,7 @@ export const JlptReadingView: React.FC<JlptReadingViewProps> = ({
           )}
 
           {passage.questions.map((q, qIdx) => {
-            const selected = answers[q.id] ?? null;
+            const selected = answerOf(q) ?? null;
             const reveal = isControlled ? revealAll : selected !== null;
             const locked = isControlled ? revealAll : selected !== null;
 

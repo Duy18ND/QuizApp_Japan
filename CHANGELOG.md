@@ -1,5 +1,29 @@
 # 変更履歴
 
+## [Unreleased]
+
+## [2.1.0] - 2026-12-30
+
+JLPT N2の学習コンテンツ（第1弾）と模擬試験、講師向けの学習継続テーブルと学習リマインドを追加し、フォント・画像の軽量化と未使用コードの削除、活用エンジンとJLPT読解の不具合修正を行いました。
+
+### 追加
+- 講師向け「学習継続テーブル」（`TutorRegularityTable`・`regularity.ts`）：生徒ごとの直近7日／14日の学習日数、最終学習日、7日間の学習分数、完了率を表示し、「3日以上未学習」フィルタと並び替えに対応。共有レポートに直近30日分の `studyDays`（64KB制限内）を追加（T68、FR-75）
+- 講師からの学習リマインド送信機能（`tutor_nudges` テーブル・`add_tutor_nudges.sql`・`TutorNudgeButton`・`TutorNudgeBanner`）：講師が「Nhắc」を押すと生徒のホーム画面に当日バナーを表示し、`send-study-reminders`（v11）経由でWeb Pushを送信。生徒のタイムゾーン基準（4:00切り替え）で1日1回まで、生徒側から「Nhắc từ gia sư」のオン／オフ切り替え可能。PGlite DBテスト（`tutorNudges.test.ts`・`deleteAccount.test.ts`）と講師↔生徒2ブラウザE2Eで検証（T69、FR-76）
+- 設定画面に「Ôn tập mỗi ngày」カード（`SrsSettingsCard`）を追加：1日の新規カード数（10/20/30）と復習上限（50/100/150）を選択可能
+
+- JLPT N2（第1弾、アプリ独自の問題）：N2語彙200語（8課）、N2文法42項目（6課）、N2漢字38字追加（計61字）、JLPT N2練習問題（漢字・語彙・文法の選択問題60問、並べ替え★8問、読解7本15問、聴解12問）、N2模試2回分（60分・合格90/180）とN2ミニ模試・本番形式。N2/N1の採点はN3と同じ3区分×60点（基準点19点、合格点N2=90・N1=100）。N1は「更新中」表示（`jlptN2Pack.test.ts`）
+
+### 変更
+- 日本語フォントを `@fontsource/noto-sans-jp` の静的4ウェイト（400/500/600/700）から可変フォント `@fontsource-variable/noto-sans-jp` 1セットに置き換え（複数ウェイトを使う画面のフォント転送量を約半分に、デプロイ時のフォント総量は約16MB→5.5MB）
+- PDF用フォント `MPLUS1p-Regular.ttf`（1.7MB）が `public/` と `assets/` に二重出力されていたのを `src/assets/fonts/` の1つに統一
+- OGP画像 `bK.jpg` を 2752×1536・877KB から 1200×630・122KB に縮小し、`og:image:width/height` を追加
+- 未使用コードを削除：`grammarConfig.ts`、`studyRoadmaps.ts`、`whatsNewReleases.ts`、旧ロードマップ作成モーダル `CustomRoadmapBuilderModal`・`CommunityRoadmapGalleryModal`（旧リンク `?create=1` は新しい作成ウィザードを開く）、ルート `package.json` の `git:push` スクリプト
+
+### 修正
+- 活用エンジン（`conjugator.ts`）が漢字表記の `行く`・`来る` と複合動詞（`持って来る`・`もっていく`）を正しく活用できなかった問題（`行く` が `行いて` になる、`来る` が活用されずそのまま返る）。期待失敗だった2テストを通常テストに置き換え
+- JLPT読解で設問ID（`q1`、`q2`…）が読解文の間で重複していたため、模試で別の読解文の回答が上書きされる・別の文の同じ番号の設問が回答済みと表示される・誤答から作った復習カードが別の設問を開く問題。回答・誤答・復習カードのキーを `<読解文ID>_<設問ID>` に統一（`jlptReadingKey.ts`、`jlptIds.test.ts`）
+- JLPT問題の級をN5/N4/N3以外はすべてN3に変換していたため、N2の問題に「N3」バッジが表示される問題（`curriculumStore.ts`）と、N2ロードマップのJLPTリンクがN3を開く問題（`stageRoadmapService.ts`）
+
 ## [2.0.0] - 2026-12-17
 
 試験日からの逆算計画、長時間学習モード、週次ふりかえり、アカウント完全削除を追加し、ロードマップ画面の大幅な分割と講師フローの自動E2Eテストを完了しました。

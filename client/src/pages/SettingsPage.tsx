@@ -9,6 +9,7 @@ import {
 import { useTheme } from '../hooks/useTheme';
 import { LoginRequiredState } from '../components/auth/LoginRequiredState';
 import { DeleteAccountCard } from '../components/settings/DeleteAccountCard';
+import { SrsSettingsCard } from '../components/settings/SrsSettingsCard';
 import { StudyScheduleCard } from '../components/settings/StudyScheduleCard';
 import { useAuth } from '../context/auth-context';
 import { cn } from '../lib/cn';
@@ -177,6 +178,8 @@ export const SettingsPage: React.FC = () => {
 
       {/* 1. Study Schedule (push reminders for every time slot) */}
       <StudyScheduleCard />
+
+      {user && <SrsSettingsCard userId={user.id} />}
 
       {/* 2. Theme */}
       <Card padding="lg" className="space-y-4">

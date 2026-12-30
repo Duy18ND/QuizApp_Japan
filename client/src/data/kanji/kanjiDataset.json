@@ -17071,5 +17071,1160 @@
         "meaning": "liên lạc"
       }
     ]
+  },
+  {
+    "id": "介",
+    "kanji": "介",
+    "meanings": [
+      "giới thiệu, làm trung gian"
+    ],
+    "hanViet": "GIỚI",
+    "onReadings": [
+      "カイ"
+    ],
+    "kunReadings": [],
+    "strokeCount": 4,
+    "jlptLevel": "N2",
+    "vocabularyIds": [
+      60416
+    ],
+    "examples": [
+      {
+        "vocabularyId": "n2k-介-1",
+        "word": "紹介",
+        "hiragana": "しょうかい",
+        "meaning": "giới thiệu"
+      },
+      {
+        "vocabularyId": 60416,
+        "word": "介護",
+        "hiragana": "かいご",
+        "meaning": "chăm sóc người già, người bệnh"
+      }
+    ]
+  },
+  {
+    "id": "依",
+    "kanji": "依",
+    "meanings": [
+      "dựa vào, nhờ cậy"
+    ],
+    "hanViet": "Y",
+    "onReadings": [
+      "イ",
+      "エ"
+    ],
+    "kunReadings": [
+      "よ.る"
+    ],
+    "strokeCount": 8,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-依-1",
+        "word": "依頼",
+        "hiragana": "いらい",
+        "meaning": "nhờ cậy, yêu cầu"
+      },
+      {
+        "vocabularyId": "n2k-依-2",
+        "word": "依存",
+        "hiragana": "いぞん",
+        "meaning": "phụ thuộc"
+      }
+    ]
+  },
+  {
+    "id": "傾",
+    "kanji": "傾",
+    "meanings": [
+      "nghiêng, khuynh hướng"
+    ],
+    "hanViet": "KHUYNH",
+    "onReadings": [
+      "ケイ"
+    ],
+    "kunReadings": [
+      "かたむ.く",
+      "かたむ.ける"
+    ],
+    "strokeCount": 13,
+    "jlptLevel": "N2",
+    "vocabularyIds": [
+      60221
+    ],
+    "examples": [
+      {
+        "vocabularyId": 60221,
+        "word": "傾向",
+        "hiragana": "けいこう",
+        "meaning": "khuynh hướng"
+      },
+      {
+        "vocabularyId": "n2k-傾-2",
+        "word": "傾く",
+        "hiragana": "かたむく",
+        "meaning": "nghiêng"
+      }
+    ]
+  },
+  {
+    "id": "勢",
+    "kanji": "勢",
+    "meanings": [
+      "thế, khí thế"
+    ],
+    "hanViet": "THẾ",
+    "onReadings": [
+      "セイ"
+    ],
+    "kunReadings": [
+      "いきお.い"
+    ],
+    "strokeCount": 13,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-勢-1",
+        "word": "勢い",
+        "hiragana": "いきおい",
+        "meaning": "khí thế, đà"
+      },
+      {
+        "vocabularyId": "n2k-勢-2",
+        "word": "姿勢",
+        "hiragana": "しせい",
+        "meaning": "tư thế, thái độ"
+      }
+    ]
+  },
+  {
+    "id": "募",
+    "kanji": "募",
+    "meanings": [
+      "chiêu mộ, tuyển"
+    ],
+    "hanViet": "MỘ",
+    "onReadings": [
+      "ボ"
+    ],
+    "kunReadings": [
+      "つの.る"
+    ],
+    "strokeCount": 12,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-募-1",
+        "word": "募集",
+        "hiragana": "ぼしゅう",
+        "meaning": "tuyển, chiêu mộ"
+      },
+      {
+        "vocabularyId": "n2k-募-2",
+        "word": "応募",
+        "hiragana": "おうぼ",
+        "meaning": "ứng tuyển, đăng ký dự"
+      }
+    ]
+  },
+  {
+    "id": "却",
+    "kanji": "却",
+    "meanings": [
+      "trả lại, từ chối"
+    ],
+    "hanViet": "KHƯỚC",
+    "onReadings": [
+      "キャク"
+    ],
+    "kunReadings": [],
+    "strokeCount": 7,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-却-1",
+        "word": "返却",
+        "hiragana": "へんきゃく",
+        "meaning": "trả lại"
+      },
+      {
+        "vocabularyId": "n2k-却-2",
+        "word": "却下",
+        "hiragana": "きゃっか",
+        "meaning": "bác bỏ"
+      }
+    ]
+  },
+  {
+    "id": "含",
+    "kanji": "含",
+    "meanings": [
+      "bao gồm, chứa"
+    ],
+    "hanViet": "HÀM",
+    "onReadings": [
+      "ガン"
+    ],
+    "kunReadings": [
+      "ふく.む",
+      "ふく.める"
+    ],
+    "strokeCount": 7,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-含-1",
+        "word": "含む",
+        "hiragana": "ふくむ",
+        "meaning": "bao gồm, chứa"
+      },
+      {
+        "vocabularyId": "n2k-含-2",
+        "word": "含める",
+        "hiragana": "ふくめる",
+        "meaning": "tính cả vào"
+      }
+    ]
+  },
+  {
+    "id": "均",
+    "kanji": "均",
+    "meanings": [
+      "đều, bằng nhau"
+    ],
+    "hanViet": "QUÂN",
+    "onReadings": [
+      "キン"
+    ],
+    "kunReadings": [],
+    "strokeCount": 7,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-均-1",
+        "word": "平均",
+        "hiragana": "へいきん",
+        "meaning": "trung bình"
+      },
+      {
+        "vocabularyId": "n2k-均-2",
+        "word": "均等",
+        "hiragana": "きんとう",
+        "meaning": "đồng đều"
+      }
+    ]
+  },
+  {
+    "id": "域",
+    "kanji": "域",
+    "meanings": [
+      "khu vực, phạm vi"
+    ],
+    "hanViet": "VỰC",
+    "onReadings": [
+      "イキ"
+    ],
+    "kunReadings": [],
+    "strokeCount": 11,
+    "jlptLevel": "N2",
+    "vocabularyIds": [
+      60218
+    ],
+    "examples": [
+      {
+        "vocabularyId": 60218,
+        "word": "地域",
+        "hiragana": "ちいき",
+        "meaning": "khu vực, địa phương"
+      },
+      {
+        "vocabularyId": "n2k-域-2",
+        "word": "領域",
+        "hiragana": "りょういき",
+        "meaning": "lĩnh vực, lãnh thổ"
+      }
+    ]
+  },
+  {
+    "id": "契",
+    "kanji": "契",
+    "meanings": [
+      "khế ước, giao kèo"
+    ],
+    "hanViet": "KHẾ",
+    "onReadings": [
+      "ケイ"
+    ],
+    "kunReadings": [
+      "ちぎ.る"
+    ],
+    "strokeCount": 9,
+    "jlptLevel": "N2",
+    "vocabularyIds": [
+      60104
+    ],
+    "examples": [
+      {
+        "vocabularyId": 60104,
+        "word": "契約",
+        "hiragana": "けいやく",
+        "meaning": "hợp đồng"
+      },
+      {
+        "vocabularyId": "n2k-契-2",
+        "word": "契機",
+        "hiragana": "けいき",
+        "meaning": "dịp, cơ hội"
+      }
+    ]
+  },
+  {
+    "id": "奪",
+    "kanji": "奪",
+    "meanings": [
+      "cướp đoạt"
+    ],
+    "hanViet": "ĐOẠT",
+    "onReadings": [
+      "ダツ"
+    ],
+    "kunReadings": [
+      "うば.う"
+    ],
+    "strokeCount": 14,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-奪-1",
+        "word": "奪う",
+        "hiragana": "うばう",
+        "meaning": "cướp, giành lấy"
+      },
+      {
+        "vocabularyId": "n2k-奪-2",
+        "word": "争奪",
+        "hiragana": "そうだつ",
+        "meaning": "tranh giành"
+      }
+    ]
+  },
+  {
+    "id": "委",
+    "kanji": "委",
+    "meanings": [
+      "ủy thác, giao phó"
+    ],
+    "hanViet": "ỦY",
+    "onReadings": [
+      "イ"
+    ],
+    "kunReadings": [
+      "ゆだ.ねる"
+    ],
+    "strokeCount": 8,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-委-1",
+        "word": "委員",
+        "hiragana": "いいん",
+        "meaning": "ủy viên"
+      },
+      {
+        "vocabularyId": "n2k-委-2",
+        "word": "委託",
+        "hiragana": "いたく",
+        "meaning": "ủy thác"
+      }
+    ]
+  },
+  {
+    "id": "宇",
+    "kanji": "宇",
+    "meanings": [
+      "mái nhà, vũ trụ"
+    ],
+    "hanViet": "VŨ",
+    "onReadings": [
+      "ウ"
+    ],
+    "kunReadings": [],
+    "strokeCount": 6,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-宇-1",
+        "word": "宇宙",
+        "hiragana": "うちゅう",
+        "meaning": "vũ trụ"
+      }
+    ]
+  },
+  {
+    "id": "宙",
+    "kanji": "宙",
+    "meanings": [
+      "không trung, vũ trụ"
+    ],
+    "hanViet": "TRỤ",
+    "onReadings": [
+      "チュウ"
+    ],
+    "kunReadings": [],
+    "strokeCount": 8,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-宙-1",
+        "word": "宇宙",
+        "hiragana": "うちゅう",
+        "meaning": "vũ trụ"
+      },
+      {
+        "vocabularyId": "n2k-宙-2",
+        "word": "宙返り",
+        "hiragana": "ちゅうがえり",
+        "meaning": "nhào lộn trên không"
+      }
+    ]
+  },
+  {
+    "id": "層",
+    "kanji": "層",
+    "meanings": [
+      "tầng, lớp"
+    ],
+    "hanViet": "TẦNG",
+    "onReadings": [
+      "ソウ"
+    ],
+    "kunReadings": [],
+    "strokeCount": 14,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-層-1",
+        "word": "高層",
+        "hiragana": "こうそう",
+        "meaning": "cao tầng"
+      },
+      {
+        "vocabularyId": "n2k-層-2",
+        "word": "階層",
+        "hiragana": "かいそう",
+        "meaning": "tầng lớp, cấp bậc"
+      }
+    ]
+  },
+  {
+    "id": "幅",
+    "kanji": "幅",
+    "meanings": [
+      "bề rộng, khổ"
+    ],
+    "hanViet": "PHÚC",
+    "onReadings": [
+      "フク"
+    ],
+    "kunReadings": [
+      "はば"
+    ],
+    "strokeCount": 12,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-幅-1",
+        "word": "幅",
+        "hiragana": "はば",
+        "meaning": "bề rộng"
+      },
+      {
+        "vocabularyId": "n2k-幅-2",
+        "word": "大幅",
+        "hiragana": "おおはば",
+        "meaning": "(mức độ) lớn, đáng kể"
+      }
+    ]
+  },
+  {
+    "id": "廃",
+    "kanji": "廃",
+    "meanings": [
+      "bỏ, phế bỏ"
+    ],
+    "hanViet": "PHẾ",
+    "onReadings": [
+      "ハイ"
+    ],
+    "kunReadings": [
+      "すた.れる"
+    ],
+    "strokeCount": 12,
+    "jlptLevel": "N2",
+    "vocabularyIds": [
+      60515
+    ],
+    "examples": [
+      {
+        "vocabularyId": "n2k-廃-1",
+        "word": "廃止",
+        "hiragana": "はいし",
+        "meaning": "bãi bỏ"
+      },
+      {
+        "vocabularyId": 60515,
+        "word": "廃棄",
+        "hiragana": "はいき",
+        "meaning": "thải bỏ, hủy bỏ"
+      }
+    ]
+  },
+  {
+    "id": "延",
+    "kanji": "延",
+    "meanings": [
+      "kéo dài, trì hoãn"
+    ],
+    "hanViet": "DIÊN",
+    "onReadings": [
+      "エン"
+    ],
+    "kunReadings": [
+      "の.びる",
+      "の.ばす"
+    ],
+    "strokeCount": 8,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-延-1",
+        "word": "延期",
+        "hiragana": "えんき",
+        "meaning": "hoãn lại"
+      },
+      {
+        "vocabularyId": "n2k-延-2",
+        "word": "延長",
+        "hiragana": "えんちょう",
+        "meaning": "kéo dài"
+      }
+    ]
+  },
+  {
+    "id": "律",
+    "kanji": "律",
+    "meanings": [
+      "luật lệ, quy tắc"
+    ],
+    "hanViet": "LUẬT",
+    "onReadings": [
+      "リツ",
+      "リチ"
+    ],
+    "kunReadings": [],
+    "strokeCount": 9,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-律-1",
+        "word": "法律",
+        "hiragana": "ほうりつ",
+        "meaning": "pháp luật"
+      },
+      {
+        "vocabularyId": "n2k-律-2",
+        "word": "規律",
+        "hiragana": "きりつ",
+        "meaning": "kỷ luật"
+      }
+    ]
+  },
+  {
+    "id": "恐",
+    "kanji": "恐",
+    "meanings": [
+      "sợ hãi"
+    ],
+    "hanViet": "KHỦNG",
+    "onReadings": [
+      "キョウ"
+    ],
+    "kunReadings": [
+      "おそ.れる",
+      "おそ.ろしい"
+    ],
+    "strokeCount": 10,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-恐-1",
+        "word": "恐怖",
+        "hiragana": "きょうふ",
+        "meaning": "nỗi sợ"
+      },
+      {
+        "vocabularyId": "n2k-恐-2",
+        "word": "恐らく",
+        "hiragana": "おそらく",
+        "meaning": "có lẽ, e rằng"
+      }
+    ]
+  },
+  {
+    "id": "患",
+    "kanji": "患",
+    "meanings": [
+      "mắc bệnh, lo âu"
+    ],
+    "hanViet": "HOẠN",
+    "onReadings": [
+      "カン"
+    ],
+    "kunReadings": [
+      "わずら.う"
+    ],
+    "strokeCount": 11,
+    "jlptLevel": "N2",
+    "vocabularyIds": [
+      60404
+    ],
+    "examples": [
+      {
+        "vocabularyId": 60404,
+        "word": "患者",
+        "hiragana": "かんじゃ",
+        "meaning": "bệnh nhân"
+      }
+    ]
+  },
+  {
+    "id": "拡",
+    "kanji": "拡",
+    "meanings": [
+      "mở rộng"
+    ],
+    "hanViet": "KHUẾCH",
+    "onReadings": [
+      "カク"
+    ],
+    "kunReadings": [],
+    "strokeCount": 8,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-拡-1",
+        "word": "拡大",
+        "hiragana": "かくだい",
+        "meaning": "mở rộng, phóng to"
+      },
+      {
+        "vocabularyId": "n2k-拡-2",
+        "word": "拡張",
+        "hiragana": "かくちょう",
+        "meaning": "mở rộng (quy mô)"
+      }
+    ]
+  },
+  {
+    "id": "捕",
+    "kanji": "捕",
+    "meanings": [
+      "bắt, tóm"
+    ],
+    "hanViet": "BỘ",
+    "onReadings": [
+      "ホ"
+    ],
+    "kunReadings": [
+      "と.らえる",
+      "と.る",
+      "つか.まえる"
+    ],
+    "strokeCount": 10,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-捕-1",
+        "word": "逮捕",
+        "hiragana": "たいほ",
+        "meaning": "bắt giữ"
+      },
+      {
+        "vocabularyId": "n2k-捕-2",
+        "word": "捕まえる",
+        "hiragana": "つかまえる",
+        "meaning": "bắt lấy"
+      }
+    ]
+  },
+  {
+    "id": "損",
+    "kanji": "損",
+    "meanings": [
+      "tổn thất, thiệt"
+    ],
+    "hanViet": "TỔN",
+    "onReadings": [
+      "ソン"
+    ],
+    "kunReadings": [
+      "そこ.なう"
+    ],
+    "strokeCount": 13,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-損-1",
+        "word": "損害",
+        "hiragana": "そんがい",
+        "meaning": "thiệt hại"
+      },
+      {
+        "vocabularyId": "n2k-損-2",
+        "word": "損",
+        "hiragana": "そん",
+        "meaning": "thiệt, lỗ"
+      }
+    ]
+  },
+  {
+    "id": "株",
+    "kanji": "株",
+    "meanings": [
+      "gốc cây, cổ phiếu"
+    ],
+    "hanViet": "CHU",
+    "onReadings": [],
+    "kunReadings": [
+      "かぶ"
+    ],
+    "strokeCount": 10,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-株-1",
+        "word": "株式会社",
+        "hiragana": "かぶしきがいしゃ",
+        "meaning": "công ty cổ phần"
+      },
+      {
+        "vocabularyId": "n2k-株-2",
+        "word": "株",
+        "hiragana": "かぶ",
+        "meaning": "cổ phiếu"
+      }
+    ]
+  },
+  {
+    "id": "構",
+    "kanji": "構",
+    "meanings": [
+      "cấu trúc, dựng"
+    ],
+    "hanViet": "CẤU",
+    "onReadings": [
+      "コウ"
+    ],
+    "kunReadings": [
+      "かま.える"
+    ],
+    "strokeCount": 14,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-構-1",
+        "word": "構造",
+        "hiragana": "こうぞう",
+        "meaning": "cấu tạo, cấu trúc"
+      },
+      {
+        "vocabularyId": "n2k-構-2",
+        "word": "結構",
+        "hiragana": "けっこう",
+        "meaning": "khá, được rồi"
+      }
+    ]
+  },
+  {
+    "id": "権",
+    "kanji": "権",
+    "meanings": [
+      "quyền lợi, quyền lực"
+    ],
+    "hanViet": "QUYỀN",
+    "onReadings": [
+      "ケン",
+      "ゴン"
+    ],
+    "kunReadings": [],
+    "strokeCount": 15,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-権-1",
+        "word": "権利",
+        "hiragana": "けんり",
+        "meaning": "quyền lợi"
+      },
+      {
+        "vocabularyId": "n2k-権-2",
+        "word": "人権",
+        "hiragana": "じんけん",
+        "meaning": "nhân quyền"
+      }
+    ]
+  },
+  {
+    "id": "況",
+    "kanji": "況",
+    "meanings": [
+      "tình huống"
+    ],
+    "hanViet": "HUỐNG",
+    "onReadings": [
+      "キョウ"
+    ],
+    "kunReadings": [],
+    "strokeCount": 8,
+    "jlptLevel": "N2",
+    "vocabularyIds": [
+      60202
+    ],
+    "examples": [
+      {
+        "vocabularyId": "n2k-況-1",
+        "word": "状況",
+        "hiragana": "じょうきょう",
+        "meaning": "tình hình"
+      },
+      {
+        "vocabularyId": 60202,
+        "word": "不況",
+        "hiragana": "ふきょう",
+        "meaning": "suy thoái kinh tế"
+      }
+    ]
+  },
+  {
+    "id": "測",
+    "kanji": "測",
+    "meanings": [
+      "đo, đoán"
+    ],
+    "hanViet": "TRẮC",
+    "onReadings": [
+      "ソク"
+    ],
+    "kunReadings": [
+      "はか.る"
+    ],
+    "strokeCount": 12,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-測-1",
+        "word": "予測",
+        "hiragana": "よそく",
+        "meaning": "dự đoán"
+      },
+      {
+        "vocabularyId": "n2k-測-2",
+        "word": "測定",
+        "hiragana": "そくてい",
+        "meaning": "đo đạc"
+      }
+    ]
+  },
+  {
+    "id": "濃",
+    "kanji": "濃",
+    "meanings": [
+      "đậm, đặc"
+    ],
+    "hanViet": "NỒNG",
+    "onReadings": [
+      "ノウ"
+    ],
+    "kunReadings": [
+      "こ.い"
+    ],
+    "strokeCount": 16,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-濃-1",
+        "word": "濃い",
+        "hiragana": "こい",
+        "meaning": "đậm, đặc"
+      },
+      {
+        "vocabularyId": "n2k-濃-2",
+        "word": "濃度",
+        "hiragana": "のうど",
+        "meaning": "nồng độ"
+      }
+    ]
+  },
+  {
+    "id": "略",
+    "kanji": "略",
+    "meanings": [
+      "lược bớt, mưu lược"
+    ],
+    "hanViet": "LƯỢC",
+    "onReadings": [
+      "リャク"
+    ],
+    "kunReadings": [],
+    "strokeCount": 11,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-略-1",
+        "word": "省略",
+        "hiragana": "しょうりゃく",
+        "meaning": "lược bỏ"
+      },
+      {
+        "vocabularyId": "n2k-略-2",
+        "word": "戦略",
+        "hiragana": "せんりゃく",
+        "meaning": "chiến lược"
+      }
+    ]
+  },
+  {
+    "id": "療",
+    "kanji": "療",
+    "meanings": [
+      "chữa trị"
+    ],
+    "hanViet": "LIỆU",
+    "onReadings": [
+      "リョウ"
+    ],
+    "kunReadings": [],
+    "strokeCount": 17,
+    "jlptLevel": "N2",
+    "vocabularyIds": [
+      60402
+    ],
+    "examples": [
+      {
+        "vocabularyId": 60402,
+        "word": "治療",
+        "hiragana": "ちりょう",
+        "meaning": "điều trị"
+      },
+      {
+        "vocabularyId": "n2k-療-2",
+        "word": "医療",
+        "hiragana": "いりょう",
+        "meaning": "y tế"
+      }
+    ]
+  },
+  {
+    "id": "硬",
+    "kanji": "硬",
+    "meanings": [
+      "cứng"
+    ],
+    "hanViet": "NGẠNH",
+    "onReadings": [
+      "コウ"
+    ],
+    "kunReadings": [
+      "かた.い"
+    ],
+    "strokeCount": 12,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-硬-1",
+        "word": "硬い",
+        "hiragana": "かたい",
+        "meaning": "cứng"
+      },
+      {
+        "vocabularyId": "n2k-硬-2",
+        "word": "硬貨",
+        "hiragana": "こうか",
+        "meaning": "tiền xu"
+      }
+    ]
+  },
+  {
+    "id": "範",
+    "kanji": "範",
+    "meanings": [
+      "khuôn mẫu, phạm vi"
+    ],
+    "hanViet": "PHẠM",
+    "onReadings": [
+      "ハン"
+    ],
+    "kunReadings": [],
+    "strokeCount": 15,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-範-1",
+        "word": "範囲",
+        "hiragana": "はんい",
+        "meaning": "phạm vi"
+      },
+      {
+        "vocabularyId": "n2k-範-2",
+        "word": "模範",
+        "hiragana": "もはん",
+        "meaning": "gương mẫu"
+      }
+    ]
+  },
+  {
+    "id": "継",
+    "kanji": "継",
+    "meanings": [
+      "tiếp nối, kế thừa"
+    ],
+    "hanViet": "KẾ",
+    "onReadings": [
+      "ケイ"
+    ],
+    "kunReadings": [
+      "つ.ぐ"
+    ],
+    "strokeCount": 13,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-継-1",
+        "word": "継続",
+        "hiragana": "けいぞく",
+        "meaning": "tiếp tục"
+      },
+      {
+        "vocabularyId": "n2k-継-2",
+        "word": "引き継ぐ",
+        "hiragana": "ひきつぐ",
+        "meaning": "tiếp quản, bàn giao"
+      }
+    ]
+  },
+  {
+    "id": "績",
+    "kanji": "績",
+    "meanings": [
+      "thành tích, công lao"
+    ],
+    "hanViet": "TÍCH",
+    "onReadings": [
+      "セキ"
+    ],
+    "kunReadings": [],
+    "strokeCount": 17,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-績-1",
+        "word": "成績",
+        "hiragana": "せいせき",
+        "meaning": "thành tích, điểm số"
+      },
+      {
+        "vocabularyId": "n2k-績-2",
+        "word": "業績",
+        "hiragana": "ぎょうせき",
+        "meaning": "thành tích kinh doanh"
+      }
+    ]
+  },
+  {
+    "id": "署",
+    "kanji": "署",
+    "meanings": [
+      "cơ quan, ký tên"
+    ],
+    "hanViet": "THỰ",
+    "onReadings": [
+      "ショ"
+    ],
+    "kunReadings": [],
+    "strokeCount": 13,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-署-1",
+        "word": "署名",
+        "hiragana": "しょめい",
+        "meaning": "ký tên"
+      },
+      {
+        "vocabularyId": "n2k-署-2",
+        "word": "警察署",
+        "hiragana": "けいさつしょ",
+        "meaning": "đồn cảnh sát"
+      }
+    ]
+  },
+  {
+    "id": "臓",
+    "kanji": "臓",
+    "meanings": [
+      "nội tạng"
+    ],
+    "hanViet": "TẠNG",
+    "onReadings": [
+      "ゾウ"
+    ],
+    "kunReadings": [],
+    "strokeCount": 19,
+    "jlptLevel": "N2",
+    "vocabularyIds": [],
+    "examples": [
+      {
+        "vocabularyId": "n2k-臓-1",
+        "word": "心臓",
+        "hiragana": "しんぞう",
+        "meaning": "tim"
+      },
+      {
+        "vocabularyId": "n2k-臓-2",
+        "word": "内臓",
+        "hiragana": "ないぞう",
+        "meaning": "nội tạng"
+      }
+    ]
   }
 ]
